@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Type comparison · APCON 2027</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&amp;family=DM+Sans:wght@400;600;700;800&amp;family=IBM+Plex+Sans:wght@400;600;700&amp;family=Libre+Baskerville:ital@1&amp;family=Manrope:wght@700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+<style>
+* { box-sizing:border-box }
+:root { --ink:#142b48; --gold:#d8b571; --muted:#526070; --line:#d9d8d3 }
+body { margin:0; color:var(--ink); background:white; font:16px/1.55 'Segoe UI',Arial,sans-serif }
+main { width:min(1220px,92%); margin:0 auto 60px }
+header,.controls,.example-nav { display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap }
+header { border-bottom:1px solid var(--line); padding:26px 0; margin-bottom:34px }
+h1,h2,h3,p,fieldset { margin:0 }
+h1 { font:400 clamp(28px,3vw,42px)/1.15 Georgia,serif; letter-spacing:-.035em }
+header span,legend,.label { text-transform:uppercase; letter-spacing:.1em; font-size:12px; font-weight:700; color:#904b39 }
+.layout { display:grid; grid-template-columns:250px 1fr; gap:clamp(28px,4vw,64px) }
+fieldset,legend { padding:0; border:0; min-width:0 }
+legend { margin-bottom:12px }
+label { cursor:pointer }
+.options label { display:flex; gap:10px; padding:16px 8px 16px 0; border-bottom:1px solid var(--line); align-items:baseline; font-weight:600 }
+input { accent-color:var(--ink) }
+.options input { margin:0; flex-shrink:0 }
+.options small { display:block; color:var(--muted); font-weight:400; font-size:14px; margin-top:3px }
+.options :checked+span { color:#904b39 }
+.controls { margin-bottom:18px; font-size:14px }
+#status { color:var(--muted) }
+#status[data-error] { color:#a52b37 }
+.specimen { --head:Manrope; --body:'Source Sans 3'; --weight:800; --tracking:-.035em; min-width:0; font:400 17px/1.55 var(--body),Arial,sans-serif }
+.specimen[data-face="archivo"] { --head:Archivo; --body:'IBM Plex Sans' }
+.specimen[data-face="dm"] { --head:'DM Sans'; --body:'DM Sans' }
+.specimen[data-face="georgia"] { --head:Georgia; --body:'Segoe UI'; --weight:400 }
+.title { padding:clamp(22px,3vw,44px); background:#f8f5ef; color:var(--ink); border-left:4px solid var(--gold) }
+.title.dark { background:var(--ink); color:white }
+.title.dark .label,.title.dark .jubilee { color:var(--gold) }
+.title .label { letter-spacing:.08em }
+h2,h3 { font-family:var(--head),Arial,sans-serif; font-weight:var(--weight); letter-spacing:var(--tracking); line-height:1.1 }
+h2 { margin:16px 0 10px; font-size:clamp(44px,5.7vw,84px) }
+.jubilee { font:700 clamp(19px,2.1vw,28px)/1.4 var(--head),Arial,sans-serif; letter-spacing:-.02em; color:#904b39 }
+[data-face="dm"] .jubilee { font:italic 400 clamp(19px,2.1vw,28px)/1.4 'Libre Baskerville',Georgia,serif }
+[data-face="georgia"] .jubilee { font-style:italic; font-weight:400 }
+.example-nav { border-bottom:1px solid var(--line); justify-content:flex-start; gap:12px 24px; font-weight:600; font-size:15px; padding:20px 0 }
+.action { background:var(--gold); padding:10px 18px; border-radius:4px; font-weight:700 }
+h3 { margin:28px 0 12px; font-size:clamp(28px,3vw,40px); font-weight:700 }
+[data-face="georgia"] h3 { font-weight:400 }
+.copy { max-width:59ch }
+.note { margin-top:28px; border-top:1px solid var(--line); padding-top:18px; font:15px/1.6 'Segoe UI',Arial,sans-serif; color:var(--muted) }
+@media(max-width:850px){
+  .layout { grid-template-columns:1fr }
+  .options { display:grid; grid-template-columns:1fr 1fr; gap:0 16px }
+  .options label { padding:10px 0; font-size:15px }
+  header { padding:18px 0; margin-bottom:20px; gap:8px }
+  .controls { gap:8px }
+  h2 { font-size:clamp(32px,9vw,68px) }
+}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Typography comparison</h1><span>APCON 2027 · Agra</span></header>
+<div class="layout">
+<fieldset>
+<legend>Choose a pairing</legend>
+<div class="options">
+<label><input type="radio" name="face" value="manrope" checked><span>Manrope<small>Source Sans 3 · Current guide</small></span></label>
+<label><input type="radio" name="face" value="archivo"><span>Archivo<small>IBM Plex Sans</small></span></label>
+<label><input type="radio" name="face" value="dm"><span>DM Sans<small>Libre Baskerville italic</small></span></label>
+<label><input type="radio" name="face" value="georgia"><span>Georgia<small>Segoe UI · Previous guide</small></span></label>
+</div>
+</fieldset>
+<div>
+<div class="controls">
+<p id="status" role="status">Loading web fonts…</p>
+<label><input type="checkbox" id="background" checked> Midnight background</label>
+</div>
+<section class="specimen" data-face="manrope" aria-label="Conference type samples">
+<div class="title dark">
+<p class="label">75th Annual Conference of IAPM and IAP-ID</p>
+<h2>APCON 2027</h2>
+<p class="jubilee">Platinum Jubilee · Agra</p>
+</div>
+<div class="example-nav" aria-label="Navigation type samples">
+<span>Scientific Programme</span><span>Abstracts</span><span>Speakers</span><span>Contact Us</span><span class="action">Register Now</span>
+</div>
+<h3>Scientific programme</h3>
+<p class="copy">Explore the conference sessions, find a speaker and plan your time in Agra. The programme brings together pathologists and microbiologists for the 75th annual conference.</p>
+<p class="note" id="note"></p>
+</section>
+</div>
+</div>
+</main>
+<script>
+const sample = document.querySelector('.specimen');
+const statusLine = document.querySelector('#status');
+const faces = {
+  manrope: {fonts:['800 64px Manrope','700 32px Manrope','400 17px "Source Sans 3"','600 15px "Source Sans 3"','700 15px "Source Sans 3"'],note:'Recommended. Manrope gives APCON 2027 the weight of the reference headline. Source Sans 3 keeps programme labels and longer text easy to scan.'},
+  archivo: {fonts:['800 64px Archivo','700 32px Archivo','400 17px "IBM Plex Sans"','600 15px "IBM Plex Sans"','700 15px "IBM Plex Sans"'],note:'A more compact conference title. IBM Plex Sans gives the programme and navigation a technical character.'},
+  dm: {fonts:['800 64px "DM Sans"','700 32px "DM Sans"','400 17px "DM Sans"','600 15px "DM Sans"','italic 400 24px "Libre Baskerville"'],note:'DM Sans carries the headings, navigation and body. The italic serif is reserved for the Jubilee line.'},
+  georgia: {fonts:[],note:'The previous guide used Georgia for display and section titles, with Segoe UI for navigation and body text.'}
+};
+async function pickFace() {
+  const key = document.querySelector('input[name="face"]:checked').value;
+  const option = faces[key];
+  sample.dataset.face = key;
+  document.querySelector('#note').textContent = option.note;
+  statusLine.removeAttribute('data-error');
+  statusLine.textContent = option.fonts.length ? 'Loading web fonts…' : 'System fonts';
+  if (!option.fonts.length) return;
+  try {
+    const loaded = await Promise.all(option.fonts.map(font=>document.fonts.load(font,'APCON 2027')));
+    if (sample.dataset.face !== key) return;
+    if (loaded.some(matches=>matches.length===0)) throw new Error();
+    statusLine.textContent = 'Web fonts loaded';
+  } catch {
+    if (sample.dataset.face !== key) return;
+    statusLine.dataset.error = '';
+    statusLine.textContent = 'Fallback fonts in use. Connect to Google Fonts and reload.';
+  }
+}
+document.querySelector('fieldset').addEventListener('change',pickFace);
+const background = document.querySelector('#background');
+function changeBackground() { document.querySelector('.title').classList.toggle('dark',background.checked); }
+background.addEventListener('change',changeBackground);
+changeBackground();
+pickFace();
+</script>
+</body>
+</html>
