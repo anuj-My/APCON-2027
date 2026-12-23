@@ -1,0 +1,146 @@
+/* ---------- Moving backdrop: transforms only, so it stays on the compositor ---------- */
+.has-backdrop { position: relative; isolation: isolate; }
+.backdrop {
+  --light-a: color-mix(in srgb, var(--glow) 46%, transparent);
+  --light-b: color-mix(in srgb, var(--accent) 40%, transparent);
+  --light-c: color-mix(in srgb, var(--brand) 30%, transparent);
+  --jali: color-mix(in srgb, var(--brand) 34%, transparent);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--surface), color-mix(in srgb, var(--glow) 20%, var(--surface)));
+}
+.on-dark > .backdrop {
+  --light-a: color-mix(in srgb, var(--glow) 60%, transparent);
+  --light-b: rgb(227 176 75 / 34%);
+  --light-c: rgb(255 255 255 / 20%);
+  --jali: rgb(255 221 148 / 42%);
+  background: var(--grad-band);
+}
+.backdrop-light { position: absolute; width: max(56vw, 480px); aspect-ratio: 1; border-radius: 50%; }
+.backdrop-light:nth-child(1) { left: -12%; top: -30%; background: radial-gradient(closest-side, var(--light-a), transparent); }
+.backdrop-light:nth-child(2) { right: -14%; bottom: -35%; background: radial-gradient(closest-side, var(--light-b), transparent); }
+.backdrop-light:nth-child(3) { left: 32%; top: 20%; background: radial-gradient(closest-side, var(--light-c), transparent); }
+/* The lattice shows toward the edges and stays clear of the text in the middle. */
+.backdrop-jali {
+  position: absolute;
+  inset: 0;
+  -webkit-mask: radial-gradient(75% 85% at 40% 50%, transparent 30%, #000);
+  mask: radial-gradient(75% 85% at 40% 50%, transparent 30%, #000);
+}
+.backdrop-jali i {
+  --tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none' stroke='%23000' stroke-width='1.2'%3E%3Cpath d='M35 35h50v50H35ZM60 24.6 95.4 60 60 95.4 24.6 60ZM60 0v24.6M60 95.4V120M0 60h24.6M95.4 60H120M0 0l35 35M120 0 85 35M0 120l35-35M120 120 85 85'/%3E%3C/svg%3E");
+  position: absolute;
+  inset: 0 -120px -120px 0;
+  background: var(--jali);
+  -webkit-mask: var(--tile) 0 0 / 120px;
+  mask: var(--tile) 0 0 / 120px;
+}
+.backdrop-toggle { color: #fff; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .backdrop i { animation: drift-a 16s ease-in-out infinite alternate; animation-play-state: paused; }
+  .backdrop[data-running="true"] i { animation-play-state: running; }
+  .backdrop .backdrop-light:nth-child(2) { animation: drift-b 20s ease-in-out infinite alternate; }
+  .backdrop .backdrop-light:nth-child(3) { animation: drift-c 13s ease-in-out infinite alternate; }
+  .backdrop .backdrop-jali i { animation: jali-drift 22s linear infinite; }
+  .backdrop[data-running="false"] i:is(.backdrop-light, .backdrop-jali i) { animation-play-state: paused; }
+  @keyframes drift-a { to { transform: translate(46vw, 24%) scale(1.15); } }
+  @keyframes drift-b { to { transform: translate(-50vw, -26%) scale(1.2); } }
+  @keyframes drift-c { from { transform: translate(-24vw, 16%); } to { transform: translate(28vw, -24%) scale(.85); } }
+  @keyframes jali-drift { to { transform: translate(-120px, -120px); } }
+}
+@media (prefers-reduced-motion: reduce) { .backdrop-toggle { display: none; } }
+
+/* ---------- Portrait in a pointed arch ---------- */
+.arch-portrait { position: relative; display: block; aspect-ratio: 5 / 6; }
+.arch-window {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--glow) 55%, white), #fff);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 240'%3E%3Cpath d='M4 238V112C4 62 66 56 100 6c34 50 96 56 96 106v126Z'/%3E%3C/svg%3E") center / 100% 100%;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 240'%3E%3Cpath d='M4 238V112C4 62 66 56 100 6c34 50 96 56 96 106v126Z'/%3E%3C/svg%3E") center / 100% 100%;
+}
+.arch-window img { object-fit: cover; }
+.arch-window > * { transition: scale .7s var(--ease-out); transform-origin: 50% 100%; }
+.arch-window svg { display: block; width: 100%; fill: color-mix(in srgb, var(--brand-deep) 62%, white); }
+.arch-outline { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.arch-outline path { fill: none; stroke: #E3B04B; stroke-width: 4; }
+:is(.organiser[data-open="true"], .executive-card:hover) .arch-window > * { scale: 1.08; }
+
+/* ---------- Organising committee ---------- */
+.organisers { display: flex; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.organiser {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgb(255 255 255 / 26%);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--brand-deep) 58%, transparent);
+  transition: flex-grow .7s var(--ease-out), background-color .4s, border-color .4s;
+}
+.organiser[data-open="true"] { flex-grow: 1.9; border-color: var(--accent); background: color-mix(in srgb, var(--brand-deep) 82%, transparent); }
+.organiser button { display: grid; justify-items: center; gap: 22px; width: 100%; padding: 32px 18px 8px; border: 0; border-radius: inherit; background: none; text-align: center; }
+.organiser .arch-portrait { width: min(100%, 190px); }
+.organiser-title { display: grid; align-content: start; gap: 4px; min-height: 5.6em; }
+.organiser-title strong { font: 700 1.3rem/1.25 var(--display); }
+.organiser-title span { color: var(--muted); }
+.organiser-remit { min-height: 5.6em; padding: 0 24px 24px; text-align: center; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
+.organiser[data-open="true"] .organiser-remit { opacity: 1; visibility: visible; transition: opacity .45s .25s, visibility 0s; }
+.organiser-remit p { width: min(34ch, 100%); margin-inline: auto; }
+
+/* ---------- Executive committee ---------- */
+.executive-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.executive-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+}
+.executive-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--accent) 34%, transparent), transparent 70%);
+  opacity: 0;
+  transition: opacity .3s;
+  pointer-events: none;
+}
+.executive-card:hover { border-color: var(--accent); box-shadow: var(--shadow-lg); }
+.executive-card:hover::before { opacity: 1; }
+.executive-card .arch-portrait { width: 78px; flex-shrink: 0; }
+.executive-card > div { position: relative; min-width: 0; }
+.executive-card strong { display: block; font: 700 1.125rem/1.25 var(--display); }
+.executive-card p { margin-top: 4px; color: var(--muted); font-size: .9375rem; line-height: 1.4; }
+.executive-lead { grid-area: span 2 / span 2; gap: clamp(20px, 3vw, 40px); padding: clamp(24px, 3vw, 40px); border: 0; background: var(--grad-band); color: #fff; }
+.executive-lead .arch-portrait { width: min(44%, 210px); }
+.executive-lead strong { font-size: calc(clamp(1.8rem, 3vw, 2.6rem) * var(--display-scale)); }
+.executive-lead p { color: #fff; font-size: 1.0625rem; }
+
+@media (max-width: 1180px) {
+  .executive-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .executive-lead { grid-area: span 1 / 1 / auto / -1; }
+  .executive-lead .arch-portrait { width: 150px; }
+}
+@media (max-width: 1023.98px) {
+  .organisers { flex-direction: column; gap: 12px; }
+  .organiser { flex: none; border-radius: var(--radius); }
+  .organiser button { grid-template-columns: 76px minmax(0, 1fr); align-items: center; justify-items: start; gap: 18px; padding: 16px 18px; text-align: left; }
+  .organiser-title { min-height: 0; }
+  .organiser-remit { display: grid; grid-template-rows: 0fr; min-height: 0; padding: 0 18px 0 112px; text-align: left; transition: grid-template-rows .4s var(--ease-out), opacity .3s, visibility .3s; }
+  .organiser[data-open="true"] .organiser-remit { grid-template-rows: 1fr; transition: grid-template-rows .4s var(--ease-out), opacity .3s; }
+  .organiser-remit p { overflow: hidden; margin: 0; }
+  .organiser[data-open="true"] .organiser-remit p { padding-bottom: 18px; }
+}
+@media (max-width: 767.98px) {
+  .executive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .executive-card:not(.executive-lead) { flex-direction: column; text-align: center; padding: 18px 12px; }
+  .executive-lead .arch-portrait { width: 116px; }
+}

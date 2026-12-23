@@ -1,4 +1,4 @@
-﻿export function enableGuide() {
+export function enableGuide() {
   const root = document.querySelector<HTMLElement>(".guide")!;
   const controller = new AbortController();
   const { signal } = controller;
@@ -106,11 +106,11 @@
     counter.textContent = `0 / ${message.maxLength} characters`;
   }, { signal });
 
-  const title = root.querySelector<HTMLElement>("#reveal")!;
-  root.querySelector("#replay")!.addEventListener("click", () => {
-    title.classList.remove("enter");
-    void title.offsetWidth;
-    title.classList.add("enter");
+  const demos = Array.from(root.querySelectorAll<HTMLElement>(".reveal-demo"));
+  root.querySelector("#replay")?.addEventListener("click", () => {
+    demos.forEach(demo => demo.classList.remove("is-in"));
+    void root.offsetWidth;
+    requestAnimationFrame(() => demos.forEach(demo => demo.classList.add("is-in")));
   }, { signal });
 
   return () => {

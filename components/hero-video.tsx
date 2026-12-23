@@ -1,9 +1,9 @@
-﻿"use client";
+"use client";
 
 import { Volume2, VolumeX } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-export function HeroVideo({ autoplay = true }: { autoplay?: boolean }) {
+export function HeroVideo({ autoplay = true, covered = false }: { autoplay?: boolean; covered?: boolean }) {
   const player = useRef<HTMLVideoElement>(null);
   const requestedPlayback = useRef(false);
   const [muted, setMuted] = useState(true);
@@ -17,7 +17,7 @@ export function HeroVideo({ autoplay = true }: { autoplay?: boolean }) {
 
     function syncPlayback() {
       const allowPlayback = requestedPlayback.current || (autoplay && !motion.matches && !connection?.saveData);
-      if (visible && !document.hidden && allowPlayback) {
+      if (visible && !covered && !document.hidden && allowPlayback) {
         video.play().catch(() => { /* Browsers may require a tap before playback. */ });
       } else {
         video.pause();
@@ -43,7 +43,7 @@ export function HeroVideo({ autoplay = true }: { autoplay?: boolean }) {
       motion.removeEventListener("change", preferenceChanged);
       video.pause();
     };
-  }, [autoplay]);
+  }, [autoplay, covered]);
 
   function toggleSound() {
     const video = player.current;
@@ -66,10 +66,10 @@ export function HeroVideo({ autoplay = true }: { autoplay?: boolean }) {
     <div className="jubilee-film">
       <video
         ref={player}
-        src="/assets/lion-hero.mp4"
-        poster="/assets/jubilee-poster.webp"
+        src="/assets/jubilee-film.mp4"
+        poster="/assets/jubilee-film-poster.webp"
         preload="none"
-        aria-label="A lion roars and birds fly across the APCON Jubilee mark beside the Taj Mahal"
+        aria-label="A lion roars and birds fly across the APCON 2027 Platinum Jubilee mark, with the Taj Mahal and the Yamuna behind it"
         playsInline
         muted={muted}
         loop

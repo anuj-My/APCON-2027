@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ChevronRight, MapPin } from "lucide-react";
 import { SiteHeader } from "../../components/site-header";
+import { SectionFilm } from "../../components/section-film";
 import { conference } from "../../components/conference";
 import "../home.css";
 import "./contact.css";
@@ -23,7 +24,7 @@ export default function ContactPage() {
     <div id="top" tabIndex={-1}>
       <a className="skip-link" href="#main">Skip to content</a>
       <SiteHeader onContact />
-      <main id="main" tabIndex={-1}>
+      <main id="main" className="contact-main" tabIndex={-1}>
         <header className="contact-hero">
           <div className="container contact-spread">
             <div>
@@ -36,7 +37,7 @@ export default function ContactPage() {
               <p className="lead">{conference.title}</p>
             </div>
             <figure className="contact-city">
-              <Image src="/assets/agra-sunrise.webp" width={1983} height={793} alt="The Taj Mahal beside the Yamuna" unoptimized priority />
+              <Image src="/assets/contact-sandstone-arcade.webp" width={1536} height={1024} sizes="(max-width: 767px) 100vw, (max-width: 1280px) 45vw, 600px" alt="Red sandstone arches frame a sunlit courtyard garden" priority />
               <figcaption><MapPin size={16} aria-hidden="true" />{conference.city}</figcaption>
             </figure>
           </div>
@@ -46,6 +47,10 @@ export default function ContactPage() {
             <p className="label">General enquiries</p>
             <h2 id="secretariat-heading">Conference secretariat</h2>
             <p>For questions about attending or taking part in APCON 2027, the secretariat’s email address and telephone number will appear here once confirmed.</p>
+            <div className="secretariat-film">
+              <Image src="/assets/contact-courtyard-poster.webp" width={960} height={480} sizes="(max-width: 767px) 100vw, 600px" alt="" />
+              <SectionFilm src="/assets/contact-courtyard-loop.mp4" className="secretariat-video" label="courtyard video" />
+            </div>
           </section>
           <nav className="contact-resources" aria-labelledby="delegate-heading">
             <h2 id="delegate-heading">Delegate information</h2>

@@ -68,8 +68,8 @@ Add shared components when useful to both pages. Keep event and contact content 
 
 ## Stack candidates
 
-- The style guide uses Next.js App Router, React, TypeScript and shared CSS. Use Manrope 800 for display titles and 700 for headings. Use Source Sans 3 for body copy, navigation and controls. The app and preview load both families from Google Fonts with system fallbacks.
-- Use Radix for custom selects and dialogs. Use GSAP for entrances and the dimensional Jubilee accent. Lenis enhances desktop wheel scrolling when available. Honour reduced motion and keep touch scrolling native.
+- The site uses Next.js App Router, React, TypeScript and shared CSS. Font pairings under review: Agra (Eczar / Mukta, the default), Modern (Manrope / Source Sans 3), Editorial (Playfair Display / DM Sans) and Geometric (Sora / Plus Jakarta Sans), all from one Google Fonts stylesheet.
+- Use Radix for custom selects and dialogs. Scroll reveals use `data-reveal` (up, down, left, right, zoom, mask) and `data-stagger`, driven by one IntersectionObserver in `components/scroll-motion.tsx` with CSS transitions. The 3D Jubilee medallion uses CSS 3D transforms only (no WebGL). Lenis enhances desktop wheel scrolling when available. Honour reduced motion and keep touch scrolling native.
 - Keep JavaScript and animation costs proportionate to their visual benefit, especially on mobile.
 
 ## Decisions to confirm before final design
@@ -100,5 +100,10 @@ Add shared components when useful to both pages. Keep event and contact content 
 ## Current repository status
 
 - The Next.js app is scaffolded, with a workspace entry page, a style guide route and local media in public/assets.
-- Edit the palette in `app/theme.ts` and shared typography, spacing, focus and motion in `app/globals.css`. Show changes on `/style-guide`.
-- The standalone review file is `preview/APCON 2027 - Style guide.html`. It includes the local artwork and film and can be opened without a development server.
+- Palettes (Royal Blue, the default, Sky Blue, Peacock, Sandstone), each with light and dark tokens, and the font pairings live in `app/theme.ts`, which generates the CSS variables. Gradients, typography, spacing, focus and motion live in `app/globals.css`. Show changes on `/style-guide`.
+- Client direction: keep the blue bright, never near-black navy, including in dark mode. Gradients run between blue and white, with gold from the logo as the accent (`--accent`, `--gold-light` on blue, `--grad-gold`, `--grad-gold-deep` on white, `.button-gold` for the main action). Avoid flat section grounds: use `--grad-wash`, `--grad-wash-flip` or `--grad-band`. The client prefers the floating glass header, the blue footer with a call-to-action card, and card-based sections (programme cards, fee tiers, timeline, postcards). Keep these layouts. The footer opens with a blue-tinted Taj Mahal photograph and slides up over the page, which is pinned at its end (`app/footer.css`, `components/scroll-motion.tsx`). The hero carousel changes every 3 seconds.
+- The homepage hero (`components/hero-stage.tsx`) pins the film, then a pointed arch opens over it on scroll to show the photo carousel. `public/assets/jubilee-film.mp4` is a cleaned copy of `lion-hero.mp4` with the mock buttons painted out.
+- Video messages, Organising Committee and Executive Committee share `components/moving-backdrop.tsx` (CSS transforms only, paused off screen, with a pause button). Their styles are in `app/committee.css`. Add member names and photos in `components/conference.ts`.
+- A floating Theme lab (`components/theme-controls.tsx`) lets the client switch mode, palette and font pairing on any page; the choice persists in localStorage. Remove it, or fix the defaults, once the client chooses.
+- Event content (dates, slides, stats, schedule, programme, registration, committee roles, Agra places, travel) is in `components/conference.ts`. Fees, names, messages, videos, venue and secretariat details are placeholders until APCON supplies them.
+- The standalone review files in `preview/` predate the theme redesign and need regenerating before they are shared.

@@ -1,0 +1,37 @@
+"use client";
+
+import Image from "next/image";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useRef } from "react";
+import { agraPlaces } from "./conference";
+
+/** A native scroll-snap rail. Buttons only nudge it, so touch and trackpads work as usual. */
+export function AgraGallery() {
+  const rail = useRef<HTMLUListElement>(null);
+  function move(direction: number) {
+    const track = rail.current!;
+    const card = track.firstElementChild as HTMLElement;
+    const smooth = matchMedia("(prefers-reduced-motion: no-preference)").matches;
+    track.scrollBy({ left: direction * (card.offsetWidth + 20), behavior: smooth ? "smooth" : "auto" });
+  }
+  return (
+    <div className="agra-gallery">
+      <div className="gallery-controls">
+        <button type="button" className="icon-button" onClick={() => move(-1)} aria-label="Previous place"><ArrowLeft size={19} aria-hidden="true" /></button>
+        <button type="button" className="icon-button" onClick={() => move(1)} aria-label="Next place"><ArrowRight size={19} aria-hidden="true" /></button>
+      </div>
+      <ul ref={rail} className="place-rail" data-lenis-prevent="" data-stagger="" aria-label="Places to visit in Agra">
+        {agraPlaces.map(({ name, tag, text, image, alt }, index) => (
+          <li key={name} className="place-card">
+            <Image src={`/assets/${image}`} alt={alt} width={900} height={1100} unoptimized loading="lazy" />
+            <div className="place-copy">
+              <span className="chip">{String(index + 1).padStart(2, "0")} · {tag}</span>
+              <h3>{name}</h3>
+              <p>{text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}

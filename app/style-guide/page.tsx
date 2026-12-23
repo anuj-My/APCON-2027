@@ -1,8 +1,9 @@
-﻿import type { Metadata } from "next";
-import Image from "next/image";
-import { ConferenceMark, PartnerMarks } from "../../components/brand";
-import { Colours, Identity, LayoutGuide, Typography } from "./foundations";
-import { Actions, Fields, Media, Patterns } from "./examples";
+import Link from "next/link";
+import type { Metadata } from "next";
+import { ConferenceMark } from "../../components/brand";
+import { ModeToggle } from "../../components/theme-controls";
+import { Colours, Gradients, Identity, LayoutGuide, ThemeOptions, Typography } from "./foundations";
+import { Actions, Fields, Media, Motion, Patterns } from "./examples";
 import { GuideInteractions } from "./interactions";
 import "./guide.css";
 
@@ -12,53 +13,32 @@ export const metadata: Metadata = {
 };
 
 const contents = [
-  {
-    group: "Foundations",
-    links: [
-      ["colour", "Colour palette"],
-      ["type", "Typography"],
-      ["layout", "Container & grid"],
-      ["identity", "Logo placement"],
-    ],
-  },
-  {
-    group: "Components",
-    links: [
-      ["controls", "Buttons & links"],
-      ["forms", "Form controls"],
-      ["feedback", "Messages & disclosures"],
-      ["media", "Imagery & motion"],
-    ],
-  },
+  { group: "Theme", links: [["themes", "Theme options"], ["colour", "Colour tokens"], ["gradients", "Gradients"], ["type", "Typography"]] },
+  { group: "Foundations", links: [["layout", "Container and grid"], ["identity", "Logo placement"]] },
+  { group: "Components", links: [["controls", "Buttons and controls"], ["forms", "Form controls"], ["feedback", "Messages"]] },
+  { group: "Motion and media", links: [["motion", "Motion"], ["media", "Imagery and film"]] },
 ];
 
 export default function StyleGuide() {
   return (
-    <div id="top" className="guide container">
-      <a className="skip" href="#contents">Skip to guide contents</a>
-      <header className="mast">
-        <ConferenceMark />
-        <div className="conference-name">75th Annual Conference<br />of IAPM and IAP-ID</div>
-        <PartnerMarks />
+    <div id="top" className="guide">
+      <a className="skip-link" href="#contents">Skip to guide contents</a>
+      <header className="guide-bar container">
+        <Link href="/" className="guide-mark" aria-label="APCON 2027 homepage"><ConferenceMark /></Link>
+        <span className="guide-bar-title">APCON 2027</span>
+        <Link className="text-link" href="/">View homepage</Link>
+        <ModeToggle />
       </header>
       <main>
-        <div className="cover">
-          <Image
-            className="cover-image"
-            src="/assets/agra-dusk.jpg"
-            alt=""
-            width={1536}
-            height={1024}
-            fetchPriority="high"
-            loading="eager"
-            unoptimized
-          />
-          <div className="cover-copy">
-            <p className="label">APCON 2027 · Agra</p>
-            <h1>Style <span>guide</span></h1>
+        <div className="container">
+          <div className="cover">
+            <div className="cover-copy">
+              <h1>Style guide</h1>
+              <p className="lead">Choose a palette, a font pairing and light or dark mode. The homepage and contact page follow your choice.</p>
+            </div>
           </div>
         </div>
-        <div className="guide-body grid">
+        <div className="guide-body grid container">
           <nav id="contents" aria-label="Guide contents" tabIndex={-1}>
             {contents.map(({ group, links }) => (
               <div key={group}>
@@ -68,13 +48,16 @@ export default function StyleGuide() {
             ))}
           </nav>
           <div className="chapters">
+            <ThemeOptions />
             <Colours />
+            <Gradients />
             <Typography />
             <LayoutGuide />
             <Identity />
             <Actions />
             <Fields />
             <Patterns />
+            <Motion />
             <Media />
           </div>
         </div>
