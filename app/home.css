@@ -262,7 +262,7 @@
   margin: 0;
   padding: 0 0 18px;
   list-style: none;
-  overflow-x: auto;
+  overflow: auto hidden;
   scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
   scrollbar-width: thin;
@@ -326,6 +326,9 @@
   .venue::before { background: linear-gradient(180deg, color-mix(in oklab, var(--night) 70%, transparent), color-mix(in oklab, var(--night) 94%, transparent) 60%); }
 }
 @media (max-width: 767.98px) {
+  /* Swipe or the arrow buttons move the postcards, so the bar is not needed. */
+  .place-rail { scrollbar-width: none; padding-bottom: 0; }
+  .place-rail::-webkit-scrollbar { display: none; }
   .bento-card, .bento-card:nth-child(n) { grid-column: 1 / -1; min-height: 240px; }
   .films { grid-template-columns: minmax(0, 1fr); }
   .gallery-controls { margin: 0 0 16px; justify-content: flex-start; }

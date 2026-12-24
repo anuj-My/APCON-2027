@@ -22,7 +22,8 @@
 
 ## Content sources
 
-- Use https://ianconbhubaneswar.com/ as inspiration for homepage sections and interactions. Create original APCON layouts, copy and imagery. Source event facts from APCON-approved material.
+- Use https://apcon2026.com/ (the previous edition) as the reference for which homepage sections and content are needed, not for its design. Do not carry over its 2026 dates, fees, people, sponsors or contacts. It replaces https://ianconbhubaneswar.com/ as the homepage reference. Create original APCON layouts, copy and imagery.
+- The client supplied the six tour places and their distances from the venue in "AGRA TOURIST PLACES.docx". The `tour-*.webp` photos, except the Taj Mahal, come from that file and are for review only until usage rights are confirmed. Source event facts from APCON-approved material.
 
 - Homepage and event identity: APCON 2027 assets and client-approved material.
 - Use https://iapcon2027.com/contactus.html as a source for contact page content only. Create a new APCON-themed contact design. Do not copy its page design.
@@ -105,5 +106,6 @@ Add shared components when useful to both pages. Keep event and contact content 
 - The homepage hero (`components/hero-stage.tsx`) pins the film, then a pointed arch opens over it on scroll to show the photo carousel. `public/assets/jubilee-film.mp4` is a cleaned copy of `lion-hero.mp4` with the mock buttons painted out.
 - Video messages, Organising Committee and Executive Committee share `components/moving-backdrop.tsx` (CSS transforms only, paused off screen, with a pause button). Their styles are in `app/committee.css`. Add member names and photos in `components/conference.ts`.
 - A floating Theme lab (`components/theme-controls.tsx`) lets the client switch mode, palette and font pairing on any page; the choice persists in localStorage. Remove it, or fix the defaults, once the client chooses.
+- The theme is confirmed by the client; do not change it. Newer homepage sections (updates and shortcuts, diagnostics, sponsors, venue facts, support desks) are styled in `app/home-sections.css`. Shortcuts without an `href` show "Coming soon", and sponsor tiers show empty slots until sponsors are added.
 - Event content (dates, slides, stats, schedule, programme, registration, committee roles, Agra places, travel) is in `components/conference.ts`. Fees, names, messages, videos, venue and secretariat details are placeholders until APCON supplies them.
 - The standalone review files in `preview/` predate the theme redesign and need regenerating before they are shared.

@@ -7,6 +7,7 @@ import { conference, siteNavigation } from "./conference";
 const explore = [
   ["Important dates", "/#dates"], ["Scientific programme", "/#programme"], ["Abstract submissions", "/#abstracts"],
   ["Registration tiers", "/#registration"], ["Postcards from Agra", "/#agra"], ["Getting to Agra", "/#venue"],
+  ["Sponsors & partners", "/#sponsors"], ["Support desks", "/#support"],
 ];
 
 const socials = [

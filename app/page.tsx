@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties } from "react";
 import {
   ArrowUpRight, Award, BookOpen, CalendarPlus, Car, FileText, FlaskConical, Plane, Play, Quote, TrainFront,
 } from "lucide-react";
 import {
-  calendarFile, conference, delegateCategories, executiveCommittee, keyDates, programmeTracks, registrationWindows, stats, travel,
+  calendarFile, conference, delegateCategories, executiveCommittee, keyDates, programmeTracks, registrationWindows, stats, travel, venueFacts,
 } from "../components/conference";
 import { partners } from "../components/brand";
 import { HeroStage } from "../components/hero-stage";
@@ -16,8 +16,14 @@ import { ArchPortrait } from "../components/arch-portrait";
 import { MovingBackdrop } from "../components/moving-backdrop";
 import { OrganisingPanels } from "../components/organising-panels";
 import { SectionFilm } from "../components/section-film";
+import { DelegateHub } from "../components/delegate-hub";
+import { Diagnostics } from "../components/diagnostics";
+import { SectionHeading } from "../components/section-heading";
+import { Sponsors } from "../components/sponsors";
+import { SupportDesks } from "../components/support-desks";
 import "./home.css";
 import "./committee.css";
+import "./home-sections.css";
 
 export const metadata: Metadata = {
   title: "APCON 2027 · Platinum Jubilee in Agra",
@@ -28,16 +34,6 @@ const trackIcons = [BookOpen, FileText, FlaskConical, Award];
 const travelIcons = [Plane, TrainFront, Car];
 const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
 
-function SectionHeading({ label, title, text, id }: { label: string; title: ReactNode; text?: string; id: string }) {
-  return (
-    <div className="section-heading" data-reveal="up">
-      <p className="label">{label}</p>
-      <h2 id={id}>{title}</h2>
-      {text && <p className="lead">{text}</p>}
-    </div>
-  );
-}
-
 export default function HomePage() {
   return (
     <div className="home" id="home" tabIndex={-1}>
@@ -45,6 +41,7 @@ export default function HomePage() {
       <SiteHeader />
       <main id="main">
         <HeroStage />
+        <DelegateHub />
 
         {/* About and welcome */}
         <section className="section about" id="about" tabIndex={-1} aria-labelledby="about-title">
@@ -145,6 +142,8 @@ export default function HomePage() {
           </div>
         </section>
 
+        <Diagnostics />
+
         {/* Registration */}
         <section className="section registration" id="registration" tabIndex={-1} aria-labelledby="registration-title">
           <div className="container">
@@ -207,10 +206,12 @@ export default function HomePage() {
           </div>
         </section>
 
+        <Sponsors />
+
         {/* Agra */}
         <section className="section agra" id="agra" tabIndex={-1} aria-labelledby="agra-title">
           <div className="container agra-head">
-            <SectionHeading id="agra-title" label="Host city" title={<>Postcards from <span className="gradient-text">Agra</span></>} text="Between sessions, the Mughal city is on your doorstep. Leave a morning free for the river." />
+            <SectionHeading id="agra-title" label="Tours & sightseeing" title={<>Postcards from <span className="gradient-text">Agra</span></>} text="Six places to see around the conference, from the Taj Mahal to the wetlands of Bharatpur. Distances are from the venue." />
           </div>
           <div className="container"><AgraGallery /></div>
         </section>
@@ -240,7 +241,14 @@ export default function HomePage() {
               })}
             </ul>
           </div>
+          <div className="container">
+            <dl className="venue-facts" data-stagger="">
+              {venueFacts.map(({ label, value }) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+            </dl>
+          </div>
         </section>
+
+        <SupportDesks />
 
         {/* Save the date */}
         <section className="section save-date" id="save-date" aria-labelledby="save-title">

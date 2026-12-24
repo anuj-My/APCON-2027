@@ -51,7 +51,7 @@ export const keyDates = [
 ];
 
 export const programmeTracks = [
-  { id: "programme", title: "Scientific programme", text: "Plenaries, symposia and slide seminars across the five days. The session schedule appears here once the scientific committee confirms it.", tag: "Schedule soon" },
+  { id: "scientific-programme", title: "Scientific programme", text: "Plenaries, symposia and slide seminars across the five days. The session schedule appears here once the scientific committee confirms it.", tag: "Schedule soon" },
   { id: "abstracts", title: "Abstract submissions", text: "Share a case, a series or original research. Formats, dates and author instructions will be posted when the call opens.", tag: "Call opens soon" },
   { id: "workshops", title: "Workshops & CME", text: "Hands-on pre-conference workshops and CME sessions. Topics and seat limits will be listed here.", tag: "Topics soon" },
   { id: "awards", title: "Awards & orations", text: "Jubilee orations, young pathologist awards and poster prizes. Eligibility and nomination details to follow.", tag: "Details soon" },
@@ -65,6 +65,62 @@ export const registrationWindows = [
 
 export const delegateCategories = [
   "IAPM member", "Non-member delegate", "Postgraduate & resident", "International delegate", "Accompanying person", "Workshop add-on",
+];
+
+/** Newest first. Add dated announcements here as APCON issues them. */
+export const latestUpdates = [
+  { tag: "Proposed", title: "Conference dates", text: "1–5 December 2027 in Agra, awaiting final confirmation." },
+  { tag: "Opens soon", title: "Delegate registration", text: "Categories are listed below. Fees and opening date to be announced." },
+  { tag: "Opens soon", title: "Call for abstracts", text: "Formats, deadlines and author guidelines will be posted when the call opens." },
+];
+
+/** Add `href` (a page, or a PDF under /public) to turn a "Coming soon" card into a link. */
+export const quickActions: { title: string; text: string; href?: string }[] = [
+  { title: "Registration", text: "Categories and fee windows", href: "#registration" },
+  { title: "Abstracts", text: "How to submit your work", href: "#abstracts" },
+  { title: "Scientific brochure", text: "Sessions and speakers, as a PDF" },
+  { title: "Workshop brochure", text: "Pre-conference topics, as a PDF" },
+  { title: "Accommodation", text: "Hotels and room bookings" },
+  { title: "Sponsorship", text: "Partner tiers and exhibition", href: "#sponsors" },
+];
+
+export const diagnosticFields = [
+  { title: "Histopathology", focus: "Tissue diagnostics", tag: "Gold standard", text: "Reading architecture and cell detail in biopsies and resections, where most cancer diagnoses are made." },
+  { title: "Cytopathology", focus: "Cellular study", tag: "Minimally invasive", text: "Finding answers in single cells, from fine-needle aspirates to body fluids and smears." },
+  { title: "Molecular pathology", focus: "Genetic insights", tag: "Precision medicine", text: "Tracing the genetic changes behind disease to help match each patient with the right treatment." },
+];
+
+/** Add `{ name, logo }` (a file under /assets) as each sponsor is confirmed. `slots` sets the empty places. */
+export const sponsorTiers: { name: string; role: string; slots: number; sponsors: { name: string; logo: string }[] }[] = [
+  { name: "Diamond", role: "Title partners", slots: 2, sponsors: [] },
+  { name: "Gold", role: "Premier partners", slots: 3, sponsors: [] },
+  { name: "Silver", role: "Support partners", slots: 4, sponsors: [] },
+  { name: "Bronze", role: "Partners", slots: 4, sponsors: [] },
+  { name: "Associate", role: "Trade partners", slots: 5, sponsors: [] },
+];
+
+export const venueFacts = [
+  { label: "Venue address", value: "To be announced" },
+  { label: "Conference dates", value: "1–5 December 2027 (proposed)" },
+  { label: "Pre-conference workshops", value: "Date to be announced" },
+  { label: "Nearest airport", value: "Agra Airport (AGR)" },
+];
+
+/** Add `value` once the secretariat confirms each contact. */
+export const supportContacts: { label: string; kind: "email" | "phone"; value?: string }[] = [
+  { label: "General enquiries", kind: "email" },
+  { label: "Registration email", kind: "email" },
+  { label: "Registration helpline", kind: "phone" },
+  { label: "Abstract helpline", kind: "phone" },
+];
+
+export const supportDesks: { desk: string; remit: string; name?: string }[] = [
+  { desk: "Registration", remit: "Registration and payment queries" },
+  { desk: "Scientific programme", remit: "CME, workshops and speakers" },
+  { desk: "Abstracts & posters", remit: "Submissions and guidelines" },
+  { desk: "Sponsorship & trade", remit: "Stalls and exhibition" },
+  { desk: "Accommodation", remit: "Hotels and places to stay" },
+  { desk: "Travel & logistics", remit: "Transport and local sightseeing" },
 ];
 
 type Member = { role: string; name?: string; photo?: string };
@@ -83,12 +139,14 @@ export const executiveCommittee: Member[] = [
   ...Array.from({ length: 5 }, () => ({ role: "Executive Member" })),
 ];
 
+/** Places and distances from the client's "Agra tourist places" document. */
 export const agraPlaces = [
-  { name: "Taj Mahal", tag: "UNESCO World Heritage", text: "White marble on the Yamuna, best seen at sunrise from the riverside gardens.", image: "agra-dusk.jpg", alt: "The Taj Mahal glowing at dusk" },
-  { name: "Agra Fort", tag: "UNESCO World Heritage", text: "Red sandstone ramparts, palaces and courtyards of the Mughal capital.", image: "agra-fort-print.webp", alt: "An illustrated sandstone courtyard framed by a scalloped arch" },
-  { name: "Mehtab Bagh", tag: "Riverside garden", text: "The moonlight garden across the river, with an unhurried view of the Taj.", image: "yamuna-print.webp", alt: "Illustrated view of the Taj Mahal across the Yamuna at dawn" },
-  { name: "Marble inlay", tag: "Living craft", text: "Watch artisans set coloured stone into marble, a craft unchanged for centuries.", image: "agra-inlay-print.webp", alt: "An artisan placing coloured stone petals into white marble" },
-  { name: "The Yamuna at dawn", tag: "Riverfront", text: "Morning light over the river and domes, a quiet start before sessions.", image: "agra-sunrise.webp", alt: "The Taj Mahal over the Yamuna in morning light" },
+  { name: "Taj Mahal", tag: "UNESCO World Heritage", distance: "6 km", text: "A symbol of eternal love and one of the Seven Wonders of the World, in white marble with intricate craftsmanship and beautiful gardens.", image: "tour-taj-mahal.webp", alt: "The Taj Mahal glowing at dusk" },
+  { name: "Agra Fort", tag: "Mughal history", distance: "3–4 km", text: "The red sandstone fort that was once the main residence of the Mughal emperors, with impressive palaces and courtyards.", image: "tour-agra-fort.webp", alt: "The red sandstone gateway of a palace at Agra Fort, seen across a lawn" },
+  { name: "Fatehpur Sikri", tag: "UNESCO World Heritage", distance: "40 km", text: "Emperor Akbar’s historic city, famous for the grand Buland Darwaza, its palaces and red sandstone architecture.", image: "tour-fatehpur-sikri.webp", alt: "The towering Buland Darwaza gateway at Fatehpur Sikri" },
+  { name: "Mathura", tag: "Sacred city", distance: "55–60 km", text: "Traditionally known as the birthplace of Lord Krishna, with famous temples, spiritual ghats and a vibrant religious atmosphere.", image: "tour-mathura.webp", alt: "Visitors on the steps of a riverside ghat beside a pink temple" },
+  { name: "Etawah Safari Park", tag: "Wildlife", distance: "125 km", text: "Also known as Etawah Lion Safari, a chance to see wildlife in a naturalistic environment.", image: "tour-etawah-lion.webp", alt: "A lion walking through dry grass under trees" },
+  { name: "Keoladeo National Park", tag: "UNESCO World Heritage", distance: "55–60 km", text: "A paradise for birdwatchers in Bharatpur, known for its migratory birds and peaceful wetlands.", image: "tour-keoladeo.webp", alt: "Flamingos wading in a calm wetland" },
 ];
 
 export const travel = [
