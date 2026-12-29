@@ -1,26 +1,45 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
+import type { CSSProperties } from "react";
 import { sponsorTiers } from "./conference";
 import { SectionHeading } from "./section-heading";
 
-/** Tiers without confirmed sponsors show empty slots. */
+type Sponsor = (typeof sponsorTiers)[number]["sponsors"][number];
+
+/**
+ * One tier's logos, drifting sideways in an endless loop (CSS only). The row holds two identical halves,
+ * each wide enough to fill the lane. Repeats are hidden from screen readers and with reduced motion.
+ */
+function LogoLane({ sponsors }: { sponsors: Sponsor[] }) {
+  const half = sponsors.length * Math.ceil(6 / sponsors.length);
+  return (
+    <div className="logo-lane">
+      <ul style={{ "--cards": half } as CSSProperties}>
+        {Array.from({ length: half * 2 }, (_, index) => {
+          const { name, logo, width, height } = sponsors[index % sponsors.length];
+          return (
+            <li key={index} aria-hidden={index >= sponsors.length || undefined}>
+              <span className="sponsor-logo"><Image src={`/assets/partners/${logo}`} alt="" width={width} height={height} unoptimized /></span>
+              {name}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+/** Partner logos by tier. */
 export function Sponsors() {
   return (
     <section className="section sponsors" id="sponsors" tabIndex={-1} aria-labelledby="sponsors-title">
       <div className="container">
-        <SectionHeading id="sponsors-title" label="Partners & industry leaders" title={<>Our trade <span className="gradient-text">partners</span></>} text="Sponsors and exhibitors will be listed here by tier as each partnership is confirmed." />
+        <SectionHeading id="sponsors-title" label="Partners & industry leaders" title={<>Our trade <span className="gradient-text">partners</span></>} text="The companies that supported APCON 2026. Partners for APCON 2027 will be listed here as each one is confirmed." />
         <div className="sponsor-tiers" data-stagger="">
-          {sponsorTiers.map(({ name, role, slots, sponsors }) => (
+          {sponsorTiers.map(({ name, role, sponsors }) => (
             <div key={name} className="sponsor-tier" data-tier={name.toLowerCase()}>
               <h3>{name}<span>{role}</span></h3>
-              {sponsors.length ? (
-                <ul>{sponsors.map(sponsor => <li key={sponsor.name} className="sponsor-logo"><Image src={`/assets/${sponsor.logo}`} alt={sponsor.name} width={220} height={90} /></li>)}</ul>
-              ) : (
-                <div className="sponsor-slots">
-                  <p>To be announced</p>
-                  {Array.from({ length: slots - 1 }, (_, index) => <span key={index} aria-hidden="true" />)}
-                </div>
-              )}
+              <LogoLane sponsors={sponsors} />
             </div>
           ))}
         </div>

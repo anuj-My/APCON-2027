@@ -125,13 +125,47 @@ export const diagnosticFields = [
   { title: "Molecular pathology", focus: "Genetic insights", tag: "Precision medicine", text: "Tracing the genetic changes behind disease to help match each patient with the right treatment." },
 ];
 
-/** Add `{ name, logo }` (a file under /assets) as each sponsor is confirmed. `slots` sets the empty places. */
-export const sponsorTiers: { name: string; role: string; slots: number; sponsors: { name: string; logo: string }[] }[] = [
-  { name: "Diamond", role: "Title partners", slots: 2, sponsors: [] },
-  { name: "Gold", role: "Premier partners", slots: 3, sponsors: [] },
-  { name: "Silver", role: "Support partners", slots: 4, sponsors: [] },
-  { name: "Bronze", role: "Partners", slots: 4, sponsors: [] },
-  { name: "Associate", role: "Trade partners", slots: 5, sponsors: [] },
+/** Partners of APCON 2026, from apcon2026.com. Replace them as APCON 2027 partners are confirmed. Logos are in /assets/partners. */
+export const sponsorTiers: { name: string; role: string; sponsors: { name: string; logo: string; width: number; height: number }[] }[] = [
+  { name: "Diamond", role: "Title partners", sponsors: [
+    { name: "DSS Imagetech", logo: "dss.webp", width: 231, height: 176 },
+    { name: "Agilent Technologies", logo: "agilent.webp", width: 440, height: 84 },
+  ] },
+  { name: "Gold", role: "Premier partner", sponsors: [
+    { name: "Leica Biosystems", logo: "leica.webp", width: 286, height: 176 },
+  ] },
+  { name: "Silver", role: "Support partners", sponsors: [
+    { name: "Epredia", logo: "epredia.webp", width: 367, height: 176 },
+    { name: "Transasia Bio-Medicals", logo: "transasia.webp", width: 350, height: 102 },
+  ] },
+  { name: "Bronze", role: "Partners", sponsors: [
+    { name: "Agappe Diagnostics", logo: "agappe.webp", width: 440, height: 93 },
+  ] },
+  { name: "Associate", role: "Trade partners", sponsors: [
+    { name: "Suyog Diagnostics", logo: "suyog.webp", width: 288, height: 88 },
+    { name: "Incise - Nikon", logo: "incise-nikon.webp", width: 364, height: 176 },
+    { name: "Transform Healthcare", logo: "transform.webp", width: 206, height: 159 },
+    { name: "Weswox", logo: "weswox.webp", width: 240, height: 142 },
+    { name: "Istos Medical", logo: "istos.webp", width: 219, height: 176 },
+    { name: "Medsol", logo: "medsol.webp", width: 258, height: 72 },
+    { name: "Biogene Technologies", logo: "biogene.webp", width: 208, height: 96 },
+    { name: "Thermo Fisher / Beeline", logo: "thermo-beeline.webp", width: 440, height: 79 },
+    { name: "KSK Diagnostics", logo: "ksk.webp", width: 440, height: 85 },
+    { name: "EziPrep", logo: "eziprep.webp", width: 440, height: 169 },
+    { name: "Dygnova Healthcare", logo: "dygnova.webp", width: 440, height: 139 },
+    { name: "Labmate", logo: "labmate.webp", width: 165, height: 52 },
+    { name: "Cilika - Medprime", logo: "cilika-medprime.webp", width: 440, height: 101 },
+    { name: "HiMedia", logo: "himedia.webp", width: 208, height: 69 },
+    { name: "Vision Diagnostic", logo: "vision.webp", width: 152, height: 88 },
+    { name: "Labindia Healthcare", logo: "labindia.webp", width: 387, height: 176 },
+    { name: "ZenNuc", logo: "zennuc.webp", width: 440, height: 106 },
+    { name: "Labcon", logo: "labcon.webp", width: 198, height: 84 },
+    { name: "Medical Electronic Systems", logo: "mes.webp", width: 150, height: 78 },
+    { name: "AGD Biomedicals", logo: "agd.webp", width: 121, height: 176 },
+    { name: "Optra Ventures", logo: "optraventures.webp", width: 363, height: 62 },
+    { name: "Lawrence & Mayo", logo: "lawrence-mayo.webp", width: 380, height: 66 },
+    { name: "Nucleus Technologies", logo: "nucleus.webp", width: 440, height: 142 },
+  ] },
 ];
 
 export const venueFacts = [

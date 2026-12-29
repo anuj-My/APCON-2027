@@ -22,7 +22,7 @@
 
 ## Content sources
 
-- Use https://apcon2026.com/ (the previous edition) as the reference for which homepage sections and content are needed, not for its design. Do not carry over its 2026 dates, fees, people, sponsors or contacts. It replaces https://ianconbhubaneswar.com/ as the homepage reference. Create original APCON layouts, copy and imagery.
+- Use https://apcon2026.com/ (the previous edition) as the reference for which homepage sections and content are needed, not for its design. Do not carry over its 2026 dates, fees, people or contacts. Its partner logos are the one exception, shown as APCON 2026 partners. It replaces https://ianconbhubaneswar.com/ as the homepage reference. Create original APCON layouts, copy and imagery.
 - The client supplied the six tour places and their distances from the venue in "AGRA TOURIST PLACES.docx". The `tour-*.webp` photos, except the Taj Mahal, come from that file and are for review only until usage rights are confirmed. Source event facts from APCON-approved material.
 
 - Homepage and event identity: APCON 2027 assets and client-approved material.
@@ -106,7 +106,7 @@ Add shared components when useful to both pages. Keep event and contact content 
 - The homepage hero (`components/hero-stage.tsx`) pins the film, then a pointed arch opens over it on scroll to show the photo carousel. `public/assets/jubilee-film.mp4` is a cleaned copy of `lion-hero.mp4` with the mock buttons painted out.
 - Video messages, Organising Committee and Executive Committee share `components/moving-backdrop.tsx` (CSS transforms only, paused off screen, no controls). Their styles are in `app/committee.css`. Add member names and photos in `components/conference.ts`.
 - A floating Theme lab (`components/theme-controls.tsx`) lets the client switch mode, palette and font pairing on any page; the choice persists in localStorage. Remove it, or fix the defaults, once the client chooses.
-- The theme is confirmed by the client; do not change it. Newer homepage sections (updates and shortcuts, diagnostics, sponsors, venue facts, support desks) are styled in `app/home-sections.css`. Shortcuts without an `href` show "Coming soon", and sponsor tiers show empty slots until sponsors are added.
+- The theme is confirmed by the client; do not change it. Newer homepage sections (updates and shortcuts, diagnostics, sponsors, venue facts, support desks) are styled in `app/home-sections.css`. Shortcuts without an `href` show "Coming soon". Sponsor tiers show the APCON 2026 partners (`public/assets/partners`) until the 2027 partners are confirmed.
 - Event content (dates, slides, stats, schedule, programme, registration, committee roles, Agra places, travel) is in `components/conference.ts`. Fees, most names, messages and videos are placeholders until APCON supplies them.
 - The client supplied the dates, theme, proposed venue, secretariat, professional conference organizer and ten-page menu in "APCON 2027 – Website Content". They live in `components/conference.ts`. Use the client's "Organizing" spelling. The venue is still proposed.
 - `iamm.jpg` is the International Academy of Pathology seal. The client's text expands IAP-ID differently, so use only "IAP-ID" until they confirm the full name.

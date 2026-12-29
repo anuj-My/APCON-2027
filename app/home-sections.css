@@ -50,13 +50,27 @@ a.action:hover .action-arrow { transform: translate(3px, -3px); }
 .sponsor-tier[data-tier="bronze"] { --metal: #C07F4A; }
 .sponsor-tier[data-tier="associate"] { --metal: var(--glow); }
 .sponsor-tier h3 span { display: block; margin-top: 4px; font: 400 .9375rem/1.4 var(--sans); letter-spacing: 0; color: var(--muted); }
-.sponsor-tier ul, .sponsor-slots { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; }
-.sponsor-slots > *, .sponsor-logo { display: grid; place-items: center; min-height: 76px; border-radius: var(--radius-sm); }
-.sponsor-slots > * { border: 1.5px dashed color-mix(in srgb, var(--metal) 60%, transparent); color: var(--muted); font-weight: 600; text-align: center; }
-.sponsor-logo { padding: 12px; background: #fff; }
-.sponsor-logo img { max-height: 56px; width: auto; }
-.sponsor-tier[data-tier="diamond"] :is(.sponsor-slots > *, .sponsor-logo) { min-height: 116px; }
+.sponsor-tier ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(142px, 1fr)); gap: 16px 12px; margin: 0; padding: 0; list-style: none; }
+.sponsor-tier li { display: grid; grid-template-rows: auto 1fr; gap: 8px; font-size: .875rem; font-weight: 600; line-height: 1.35; text-align: center; }
+/* Logos keep a white tile in both modes, because most are drawn for white. */
+.sponsor-logo { display: grid; place-items: center; height: 88px; padding: 12px 14px; border-radius: var(--radius-sm); background: #fff; box-shadow: 0 0 0 1px var(--line); }
+.sponsor-logo img { width: auto; height: auto; max-width: 100%; max-height: 64px; }
+.sponsor-tier:not([data-tier="associate"]) ul { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.sponsor-tier[data-tier="diamond"] .sponsor-logo { height: 120px; }
+.sponsor-tier[data-tier="diamond"] .sponsor-logo img { max-height: 88px; }
 .sponsors .registration-foot p { max-width: 60ch; }
+.logo-lane li[aria-hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .sponsor-tier { --card: 236px; --pace: 5s; }
+  .sponsor-tier[data-tier="associate"] { --card: 176px; --pace: 3.7s; }
+  .logo-lane { overflow: hidden; padding-block: 2px; -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  .sponsor-tier .logo-lane ul { display: flex; gap: 0; width: max-content; animation: logo-drift calc(var(--cards) * var(--pace)) linear infinite; }
+  .sponsor-tier:nth-child(even) .logo-lane ul { animation-direction: reverse; }
+  .logo-lane:hover ul { animation-play-state: paused; }
+  /* Spacing sits inside each item, so half the row is exactly one loop. */
+  .logo-lane li, .logo-lane li[aria-hidden] { display: grid; flex: none; width: calc(var(--card) + 14px); padding-inline: 7px; }
+  @keyframes logo-drift { to { transform: translateX(-50%); } }
+}
 
 /* ---------- Tours ---------- */
 .agra-head { margin-bottom: 24px; }
@@ -90,7 +104,6 @@ a.action:hover .action-arrow { transform: translate(3px, -3px); }
   .fields { grid-template-columns: minmax(0, 1fr); }
   .field-card { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
   .field-art { aspect-ratio: auto; }
-  .sponsor-slots > :nth-child(n + 4) { display: none; }
   .venue-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 767.98px) {
@@ -100,8 +113,10 @@ a.action:hover .action-arrow { transform: translate(3px, -3px); }
   .field-card { display: block; }
   .field-art { aspect-ratio: 2; }
   .sponsor-tier { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 20px; }
-  .sponsor-slots > :nth-child(n + 3) { display: none; }
-  .sponsor-tier ul { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sponsor-tier { --card: 190px; }
+  .sponsor-tier[data-tier="associate"] { --card: 150px; }
+  .sponsor-tier[data-tier="associate"] ul { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+  .sponsor-tier:not([data-tier="associate"]) ul { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
   .place-card { aspect-ratio: auto; min-height: 470px; }
 }
 @media (max-width: 519.98px) { .desks, .venue-facts { grid-template-columns: minmax(0, 1fr); } }
