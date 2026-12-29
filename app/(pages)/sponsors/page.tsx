@@ -26,7 +26,7 @@ export default function SponsorsPage() {
       <section className="section on-dark band" aria-labelledby="partner-title">
         <div className="container split">
           <SectionHeading id="partner-title" label="Why partner" title="Five days with the people who choose and use your work" />
-          <ul className="reason-list" data-stagger="">
+          <ul className="reason-list" data-stagger="list">
             {partnerReasons.map(({ title, text }) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}
           </ul>
         </div>

@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
-import { registrationWindows } from "../../../components/conference";
 import { registrationQuestions, registrationSteps } from "../../../components/page-content";
 import { NextPages, PageBanner, Questions, Steps } from "../../../components/page-shell";
 import { PassPlanner } from "../../../components/pass-planner";
+import { FeeTable, GstNote } from "../../../components/fee-table";
 import { SectionHeading } from "../../../components/section-heading";
 
-export const metadata: Metadata = { title: "Registration | APCON 2027", description: "Delegate categories, registration windows and a pass planner for APCON 2027 in Agra." };
+export const metadata: Metadata = { title: "Registration | APCON 2027", description: "Registration fees, dates and a pass planner for APCON 2027 in Agra." };
 
 export default function RegistrationPage() {
   return (
     <>
       <PageBanner page="Registration" title="Registration" lead="Registration opens soon. Plan your delegate pass now and tell us you are coming." image="tour-taj-mahal.webp"
-        facts={[["Status", "Opens soon"], ["Fees", "To be announced"], ["Conference", "1–5 December 2027"]]}>
+        facts={[["Status", "Opens soon"], ["Early bird", "Until 31 March 2027"], ["Conference", "1–5 December 2027"]]}>
         <a className="button button-gold" href="#pass">Plan my pass</a>
+        <a className="text-link" href="#fees">See the fees</a>
       </PageBanner>
 
       <section className="section wash" id="pass" aria-labelledby="pass-title">
@@ -29,16 +30,11 @@ export default function RegistrationPage() {
         </div>
       </section>
 
-      <section className="section wash-flip" aria-labelledby="windows-title">
+      <section className="section wash-flip" id="fees" aria-labelledby="fees-title">
         <div className="container">
-          <SectionHeading id="windows-title" label="Registration windows" title="Register early, pay less" text="Three windows are planned. Dates and fees will be published together." />
-          <div className="tiers" data-stagger="">
-            {registrationWindows.map(({ name, period, note, featured }) => (
-              <article key={name} className={`tier card${featured ? " tier-featured" : ""}`} data-tilt="">
-                <h3>{name}</h3><p className="tier-period">{period}</p><p className="tier-price">Fee <span>TBA</span></p><p>{note}</p>
-              </article>
-            ))}
-          </div>
+          <SectionHeading id="fees-title" label="Registration fees" title="Register early, pay less" text="Fees rise in four steps, from the early-bird rate to spot registration." />
+          <FeeTable labelledBy="fees-title" />
+          <GstNote />
         </div>
       </section>
 

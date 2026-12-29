@@ -373,10 +373,15 @@ fieldset, legend { padding: 0; border: 0; min-width: 0; }
   .js [data-reveal="blur"]:not(.is-in) { filter: blur(14px); }
   .js [data-reveal="mask"] { clip-path: inset(0 0 0 0 round var(--radius-lg)); }
   .js [data-reveal="mask"]:not(.is-in) { opacity: 1; clip-path: inset(18% 12% 18% 12% round var(--radius-lg)); --reveal-scale: 1.06; --reveal-y: 0px; }
-  /* Children of a stagger group reveal one after another. */
-  .js [data-stagger].is-in > * { transition-delay: calc(var(--i, 0) * 90ms); }
-  .js [data-stagger]:not(.is-in) > * { opacity: 0; translate: 0 32px; }
-  .js [data-stagger] > * { transition: opacity var(--reveal) var(--ease-out), translate var(--reveal) var(--ease-out), transform .25s var(--ease-out), box-shadow .3s, border-color .3s; }
+  /* Cards scale up one after another. An animation leaves each card's own hover transitions alone. */
+  .js [data-stagger=""] > :not(.is-in) { opacity: 0; scale: .8; }
+  .js [data-stagger=""] > .is-in { animation: card-in .75s var(--ease-out) var(--wait, 0ms) backwards; }
+  :where([data-stagger=""] > *) { transition: transform .25s var(--ease-out), box-shadow .3s, border-color .3s; }
+  @keyframes card-in { from { opacity: 0; scale: .8; } }
+  /* Rows of text (data-stagger="list") rise together as one group. */
+  .js [data-stagger="list"].is-in > * { transition-delay: calc(var(--i, 0) * 90ms); }
+  .js [data-stagger="list"]:not(.is-in) > * { opacity: 0; translate: 0 32px; }
+  .js [data-stagger="list"] > * { transition: opacity var(--reveal) var(--ease-out), translate var(--reveal) var(--ease-out), transform .25s var(--ease-out), box-shadow .3s, border-color .3s; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { --feedback: 0ms !important; --reveal: 0ms !important; }

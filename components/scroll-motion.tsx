@@ -11,6 +11,9 @@ declare global {
 }
 type LenisScroller = { destroy(): void; scrollTo(top: number, options: { duration: number; easing: (t: number) => number }): void };
 
+/** Milliseconds between one card and the next. */
+const CARD_STEP = 140;
+
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 4);
 
 /** Scroll reveals, count-ups, header state and progress for every page. CSS does the animating. */
@@ -145,9 +148,19 @@ export function ScrollMotion() {
 
   useEffect(() => {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.querySelectorAll<HTMLElement>("[data-stagger]").forEach(group => {
+    document.querySelectorAll<HTMLElement>("[data-stagger='list']").forEach(group => {
       Array.from(group.children).forEach((child, index) => (child as HTMLElement).style.setProperty("--i", String(index)));
     });
+    // When the next card in each group may start, so cards that arrive together still take turns.
+    const nextStart = new Map<Element, number>();
+    function queueCard(card: HTMLElement) {
+      const group = card.parentElement;
+      if (!group?.matches("[data-stagger='']")) return;
+      const now = performance.now();
+      const start = Math.max(now, nextStart.get(group) ?? 0);
+      nextStart.set(group, start + CARD_STEP);
+      card.style.setProperty("--wait", `${Math.round(start - now)}ms`);
+    }
     const frames = new Set<number>();
 
     function countUp(element: HTMLElement) {
@@ -167,12 +180,13 @@ export function ScrollMotion() {
         if (!entry.isIntersecting) continue;
         const element = entry.target as HTMLElement;
         observer.unobserve(element);
+        queueCard(element);
         element.classList.add("is-in");
         if (element.dataset.count && !reduced) countUp(element);
       }
     }, { rootMargin: "0px 0px -8% 0px", threshold: .12 });
 
-    document.querySelectorAll("[data-reveal], [data-stagger], [data-count]").forEach(element => observer.observe(element));
+    document.querySelectorAll("[data-reveal], [data-stagger='list'], [data-stagger=''] > *, [data-count]").forEach(element => observer.observe(element));
     return () => {
       observer.disconnect();
       frames.forEach(cancelAnimationFrame);

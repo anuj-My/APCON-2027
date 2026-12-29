@@ -3,8 +3,8 @@
 .home:focus, .home [tabindex="-1"]:focus { outline: none; }
 .section { padding-block: var(--section-gap); position: relative; }
 /* Washes fade to the page colour at both edges, so neighbouring sections meet without a seam. */
-:is(.about, .registration, .save-date) { background: var(--grad-wash); }
-:is(.dates, .agra) { background: var(--grad-wash-flip); }
+:is(.message, .registration, .save-date) { background: var(--grad-wash); }
+:is(.dates, .agra, .venue-intro) { background: var(--grad-wash-flip); }
 .section-heading { max-width: 760px; margin-bottom: clamp(36px, 5vw, 64px); }
 .section-heading h2 { margin-block: 16px 18px; }
 .section-heading .lead { max-width: 58ch; }
@@ -122,23 +122,18 @@
   .hero-slides::after { background: linear-gradient(0deg, #fff 45%, rgb(255 255 255 / 70%) 62%, transparent 84%); }
 }
 
-/* ---------- About ---------- */
-.about-grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(40px, 7vw, 110px); align-items: center; }
-.about-media { position: relative; }
-.about-photo { overflow: hidden; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
-.about-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-.about-float { position: absolute; right: -28px; bottom: 40px; display: flex; align-items: center; gap: 14px; padding: 18px 22px; }
-.about-float > span { font: 800 3.2rem/1 var(--display); letter-spacing: -.04em; }
-.about-float sup { font-size: .4em; }
-.about-float .gold-text { background-image: var(--grad-gold-deep); }
-.about-float p { font-weight: 600; font-size: .9rem; line-height: 1.35; }
-.about-body { margin-top: 16px; color: var(--muted); max-width: 60ch; }
-.welcome-note { margin-top: 32px; padding: 28px 28px 24px; }
-.welcome-quote { color: var(--accent); margin-bottom: 8px; }
-.welcome-text { font: 600 clamp(1.1rem, 1.5vw, 1.3rem)/1.5 var(--display); letter-spacing: -.01em; }
-.welcome-note figcaption { display: flex; align-items: center; gap: 14px; margin-top: 20px; font-size: .875rem; color: var(--muted); }
-.welcome-note strong { display: block; color: var(--text); font-size: 1rem; }
-.avatar { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--grad-action); color: #fff; font-weight: 700; flex-shrink: 0; }
+/* ---------- Message from the Organizing Secretary ---------- */
+.message-grid { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: clamp(40px, 7vw, 110px); align-items: center; }
+.message-grid .section-heading { margin-bottom: 0; }
+.message-portrait { text-align: center; }
+.message-portrait p { margin-top: 22px; color: var(--muted); }
+.message-portrait strong { display: block; color: var(--text); font: 700 1.5rem/1.3 var(--display); }
+.message-grid .lead { max-width: 60ch; }
+.message-note { margin-top: 28px; padding: clamp(24px, 3vw, 36px); }
+.message-note > svg { color: var(--accent); margin-bottom: 8px; }
+.message-note :is(blockquote, svg + p) { font: 600 clamp(1.1rem, 1.5vw, 1.3rem)/1.55 var(--display); }
+.message-note blockquote p + p { margin-top: 14px; }
+.message-note figcaption { margin-top: 16px; color: var(--muted); }
 
 /* ---------- Video messages ---------- */
 .films { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
@@ -322,9 +317,8 @@
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1023.98px) {
-  .about-grid, .jubilee-grid, .venue-grid { grid-template-columns: minmax(0, 1fr); }
-  .about-media { max-width: 520px; }
-  .about-float { right: 16px; }
+  .message-grid, .jubilee-grid, .venue-grid { grid-template-columns: minmax(0, 1fr); }
+  .message-portrait { width: min(100%, 260px); margin-inline: auto; }
   .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
   .timeline::before, .timeline::after { display: none; }
   .bento-card, .bento-card:nth-child(n) { grid-column: span 3; }
@@ -344,8 +338,6 @@
   .tiers { grid-template-columns: minmax(0, 1fr); }
   .tier { padding: 28px; }
   .registration-foot { padding: 18px; }
-  .about-float { right: 12px; bottom: -24px; padding: 12px 16px; }
-  .about-float > span { font-size: 2.4rem; }
 }
 @media (max-width: 1180px) {
   .institution { gap: 14px; padding: 18px; }

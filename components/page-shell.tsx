@@ -46,7 +46,7 @@ export function Questions({ items }: { items: { q: string; a: string }[] }) {
 
 export function Steps({ items }: { items: { title: string; text: string }[] }) {
   return (
-    <ol className="timeline steps" data-stagger="">
+    <ol className="timeline steps" data-stagger="list">
       {items.map(({ title, text }, index) => (
         <li key={title} className="timeline-item"><span className="timeline-dot" aria-hidden="true">{index + 1}</span><h3>{title}</h3><p>{text}</p></li>
       ))}

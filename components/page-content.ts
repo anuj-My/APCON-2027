@@ -1,5 +1,5 @@
 // Copy for the inner pages. The client supplied no text for these, so everything here is a working draft.
-// Fees, deadlines, names and hotels are left out on purpose until APCON confirms them.
+// Unconfirmed deadlines, names and hotels are left out on purpose. The client's fees are in conference.ts.
 import { conference, organizer } from "./conference";
 
 /** Opens the visitor's own email app. Nothing is sent from the website. */
@@ -87,8 +87,8 @@ export const registrationSteps = [
 ];
 
 export const registrationQuestions = [
-  { q: "When does registration open?", a: "The date has not been announced yet. It will appear on this page and in the updates on the homepage." },
-  { q: "How much will it cost?", a: "Fees for each category will be published when registration opens." },
+  { q: "When does registration open?", a: "The date has not been announced yet. It will appear on this page." },
+  { q: "How much will it cost?", a: "It depends on your category and when you register. The fee table on this page lists every rate. Fees exclude 18% GST." },
   { q: "Does the pass planner register me?", a: "No. It prepares an email to the conference organizer so you can ask questions early. Your place is only confirmed through official registration." },
   { q: "Can I register a group?", a: "Email the organizer with the number of delegates and your institution, and they will guide you." },
 ];

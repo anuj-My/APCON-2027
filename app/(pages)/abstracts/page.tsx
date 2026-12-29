@@ -32,7 +32,7 @@ export default function AbstractsPage() {
       <section className="section on-dark band" aria-labelledby="themes-title">
         <div className="container">
           <SectionHeading id="themes-title" label="Suggested topics" title="Where does your work belong?" text="Topic areas under consideration for oral and poster sessions." />
-          <ul className="theme-cloud" data-stagger="">{abstractThemes.map(theme => <li key={theme}>{theme}</li>)}</ul>
+          <ul className="theme-cloud" data-stagger="list">{abstractThemes.map(theme => <li key={theme}>{theme}</li>)}</ul>
         </div>
       </section>
       <NextPages links={[{ href: "/programme", name: "Scientific Programme", text: "See where it fits" }, { href: "/registration", name: "Registration", text: "Presenters attend too" }]} />

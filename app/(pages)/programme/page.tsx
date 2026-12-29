@@ -30,7 +30,7 @@ export default function ProgrammePage() {
       <section className="section on-dark band" id="workshops" aria-labelledby="workshops-title">
         <div className="container split">
           <SectionHeading id="workshops-title" label="Workshops & CME" title="Learn it at the bench" text="Topics under consideration for the pre-conference day. Seats and final topics will be announced." />
-          <ul className="reason-list" data-stagger="">
+          <ul className="reason-list" data-stagger="list">
             {workshops.map(({ title, text }) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}
           </ul>
         </div>

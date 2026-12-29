@@ -44,7 +44,7 @@ export default function AboutPage() {
       <section className="section" aria-labelledby="reasons-title">
         <div className="container split">
           <SectionHeading id="reasons-title" label="Why attend" title="Come with a question. Leave with colleagues." />
-          <ul className="reason-list" data-stagger="">
+          <ul className="reason-list" data-stagger="list">
             {reasons.map(({ title, text }) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}
           </ul>
         </div>

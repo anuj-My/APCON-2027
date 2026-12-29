@@ -127,7 +127,7 @@ export function Motion() {
         <h2>Motion</h2>
         <button type="button" className="button button-outline" id="replay">Replay reveals</button>
       </div>
-      <p className="guide-note motion-normal">Sections reveal once as they scroll into view, over {motion.reveal} ms with a soft ease-out. Groups stagger by 90 ms. Controls respond in {motion.feedback} ms.</p>
+      <p className="guide-note motion-normal">Sections reveal once as they scroll into view, over {motion.reveal} ms with a soft ease-out. Cards scale up one by one, 140 ms apart, as each comes into view. Text rows follow each other by 90 ms. Controls respond in {motion.feedback} ms.</p>
       <p className="guide-note motion-reduced">Reduced motion is on. Content appears without movement and controls change immediately.</p>
       <div className="reveal-grid">
         {reveals.map(type => (

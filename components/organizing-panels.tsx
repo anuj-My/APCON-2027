@@ -8,7 +8,7 @@ import { organizingCommittee } from "./conference";
 export function OrganizingPanels() {
   const [open, setOpen] = useState(() => Math.max(0, organizingCommittee.findIndex(({ name }) => name)));
   return (
-    <ul className="organisers" data-reveal="up">
+    <ul className="organisers" data-stagger="">
       {organizingCommittee.map(({ role, name, photo, remit }, index) => (
         <li key={role} className="organiser" data-open={open === index}
           onPointerEnter={event => { if (event.pointerType === "mouse") setOpen(index); }}>
