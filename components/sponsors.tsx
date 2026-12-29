@@ -1,0 +1,53 @@
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
+import type { CSSProperties } from "react";
+import { sponsorTiers } from "./conference";
+import { SectionHeading } from "./section-heading";
+
+type Sponsor = (typeof sponsorTiers)[number]["sponsors"][number];
+
+/**
+ * One tier's logos, drifting sideways in an endless loop (CSS only). The row holds two identical halves,
+ * each wide enough to fill the lane. Repeats are hidden from screen readers and with reduced motion.
+ */
+function LogoLane({ sponsors }: { sponsors: Sponsor[] }) {
+  const half = sponsors.length * Math.ceil(6 / sponsors.length);
+  return (
+    <div className="logo-lane">
+      <ul style={{ "--cards": half } as CSSProperties}>
+        {Array.from({ length: half * 2 }, (_, index) => {
+          const { name, logo, width, height } = sponsors[index % sponsors.length];
+          return (
+            <li key={index} aria-hidden={index >= sponsors.length || undefined}>
+              <span className="sponsor-logo"><Image src={`/assets/partners/${logo}`} alt="" width={width} height={height} unoptimized /></span>
+              {name}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+/** Partner logos by tier. */
+export function Sponsors() {
+  return (
+    <section className="section sponsors" id="sponsors" tabIndex={-1} aria-labelledby="sponsors-title">
+      <div className="container">
+        <SectionHeading id="sponsors-title" label="Partners & industry leaders" title={<>Our trade <span className="gradient-text">partners</span></>} text="The companies that supported APCON 2026. Partners for APCON 2027 will be listed here as each one is confirmed." />
+        <div className="sponsor-tiers" data-stagger="">
+          {sponsorTiers.map(({ name, role, sponsors }) => (
+            <div key={name} className="sponsor-tier" data-tier={name.toLowerCase()}>
+              <h3>{name}<span>{role}</span></h3>
+              <LogoLane sponsors={sponsors} />
+            </div>
+          ))}
+        </div>
+        <div className="registration-foot" data-reveal="up">
+          <p><strong>Exhibit at the Platinum Jubilee.</strong> Ask the secretariat about sponsorship and stalls.</p>
+          <a className="button button-gradient" href="#support">Enquire about sponsorship <ArrowUpRight size={18} aria-hidden="true" /></a>
+        </div>
+      </div>
+    </section>
+  );
+}

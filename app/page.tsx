@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties } from "react";
 import {
   ArrowUpRight, Award, BookOpen, CalendarPlus, Car, FileText, FlaskConical, Plane, Play, Quote, TrainFront,
 } from "lucide-react";
 import {
-  calendarFile, conference, delegateCategories, executiveCommittee, keyDates, programmeTracks, registrationWindows, stats, travel,
+  calendarFile, conference, delegateCategories, executiveCommittee, keyDates, programmeTracks, registrationWindows, stats, travel, venueFacts,
 } from "../components/conference";
 import { partners } from "../components/brand";
 import { HeroStage } from "../components/hero-stage";
@@ -14,10 +14,15 @@ import { JubileeMedallion } from "../components/jubilee-medallion";
 import { AgraGallery } from "../components/agra-gallery";
 import { ArchPortrait } from "../components/arch-portrait";
 import { MovingBackdrop } from "../components/moving-backdrop";
-import { OrganisingPanels } from "../components/organising-panels";
-import { SectionFilm } from "../components/section-film";
+import { OrganizingPanels } from "../components/organizing-panels";
+import { DelegateHub } from "../components/delegate-hub";
+import { Diagnostics } from "../components/diagnostics";
+import { SectionHeading } from "../components/section-heading";
+import { Sponsors } from "../components/sponsors";
+import { SupportDesks } from "../components/support-desks";
 import "./home.css";
 import "./committee.css";
+import "./home-sections.css";
 
 export const metadata: Metadata = {
   title: "APCON 2027 · Platinum Jubilee in Agra",
@@ -28,16 +33,6 @@ const trackIcons = [BookOpen, FileText, FlaskConical, Award];
 const travelIcons = [Plane, TrainFront, Car];
 const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
 
-function SectionHeading({ label, title, text, id }: { label: string; title: ReactNode; text?: string; id: string }) {
-  return (
-    <div className="section-heading" data-reveal="up">
-      <p className="label">{label}</p>
-      <h2 id={id}>{title}</h2>
-      {text && <p className="lead">{text}</p>}
-    </div>
-  );
-}
-
 export default function HomePage() {
   return (
     <div className="home" id="home" tabIndex={-1}>
@@ -45,6 +40,7 @@ export default function HomePage() {
       <SiteHeader />
       <main id="main">
         <HeroStage />
+        <DelegateHub />
 
         {/* About and welcome */}
         <section className="section about" id="about" tabIndex={-1} aria-labelledby="about-title">
@@ -60,7 +56,7 @@ export default function HomePage() {
             </div>
             <div>
               <SectionHeading id="about-title" label="Welcome to APCON 2027" title={<>Seventy-five years of <span className="gradient-text">pathology</span>, meeting in Agra</>} />
-              <p className="lead" data-reveal="up" style={delay(100)}>Agra welcomes the pathology community for the Platinum Jubilee of the Annual Conference of IAPM and IAP-ID.</p>
+              <p className="lead" data-reveal="up" style={delay(100)}>Join us in celebrating a remarkable milestone in the field of pathology. APCON 2027 marks the 75th Platinum Jubilee of the Annual Conference of IAPM and IAP-ID.</p>
               <p className="about-body" data-reveal="up" style={delay(180)}>For a trainee presenting a first case or a colleague returning for the 75th edition, APCON is a place to compare observations, discuss diagnostic challenges and meet the people behind the research.</p>
               <figure className="welcome-note card card-gradient" data-reveal="up" style={delay(260)}>
                 <Quote className="welcome-quote" size={30} aria-hidden="true" />
@@ -73,11 +69,11 @@ export default function HomePage() {
 
         {/* Video messages */}
         <section className="section messages has-backdrop" id="messages" aria-labelledby="messages-title">
-          <MovingBackdrop label="video messages" />
+          <MovingBackdrop />
           <div className="container">
-            <SectionHeading id="messages-title" label="Video messages" title="A word from the organisers" />
+            <SectionHeading id="messages-title" label="Video messages" title="A word from the organizers" />
             <div className="films" data-stagger="">
-              {["Organising Chairperson", "Organising Secretary"].map(role => (
+              {["Organizing Chairperson", "Organizing Secretary"].map(role => (
                 <article key={role} className="film-slot card">
                   <div className="film-screen"><span><Play size={26} aria-hidden="true" /></span></div>
                   <h3>{role}</h3>
@@ -93,7 +89,7 @@ export default function HomePage() {
           <div className="container jubilee-grid">
             <JubileeMedallion />
             <div>
-              <SectionHeading id="jubilee-title" label="The Platinum Jubilee" title="A milestone edition" text="Five days of science, fellowship and celebration, as the association marks its 75th annual meeting." />
+              <SectionHeading id="jubilee-title" label="The Platinum Jubilee" title="A milestone edition" text={`${conference.theme}. Five days of science, fellowship and celebration.`} />
               <dl className="stats" data-stagger="">
                 {stats.map(({ value, suffix, label, draft }) => (
                   <div key={label} className="stat">
@@ -102,7 +98,7 @@ export default function HomePage() {
                   </div>
                 ))}
               </dl>
-              <p className="stats-note" data-reveal="up">* Figures shown on the draft poster. Awaiting organiser confirmation.</p>
+              <p className="stats-note" data-reveal="up">* Figures shown on the draft poster. Awaiting organizer confirmation.</p>
             </div>
           </div>
         </section>
@@ -145,6 +141,8 @@ export default function HomePage() {
           </div>
         </section>
 
+        <Diagnostics />
+
         {/* Registration */}
         <section className="section registration" id="registration" tabIndex={-1} aria-labelledby="registration-title">
           <div className="container">
@@ -162,7 +160,7 @@ export default function HomePage() {
             </div>
             <div className="registration-foot" data-reveal="up">
               <div className="category-chips">{delegateCategories.map(category => <span className="chip" key={category}>{category}</span>)}</div>
-              <a className="button button-gradient" href="/contact">Ask the secretariat <ArrowUpRight size={18} aria-hidden="true" /></a>
+              <a className="button button-gradient" href="#support">Ask the secretariat <ArrowUpRight size={18} aria-hidden="true" /></a>
             </div>
           </div>
         </section>
@@ -170,7 +168,7 @@ export default function HomePage() {
         {/* Host institutions */}
         <section className="section hosts" id="hosts" aria-labelledby="hosts-title">
           <div className="container">
-            <SectionHeading id="hosts-title" label="Our hosts" title="The institutions behind the Jubilee" text="Organised by the associations and hosted in Agra." />
+            <SectionHeading id="hosts-title" label="Our hosts" title="The institutions behind the Jubilee" text="Organized by the associations and hosted in Agra." />
             <div className="institutions" data-stagger="">
               {partners.map(({ file, name, width, height }) => (
                 <figure key={file} className="institution card" data-tilt="">
@@ -182,18 +180,18 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Organising committee */}
+        {/* Organizing committee */}
         <section className="section on-dark has-backdrop" id="committee" tabIndex={-1} aria-labelledby="committee-title">
-          <MovingBackdrop label="organising committee" />
+          <MovingBackdrop />
           <div className="container">
-            <SectionHeading id="committee-title" label="APCON 2027, Agra" title={<>Organising <span className="gold-text">Committee</span></>} text="The team preparing the Jubilee conference. Names and portraits will be added once confirmed." />
-            <OrganisingPanels />
+            <SectionHeading id="committee-title" label="APCON 2027, Agra" title={<>Organizing <span className="gold-text">Committee</span></>} text="The team preparing the Jubilee conference. Names and portraits will be added once confirmed." />
+            <OrganizingPanels />
           </div>
         </section>
 
         {/* Executive committee */}
         <section className="section has-backdrop" id="executive-committee" tabIndex={-1} aria-labelledby="executive-title">
-          <MovingBackdrop label="executive committee" />
+          <MovingBackdrop />
           <div className="container">
             <SectionHeading id="executive-title" label="The association" title={<>Executive <span className="gold-text gold-text-deep">Committee</span></>} text="The office bearers and members who guide the association." />
             <ul className="executive-grid" data-stagger="">
@@ -207,25 +205,26 @@ export default function HomePage() {
           </div>
         </section>
 
+        <Sponsors />
+
         {/* Agra */}
         <section className="section agra" id="agra" tabIndex={-1} aria-labelledby="agra-title">
           <div className="container agra-head">
-            <SectionHeading id="agra-title" label="Host city" title={<>Postcards from <span className="gradient-text">Agra</span></>} text="Between sessions, the Mughal city is on your doorstep. Leave a morning free for the river." />
+            <SectionHeading id="agra-title" label="Tours & sightseeing" title={<>Postcards from <span className="gradient-text">Agra</span></>} text="Six places to see around the conference, from the Taj Mahal to the wetlands of Bharatpur. Distances are from the venue." />
           </div>
           <div className="container"><AgraGallery /></div>
         </section>
 
         {/* Venue and travel */}
         <section className="venue" id="venue" aria-labelledby="venue-title">
-          <Image className="venue-image" src="/assets/travel-railway-platform.webp" alt="" width={1600} height={800} sizes="100vw" />
-          <SectionFilm src="/assets/travel-platform-loop.mp4" className="venue-image" label="travel background video" />
+          <Image className="venue-image slow-zoom" src="/assets/travel-railway-platform.webp" alt="" width={1600} height={800} sizes="100vw" />
           <div className="container venue-grid">
             <div data-reveal="left">
               <p className="label">Venue & travel</p>
               <h2 id="venue-title">Getting to Agra</h2>
-              <p className="venue-lead">{conference.venue}. Agra is well connected by air, rail and expressway from Delhi and across India.</p>
-              <a className="button button-white" href="https://www.google.com/maps/search/?api=1&query=Agra%2C+Uttar+Pradesh%2C+India" target="_blank" rel="noopener noreferrer">
-                Agra on Google Maps <ArrowUpRight size={18} aria-hidden="true" />
+              <p className="venue-lead">{conference.venueStatus}: {conference.venue}, {conference.venueHost}. Agra is well connected by air, rail and expressway from Delhi and across India.</p>
+              <a className="button button-white" href={conference.mapUrl} target="_blank" rel="noopener noreferrer">
+                Open the map <ArrowUpRight size={18} aria-hidden="true" />
               </a>
             </div>
             <ul className="travel" data-stagger="">
@@ -240,7 +239,14 @@ export default function HomePage() {
               })}
             </ul>
           </div>
+          <div className="container">
+            <dl className="venue-facts" data-stagger="">
+              {venueFacts.map(({ label, value }) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+            </dl>
+          </div>
         </section>
+
+        <SupportDesks />
 
         {/* Save the date */}
         <section className="section save-date" id="save-date" aria-labelledby="save-title">
@@ -249,10 +255,10 @@ export default function HomePage() {
               <span className="save-glow" aria-hidden="true" />
               <p className="label">Save the date</p>
               <h2 id="save-title"><span className="gold-text">{conference.dates}</span></h2>
-              <p>Keep a tentative hold for APCON in Agra. The organisers will confirm the final dates.</p>
+              <p>{conference.theme}, in Agra.</p>
               <div className="hero-actions">
-                <a className="button button-gold" download="APCON-2027-proposed.ics" href={calendarFile()}><CalendarPlus size={18} aria-hidden="true" /> Add to calendar</a>
-                <a className="button button-glass" href="/contact">Contact the secretariat</a>
+                <a className="button button-gold" download="APCON-2027.ics" href={calendarFile()}><CalendarPlus size={18} aria-hidden="true" /> Add to calendar</a>
+                <a className="button button-glass" href="#support">Contact the secretariat</a>
               </div>
             </div>
           </div>

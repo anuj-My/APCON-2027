@@ -115,7 +115,7 @@ export function HeroStage() {
             <div className="hero-copy">
               <h1 id="conference-name">{conference.name}</h1>
               <p className="hero-subtitle">75th Annual Conference of IAPM and <span className="nowrap">IAP-ID</span></p>
-              <p className="hero-when"><strong>{conference.dates}</strong> <span>{conference.city}. Dates are proposed.</span></p>
+              <p className="hero-when"><strong>{conference.dates}</strong> <span>{conference.city}</span></p>
               <div className="hero-actions">
                 <a className="button" href="#registration">Registration details</a>
                 <a className="hero-link" href="#programme">See the programme</a>

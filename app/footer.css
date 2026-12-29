@@ -26,7 +26,7 @@
   opacity: .6;
 }
 /* The page holds still once its end is reached, and the footer slides up over it.
-   scroll-motion.tsx measures --page-h and lifts the pin while a link jumps to a section. */
+   scroll-motion.tsx measures --page-h and lifts the pin briefly to find where a section link should land. */
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-unpinned]) body > :has(> #main) { position: sticky; top: calc(100svh - var(--page-h, 99999px)); }
 }
@@ -66,7 +66,7 @@
 
 .footer-main {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, .8fr)) minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr) minmax(0, .9fr) minmax(0, 1.2fr);
   gap: clamp(28px, 4vw, 64px);
   padding-block: clamp(48px, 6vw, 80px) 32px;
 }
@@ -77,7 +77,10 @@
 .footer-partners { padding: 10px 16px; }
 .footer-partners .partner-marks img { height: 60px; }
 .site-footer h2:not(.footer-cta h2) { font: 700 .78rem/1.4 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
-.footer-main nav { display: flex; flex-direction: column; align-items: flex-start; }
+.footer-pages > div { columns: 2; column-gap: 20px; }
+.footer-pages a { display: block; width: fit-content; }
+.footer-contact p { color: var(--muted); }
+.footer-contact strong { display: block; color: #fff; }
 .footer-main nav a {
   padding-block: 6px;
   color: var(--muted);
@@ -86,7 +89,6 @@
   transition: color var(--feedback), background-size .35s var(--ease-out), translate .3s var(--ease-out);
 }
 .footer-main nav a:hover { color: #fff; background-size: 100% 1.5px; translate: 4px 0; }
-.footer-note { color: var(--accent); font-size: .85rem; }
 .site-footer address { display: grid; gap: 12px; margin-top: 12px; font-style: normal; color: var(--muted); }
 .site-footer address span { display: flex; gap: 10px; overflow-wrap: anywhere; }
 .site-footer address svg { width: 17px; height: 17px; flex-shrink: 0; margin-top: 4px; color: var(--accent); }
@@ -143,7 +145,8 @@
 @media (max-width: 560px) {
   .footer-scene::after { background: linear-gradient(color-mix(in srgb, var(--brand-deep) 25%, transparent), color-mix(in srgb, var(--brand-deep) 80%, transparent) 38%); }
   .footer-main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .footer-main > div:last-child { grid-column: 1 / -1; }
+  .footer-main > * { grid-column: 1 / -1; }
   .footer-partners .partner-marks img { height: 52px; }
   .footer-bottom { padding-bottom: 76px; }
 }
+@media (max-width: 480px) { .footer-wordmark { font-size: calc(16vw * var(--display-scale)); } }

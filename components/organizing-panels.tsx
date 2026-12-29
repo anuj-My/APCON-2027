@@ -2,14 +2,14 @@
 
 import { useState } from "react";
 import { ArchPortrait } from "./arch-portrait";
-import { organisingCommittee } from "./conference";
+import { organizingCommittee } from "./conference";
 
 /** Panels that open on hover, focus or tap. One is always open. */
-export function OrganisingPanels() {
-  const [open, setOpen] = useState(0);
+export function OrganizingPanels() {
+  const [open, setOpen] = useState(() => Math.max(0, organizingCommittee.findIndex(({ name }) => name)));
   return (
     <ul className="organisers" data-reveal="up">
-      {organisingCommittee.map(({ role, name, photo, remit }, index) => (
+      {organizingCommittee.map(({ role, name, photo, remit }, index) => (
         <li key={role} className="organiser" data-open={open === index}
           onPointerEnter={event => { if (event.pointerType === "mouse") setOpen(index); }}>
           <button type="button" aria-expanded={open === index} aria-controls={`organiser-${index}`}

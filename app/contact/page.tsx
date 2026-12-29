@@ -3,7 +3,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ChevronRight, MapPin } from "lucide-react";
 import { SiteHeader } from "../../components/site-header";
-import { SectionFilm } from "../../components/section-film";
 import { conference } from "../../components/conference";
 import "../home.css";
 import "./contact.css";
@@ -23,7 +22,7 @@ export default function ContactPage() {
   return (
     <div id="top" tabIndex={-1}>
       <a className="skip-link" href="#main">Skip to content</a>
-      <SiteHeader onContact />
+      <SiteHeader />
       <main id="main" className="contact-main" tabIndex={-1}>
         <header className="contact-hero">
           <div className="container contact-spread">
@@ -48,8 +47,7 @@ export default function ContactPage() {
             <h2 id="secretariat-heading">Conference secretariat</h2>
             <p>For questions about attending or taking part in APCON 2027, the secretariat’s email address and telephone number will appear here once confirmed.</p>
             <div className="secretariat-film">
-              <Image src="/assets/contact-courtyard-poster.webp" width={960} height={480} sizes="(max-width: 767px) 100vw, 600px" alt="" />
-              <SectionFilm src="/assets/contact-courtyard-loop.mp4" className="secretariat-video" label="courtyard video" />
+              <Image className="slow-zoom" src="/assets/contact-courtyard-poster.webp" width={960} height={480} sizes="(max-width: 767px) 100vw, 600px" alt="" />
             </div>
           </section>
           <nav className="contact-resources" aria-labelledby="delegate-heading">
