@@ -13,7 +13,7 @@ export function Highlights() {
         <SectionHeading id="highlights-title" label="Five days in Agra" title={<>Conference <span className="gradient-text">highlights</span></>} text="What we are planning for the Platinum Jubilee. The scientific committee will confirm the final programme." />
         <ul className="highlight-grid" data-stagger="">
           {highlights.map(({ title, when, text }, index) => {
-            const photo = index === 0 ? "pathology-lab.webp" : index === highlights.length - 1 ? "agra-night.webp" : null;
+            const photo = index === 0 ? "pathology-lab.webp" : index === highlights.length - 1 ? "tajmahal.jpeg" : null;
             const Icon = icons[index - 1];
             return (
               <li key={title} className={photo ? "highlight highlight-photo" : "highlight card"}>

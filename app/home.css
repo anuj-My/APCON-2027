@@ -113,6 +113,19 @@
   .hero-carousel-nav { padding: 12px 16px 4px; }
   .hero-carousel-nav > div { padding-right: 40px; }
 }
+/* Phones held sideways: copy and carousel sit side by side, clear of the header. */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero-content { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 20px; padding-block: 80px 14px; }
+  .hero-copy h1 { font-size: calc(2.7rem * var(--display-scale)); }
+  .hero-subtitle { margin-top: 4px; font-size: 1.05rem; }
+  .hero-when { margin-top: 6px; font-size: 1rem; }
+  .hero-when span { display: inline; }
+  .hero-actions { margin-top: 12px; }
+  .hero-copy .countdown { margin-top: 10px; }
+  .hero-carousel-nav { width: 230px; padding: 10px 14px 2px; }
+  .hero-carousel-nav > div { padding-right: 40px; }
+}
+@media (max-height: 350px) and (orientation: landscape) { .hero-copy .countdown { display: none; } }
 /* On portrait screens the whole panel stays in view, with the sky and river extended around it. */
 @media (max-aspect-ratio: 1/1) {
   .hero-stage { background: linear-gradient(#a3a79f, #d9bd8c 40%, #b79f7a 62%, #7d705c); }

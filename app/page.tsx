@@ -90,8 +90,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        <OfficeBearers />
-
         {/* 3D jubilee and stats */}
         <section className="jubilee-band" aria-labelledby="jubilee-title">
           <div className="container jubilee-grid">
@@ -110,6 +108,8 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        <OfficeBearers />
 
         <Highlights />
 

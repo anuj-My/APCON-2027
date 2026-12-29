@@ -19,7 +19,7 @@
 .highlight-photo:hover img { scale: 1.05; }
 .highlight-photo::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 30%, var(--night) 92%); }
 .highlight-photo:last-child::after { background: linear-gradient(90deg, var(--night) 10%, transparent 62%); }
-.highlight-photo:last-child img { object-position: 70% 62%; }
+.highlight-photo:last-child img { object-position: 88% 44%; }
 
 /* ---------- Registration fees ---------- */
 .fee-table { overflow: hidden; }
@@ -138,6 +138,14 @@
   .sponsor-tier[data-tier="associate"] ul { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
   .sponsor-tier:not([data-tier="associate"]) ul { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
   .place-card { aspect-ratio: auto; min-height: 470px; }
+}
+/* Small phones: five columns need every pixel. */
+@media (max-width: 379.98px) {
+  .fee-table table { table-layout: fixed; }
+  .fee-table :is(th, td), .fee-picker td { padding-inline: 2px; font-size: .8125rem; }
+  .fee-table tr > :first-child { padding-left: 8px; }
+  .fee-table thead th { font-size: .8125rem; }
+  .fee-table thead th:first-child { width: 24%; }
 }
 @media (max-width: 519.98px) {
   .highlight-grid, .venue-facts { grid-template-columns: minmax(0, 1fr); }
