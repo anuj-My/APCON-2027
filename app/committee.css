@@ -150,6 +150,11 @@
   .bearer p { font-size: .9375rem; }
 }
 @media (max-width: 599.98px) {
+  /* Homepage Organizing Committee: one card per row. */
+  .on-dark .bearers { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .on-dark .bearer { gap: 18px; padding: 28px 16px; }
+  .on-dark .bearer strong { font-size: 1.25rem; }
+  .on-dark .bearer p { font-size: 1rem; }
   .committees { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .committee { display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 16px; padding: 18px; }
   .committee-icon { grid-row: span 3; }
