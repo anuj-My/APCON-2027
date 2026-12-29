@@ -15,12 +15,18 @@ export const conference = {
 };
 
 /** Supplied by the client for the footer and contact page. */
-export const secretariat = {
+export const secretariat: { name: string; role: string; department: string; institution: string; photo?: string } = {
   name: "Dr. Harendra Kumar",
   role: "Organizing Secretary",
   department: "Department of Pathology",
   institution: "Sarojini Naidu Medical College (SNMC), Agra",
 };
+
+/** The Organizing Secretary's message, one string per paragraph. The homepage shows a placeholder while it is empty. */
+export const secretariatMessage: string[] = [];
+
+/** Welcome text supplied by the client. The word joiners (\u2060) keep "IAP-ID" on one line. */
+export const welcomeText = "Join us in celebrating a remarkable milestone in the field of pathology. APCON 2027 marks the 75th Platinum Jubilee of the Annual Conference of IAPM and IAP\u2060-\u2060ID.";
 
 export const organizer = {
   name: "SEM Events & Meetings Pvt. Ltd.",
@@ -41,7 +47,7 @@ export type NavItem = NavLink | { name: string; links: NavLink[] };
 /** Desktop header groups. Most links are homepage sections until the inner pages are released. */
 export const navigation: NavItem[] = [
   { name: "About", links: [
-    { name: "About APCON 2027", href: "/#about", text: "The Jubilee and its purpose" },
+    { name: "About APCON 2027", href: "/#message", text: "The Jubilee and its purpose" },
     { name: "Organizing Committee", href: "/#committee", text: "The people behind the conference" },
   ] },
   { name: "Programme", links: [
@@ -66,7 +72,7 @@ export const heroSlides = [
   { image: "agra-sunrise.webp", tone: "light", position: "78% center", title: "Sunrise on the Yamuna", text: "The Taj Mahal, seen from the river.", alt: "The Taj Mahal and its reflection in the Yamuna at sunrise" },
   { image: "pathology-lab.webp", tone: "dark", position: "center 30%", title: "At the microscope", text: "Bring a case, a finding or a question to discuss.", alt: "A pathologist examining a slide under a microscope" },
   { image: "agra-fort-print.webp", tone: "dark", position: "center", title: "Agra Fort", text: "The red sandstone fort of the Mughal emperors.", alt: "Illustration of a sandstone courtyard at Agra Fort" },
-  { image: "agra-night.webp", tone: "dark", position: "85% center", title: "The riverfront at dusk", text: "Evening light along the Yamuna.", alt: "The Taj Mahal lit at dusk beside the Yamuna" },
+  { image: "tajmahal.jpeg", tone: "dark", position: "88% center", title: "The riverfront at dusk", text: "Evening light along the Yamuna.", alt: "The Taj Mahal lit at dusk beside the Yamuna" },
 ] as const;
 
 /** Figures marked `draft` come from the poster artwork and need organiser approval. */
@@ -80,8 +86,18 @@ export const stats = [
 export const keyDates = [
   { label: "Call for abstracts", date: "To be announced", status: "Opens soon" },
   { label: "Delegate registration", date: "To be announced", status: "Opens soon" },
-  { label: "Early-bird deadline", date: "To be announced", status: "Upcoming" },
+  { label: "Early-bird deadline", date: "31 March 2027", status: "Upcoming" },
   { label: "Conference in Agra", date: "1–5 December 2027", status: "Save the date" },
+];
+
+/** Planned highlights, from our draft programme. The first and last are shown with a photograph. */
+export const highlights = [
+  { title: "Slide seminars", when: "Cases and debate", text: "Difficult cases, read under the microscope and argued in the open." },
+  { title: "Hands-on workshops", when: "Before the main sessions", text: "Small groups working on technique, reporting and digital tools." },
+  { title: "Jubilee orations", when: "Invited lectures", text: "Lectures honouring contributions to pathology over 75 conferences." },
+  { title: "Papers and posters", when: "Original research", text: "New work from residents and researchers, with time to meet the authors." },
+  { title: "Trade exhibition", when: "Industry partners", text: "Instruments, reagents and software to see and try for yourself." },
+  { title: "Jubilee evening", when: "Fellowship and celebration", text: "An evening in the city of the Taj to mark the 75th annual conference." },
 ];
 
 export const programmeTracks = [
@@ -91,31 +107,53 @@ export const programmeTracks = [
   { id: "awards", title: "Awards & orations", text: "Jubilee orations, young pathologist awards and poster prizes. Eligibility and nomination details to follow.", tag: "Details soon" },
 ];
 
+/** Fees and dates supplied by the client in "Registration Fee Structure - APCON 2027". All fees exclude 18% GST. */
 export const registrationWindows = [
-  { name: "Early bird", period: "Dates to be announced", note: "Best rate for members who register first." },
-  { name: "Regular", period: "Dates to be announced", note: "Standard delegate rate.", featured: true },
-  { name: "Late & spot", period: "Until the conference", note: "Limited places, subject to availability." },
+  { name: "Early bird", period: "Until 31 Mar 2027" },
+  { name: "Regular 1", period: "Until 30 Jun 2027" },
+  { name: "Regular 2", period: "Until 31 Oct 2027" },
+  { name: "Spot", period: "From 1 Nov 2027" },
 ];
 
-export const delegateCategories = [
-  "IAPM member", "Non-member delegate", "Postgraduate & resident", "International delegate", "Accompanying person", "Workshop add-on",
-];
-
-/** Newest first. Add dated announcements here as APCON issues them. */
-export const latestUpdates = [
-  { tag: "Save the date", title: "1–5 December 2027", text: "Five days in Agra for the 75th Annual Conference of IAPM and IAP-ID." },
-  { tag: "Opens soon", title: "Delegate registration", text: "See the delegate categories. Fees and opening date to be announced." },
-  { tag: "Opens soon", title: "Call for abstracts", text: "Deadlines and author instructions will be posted when the call opens." },
-];
-
-/** Add `href` (a page, or a PDF under /public) to turn a "Coming soon" card into a link. */
-export const quickActions: { title: string; text: string; href?: string }[] = [
-  { title: "Registration", text: "Categories and fee windows", href: "/#registration" },
-  { title: "Abstracts", text: "How to submit your work", href: "/#abstracts" },
-  { title: "Scientific brochure", text: "Sessions and speakers, as a PDF" },
-  { title: "Workshop brochure", text: "Pre-conference topics, as a PDF" },
-  { title: "Accommodation", text: "Where to stay in Agra" },
-  { title: "Sponsorship", text: "Partner tiers and exhibition", href: "/#sponsors" },
+type Fees = [number, number, number, number];
+/** Each row holds one fee per registration window. Fees are in rupees unless `usd` is set. `short` labels the homepage buttons. */
+export const registrationFees: { category: string; short: string; rows: { type: string; fees: Fees; usd?: boolean }[] }[] = [
+  { category: "Conference (IAP-ID)", short: "IAP-ID", rows: [
+    { type: "PG students", fees: [1400, 1800, 2200, 3000] },
+    { type: "Members", fees: [2800, 3000, 3300, 3800] },
+    { type: "Non-members", fees: [3300, 3500, 3800, 4000] },
+    { type: "Overseas delegates", fees: [90, 100, 110, 120], usd: true },
+  ] },
+  { category: "Conference (IAPM)", short: "IAPM", rows: [
+    { type: "PG students", fees: [7300, 7800, 8300, 9300] },
+    { type: "Members", fees: [8800, 9000, 9300, 10000] },
+    { type: "Non-members", fees: [9300, 9800, 10500, 11000] },
+    { type: "Overseas delegates", fees: [150, 170, 185, 210], usd: true },
+  ] },
+  { category: "Combined (IAP-ID + IAPM)", short: "Combined", rows: [
+    { type: "PG students", fees: [8300, 8800, 9500, 10500] },
+    { type: "Members", fees: [9300, 10500, 11000, 11500] },
+    { type: "Non-members", fees: [9800, 11000, 12000, 12800] },
+    { type: "Overseas delegates", fees: [150, 210, 240, 270], usd: true },
+  ] },
+  { category: "Workshop + IAPM", short: "Workshop + IAPM", rows: [
+    { type: "PG students", fees: [8200, 8700, 9400, 10500] },
+    { type: "Members", fees: [9200, 10400, 10900, 11500] },
+    { type: "Non-members", fees: [9700, 10900, 11900, 12800] },
+    { type: "Overseas delegates", fees: [140, 190, 210, 240], usd: true },
+  ] },
+  { category: "Full combo (IAPM + IAP-ID + Workshop)", short: "Full combo", rows: [
+    { type: "PG students", fees: [9000, 9500, 10500, 14250] },
+    { type: "Members", fees: [9500, 10000, 11000, 15500] },
+    { type: "Non-members", fees: [10000, 10500, 11500, 14000] },
+    { type: "Overseas delegates", fees: [190, 220, 240, 270], usd: true },
+  ] },
+  { category: "Accompanying person", short: "Accompanying person", rows: [
+    { type: "IAP-ID only", fees: [2000, 2300, 2500, 2750] },
+    { type: "IAPM only", fees: [4500, 5000, 5300, 5500] },
+    { type: "IAP-ID + IAPM", fees: [5300, 5500, 5500, 6000] },
+    { type: "Overseas delegates", fees: [170, 190, 200, 220], usd: true },
+  ] },
 ];
 
 export const diagnosticFields = [
@@ -174,20 +212,6 @@ export const venueFacts = [
   { label: "Nearest airport", value: "Agra Airport (AGR)" },
 ];
 
-export const supportContacts: { label: string; kind: "email" | "phone"; value: string }[] = [
-  { label: "Email", kind: "email", value: organizer.email },
-  ...organizer.people.map(({ name, phone }) => ({ label: name, kind: "phone" as const, value: phone })),
-];
-
-export const supportDesks: { desk: string; remit: string; name?: string }[] = [
-  { desk: "Registration", remit: "Registration and payment queries" },
-  { desk: "Scientific programme", remit: "CME, workshops and speakers" },
-  { desk: "Abstracts & posters", remit: "Submissions and guidelines" },
-  { desk: "Sponsorship & trade", remit: "Stalls and exhibition" },
-  { desk: "Accommodation", remit: "Hotels and places to stay" },
-  { desk: "Travel & logistics", remit: "Transport and local sightseeing" },
-];
-
 type Member = { role: string; name?: string; photo?: string };
 
 /** Add `name` and `photo` (a path under /assets) as APCON confirms each member. */
@@ -225,7 +249,7 @@ export const conferenceCommittees: { name: string; text: string; members?: strin
 
 /** Places and distances from the client's "Agra tourist places" document. */
 export const agraPlaces = [
-  { name: "Taj Mahal", tag: "UNESCO World Heritage", distance: "6 km", text: "A symbol of eternal love and one of the Seven Wonders of the World, in white marble with intricate craftsmanship and beautiful gardens.", image: "tour-taj-mahal.webp", alt: "The Taj Mahal glowing at dusk" },
+  { name: "Taj Mahal", tag: "UNESCO World Heritage", distance: "6 km", text: "A symbol of eternal love and one of the Seven Wonders of the World, in white marble with intricate craftsmanship and beautiful gardens.", image: "tour-tajmahal.jpeg", alt: "The Taj Mahal and its reflection in the Yamuna at sunset" },
   { name: "Agra Fort", tag: "Mughal history", distance: "3–4 km", text: "The red sandstone fort that was once the main residence of the Mughal emperors, with impressive palaces and courtyards.", image: "tour-agra-fort.webp", alt: "The red sandstone gateway of a palace at Agra Fort, seen across a lawn" },
   { name: "Fatehpur Sikri", tag: "UNESCO World Heritage", distance: "40 km", text: "Emperor Akbar’s historic city, famous for the grand Buland Darwaza, its palaces and red sandstone architecture.", image: "tour-fatehpur-sikri.webp", alt: "The towering Buland Darwaza gateway at Fatehpur Sikri" },
   { name: "Mathura", tag: "Sacred city", distance: "55–60 km", text: "Traditionally known as the birthplace of Lord Krishna, with famous temples, spiritual ghats and a vibrant religious atmosphere.", image: "tour-mathura.webp", alt: "Visitors on the steps of a riverside ghat beside a pink temple" },

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import type { CSSProperties } from "react";
-import { sponsorTiers } from "./conference";
+import { organizer, sponsorTiers } from "./conference";
 import { SectionHeading } from "./section-heading";
 
 type Sponsor = (typeof sponsorTiers)[number]["sponsors"][number];
@@ -45,7 +45,7 @@ export function Sponsors() {
         </div>
         <div className="registration-foot" data-reveal="up">
           <p><strong>Exhibit at the Platinum Jubilee.</strong> Ask the secretariat about sponsorship and stalls.</p>
-          <a className="button button-gradient" href="#support">Enquire about sponsorship <ArrowUpRight size={18} aria-hidden="true" /></a>
+          <a className="button button-gradient" href={`mailto:${organizer.email}`}>Enquire about sponsorship <ArrowUpRight size={18} aria-hidden="true" /></a>
         </div>
       </div>
     </section>

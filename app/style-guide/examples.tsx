@@ -127,7 +127,7 @@ export function Motion() {
         <h2>Motion</h2>
         <button type="button" className="button button-outline" id="replay">Replay reveals</button>
       </div>
-      <p className="guide-note motion-normal">Sections reveal once as they scroll into view, over {motion.reveal} ms with a soft ease-out. Groups stagger by 90 ms. Controls respond in {motion.feedback} ms.</p>
+      <p className="guide-note motion-normal">Sections reveal once as they scroll into view, over {motion.reveal} ms with a soft ease-out. Cards scale up one by one, 140 ms apart, as each comes into view. Text rows follow each other by 90 ms. Controls respond in {motion.feedback} ms.</p>
       <p className="guide-note motion-reduced">Reduced motion is on. Content appears without movement and controls change immediately.</p>
       <div className="reveal-grid">
         {reveals.map(type => (
@@ -159,7 +159,7 @@ export function Media() {
       <p className="guide-note">The hero film fills the screen and stays pinned while a pointed arch opens over it to show the photo carousel. It plays silently without controls, pauses once covered, and shows its poster with reduced motion or data saving. In this copy the mock buttons from the supplied film are painted out. The original file is untouched.</p>
       <div className="media-samples">
         <figure>
-          <div className="image-crop"><Image src="/assets/agra-night.webp" width={1536} height={1024} alt="The Taj Mahal and Agra Fort lit at night beside the Yamuna" unoptimized /></div>
+          <div className="image-crop"><Image src="/assets/tajmahal.jpeg" width={1600} height={900} alt="The Taj Mahal lit at dusk beside the Yamuna" unoptimized /></div>
           <figcaption>Dusk still · Hero carousel.</figcaption>
         </figure>
         <figure>

@@ -62,7 +62,7 @@ html:not([data-scrolled]) .home > .site-header {
   box-shadow: 0 0 0 1px rgb(13 24 56 / 8%), 0 6px 18px -8px rgb(13 24 56 / 30%);
 }
 .header-mark { padding: 4px 8px; flex-shrink: 0; transition: transform .3s var(--ease-out); }
-.header-mark:hover { transform: rotate(-2deg) scale(1.03); }
+.header-mark:hover { transform: scale(1.04); }
 .conference-mark { width: auto; height: 56px; transition: height .45s var(--ease-out); }
 [data-scrolled] .site-header .conference-mark { height: 46px; }
 .header-title {
