@@ -5,15 +5,15 @@ import {
   ArrowUpRight, Award, BookOpen, CalendarPlus, Car, FileText, FlaskConical, Plane, Play, Quote, TrainFront,
 } from "lucide-react";
 import {
-  calendarFile, conference, delegateCategories, executiveCommittee, keyDates, programmeTracks, registrationWindows, stats, travel, venueFacts,
+  calendarFile, conference, delegateCategories, keyDates, programmeTracks, registrationWindows, stats, travel, venueFacts,
 } from "../components/conference";
 import { partners } from "../components/brand";
 import { HeroStage } from "../components/hero-stage";
 import { SiteHeader } from "../components/site-header";
 import { JubileeMedallion } from "../components/jubilee-medallion";
 import { AgraGallery } from "../components/agra-gallery";
-import { ArchPortrait } from "../components/arch-portrait";
 import { MovingBackdrop } from "../components/moving-backdrop";
+import { OfficeBearers } from "../components/office-bearers";
 import { OrganizingPanels } from "../components/organizing-panels";
 import { DelegateHub } from "../components/delegate-hub";
 import { Diagnostics } from "../components/diagnostics";
@@ -184,26 +184,12 @@ export default function HomePage() {
         <section className="section on-dark has-backdrop" id="committee" tabIndex={-1} aria-labelledby="committee-title">
           <MovingBackdrop />
           <div className="container">
-            <SectionHeading id="committee-title" label="APCON 2027, Agra" title={<>Organizing <span className="gold-text">Committee</span></>} text="The team preparing the Jubilee conference. Names and portraits will be added once confirmed." />
+            <SectionHeading id="committee-title" label="APCON 2027, Agra" title={<>Organizing <span className="gold-text">Committee</span></>} text="The team preparing the Jubilee conference. More names and portraits will be added once confirmed." />
             <OrganizingPanels />
           </div>
         </section>
 
-        {/* Executive committee */}
-        <section className="section has-backdrop" id="executive-committee" tabIndex={-1} aria-labelledby="executive-title">
-          <MovingBackdrop />
-          <div className="container">
-            <SectionHeading id="executive-title" label="The association" title={<>Executive <span className="gold-text gold-text-deep">Committee</span></>} text="The office bearers and members who guide the association." />
-            <ul className="executive-grid" data-stagger="">
-              {executiveCommittee.map(({ role, name, photo }, index) => (
-                <li key={index} className={`executive-card card${index === 0 ? " executive-lead" : ""}`} data-tilt="">
-                  <ArchPortrait photo={photo} />
-                  <div><strong>{role}</strong><p>{name ?? "To be announced"}</p></div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        <OfficeBearers />
 
         <Sponsors />
 

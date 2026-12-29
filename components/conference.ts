@@ -194,14 +194,33 @@ type Member = { role: string; name?: string; photo?: string };
 export const organizingCommittee: (Member & { remit: string })[] = [
   { role: "Organizing Chairperson", remit: "Leads the organizing committee and welcomes delegates to Agra." },
   { role: "Organizing Secretary", name: secretariat.name, remit: "Coordinates the conference and answers delegate enquiries." },
+  { role: "Joint Organizing Secretary", name: "Dr. Prashant Singh", remit: "Works with the Organizing Secretary to run the conference." },
   { role: "Treasurer", remit: "Looks after the conference accounts and registration fees." },
-  { role: "Scientific Committee Chair", remit: "Brings together the sessions, abstracts and orations." },
 ];
 
-export const executiveCommittee: Member[] = [
-  { role: "President" }, { role: "President-Elect" }, { role: "Immediate Past President" }, { role: "Past President" },
-  { role: "Secretary" }, { role: "Treasurer" }, { role: "Journal Editor" }, { role: "CME Convener" },
-  ...Array.from({ length: 5 }, () => ({ role: "Executive Member" })),
+/** IAPM office bearers, with names and photographs supplied by the client. */
+export const officeBearers: Member[] = [
+  { role: "President", name: "Dr. Francisco Couto", photo: "/assets/people/francisco-couto.webp" },
+  { role: "Honorary Secretary", name: "Dr. Prasenjit Das", photo: "/assets/people/prasenjit-das.webp" },
+  { role: "Joint Secretary", name: "Dr. Pallav Gupta", photo: "/assets/people/pallav-gupta.webp" },
+  { role: "Treasurer", name: "Dr. B.H. Srinivas", photo: "/assets/people/bh-srinivas.webp" },
+  { role: "Editor in Chief", name: "Dr. Bharat Rekhi", photo: "/assets/people/bharat-rekhi.webp" },
+  { role: "Joint Secretary (HQ)", name: "Dr. Pranati Mohanty", photo: "/assets/people/pranati-mohanty.webp" },
+  { role: "Immediate Past Secretary", name: "Dr. Asaranti Kar", photo: "/assets/people/asaranti-kar.webp" },
+  { role: "Vice President" },
+];
+
+/** Committee names from the client. The descriptions are our draft. Add `members` as APCON confirms them. */
+export const conferenceCommittees: { name: string; text: string; members?: string[] }[] = [
+  { name: "Scientific", text: "Shapes the sessions, speakers and orations." },
+  { name: "Paper and Poster", text: "Reviews submissions and arranges presentations." },
+  { name: "Editorial and Souvenir", text: "Prepares the Jubilee souvenir and printed material." },
+  { name: "Financial", text: "Plans and oversees the conference budget." },
+  { name: "Hospitality", text: "Welcomes delegates and looks after guests." },
+  { name: "Logistics & Venue", text: "Gets the halls, equipment and transport ready." },
+  { name: "Accommodation", text: "Helps delegates find a place to stay." },
+  { name: "Advisory", text: "Guides the organizers with experience." },
+  { name: "Sponsorship", text: "Works with industry partners and exhibitors." },
 ];
 
 /** Places and distances from the client's "Agra tourist places" document. */
