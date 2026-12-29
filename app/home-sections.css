@@ -2,24 +2,12 @@
 .sponsors { background: var(--grad-wash-flip); }
 .diagnostics, .highlights { background: var(--grad-wash); }
 
-/* ---------- Highlights: two photographs around four short cards ---------- */
-.highlight-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) repeat(2, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
-.highlight { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; min-height: 250px; padding: clamp(22px, 2.4vw, 30px); }
-.highlight svg { margin-bottom: auto; color: var(--brand); }
-.highlight-when { color: var(--brand); font-weight: 600; font-size: .9375rem; }
+/* ---------- Highlights: six icon cards ---------- */
+.highlight-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
+.highlight { display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; min-height: 250px; border-top: 3px solid var(--accent); padding: clamp(22px, 2.4vw, 30px); }
+.highlight-icon { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: auto; border-radius: 16px; background: color-mix(in srgb, var(--brand) 12%, transparent); color: var(--brand); }
+.highlight-icon + h3 { margin-top: 10px; }
 .highlight > p:last-child { color: var(--muted); }
-.highlight:not(.highlight-photo) { border-top: 3px solid var(--accent); }
-.highlight-photo { border: 0; border-radius: var(--radius-lg); background: var(--night); color: #fff; }
-.highlight-photo:first-child { grid-row: span 2; }
-.highlight-photo:last-child { grid-column: 1 / -1; min-height: 340px; }
-.highlight-photo h3 { font-size: calc(clamp(1.7rem, 2.6vw, 2.4rem) * var(--display-scale)); }
-.highlight-photo .highlight-when { color: var(--gold-light); }
-.highlight-photo > p:last-child { max-width: 42ch; color: #fff; }
-.highlight-photo img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: scale 1.2s var(--ease-out); }
-.highlight-photo:hover img { scale: 1.05; }
-.highlight-photo::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 30%, var(--night) 92%); }
-.highlight-photo:last-child::after { background: linear-gradient(90deg, var(--night) 10%, transparent 62%); }
-.highlight-photo:last-child img { object-position: 88% 44%; }
 
 /* ---------- Registration fees ---------- */
 .fee-table { overflow: hidden; }
@@ -114,7 +102,6 @@
 
 @media (max-width: 1023.98px) {
   .highlight-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .highlight-photo:first-child { grid-row: auto; grid-column: 1 / -1; min-height: 380px; }
   .venue-split { grid-template-columns: minmax(0, 1fr); }
   .fields { grid-template-columns: minmax(0, 1fr); }
   .field-card { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
@@ -122,7 +109,6 @@
   .venue-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 767.98px) {
-  .highlight-photo:last-child::after { background: linear-gradient(180deg, transparent 25%, var(--night) 80%); }
   .fee-table :is(th, td) { padding: 12px 4px; font-size: .875rem; }
   .fee-table tr > :first-child { padding-left: 12px; }
   .fee-table thead th { font-size: .9375rem; }
@@ -149,5 +135,5 @@
 }
 @media (max-width: 519.98px) {
   .highlight-grid, .venue-facts { grid-template-columns: minmax(0, 1fr); }
-  .highlight:not(.highlight-photo) { min-height: 200px; }
+  .highlight { min-height: 200px; }
 }

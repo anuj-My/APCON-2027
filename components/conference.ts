@@ -14,15 +14,24 @@ export const conference = {
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Khandari+Campus%2C+Dr+Bhimrao+Ambedkar+University%2C+Agra",
 };
 
-/** Supplied by the client for the footer and contact page. */
-export const secretariat: { name: string; role: string; department: string; institution: string; photo?: string } = {
-  name: "Dr. Harendra Kumar",
-  role: "Organizing Secretary",
+/** The department and college organizing the conference, supplied by the client. */
+export const host = {
   department: "Department of Pathology",
   institution: "Sarojini Naidu Medical College (SNMC), Agra",
 };
 
-/** The Organizing Secretary's message, one string per paragraph. The homepage shows a placeholder while it is empty. */
+/** The Organizing Secretary, shown on the homepage, footer, contact and committee pages. */
+export const secretariat = {
+  name: "Dr. S. Shanthakumari",
+  role: "Organizing Secretary",
+  position: "Professor & HOD",
+  institution: "PSG IMS&R, Coimbatore",
+  photo: "/assets/people/shanthakumari-framed.webp",
+  about: "Dr. S. Shanthakumari is Professor and HOD at PSG IMS&R, Coimbatore, with 26 years of post-MD diagnostic, clinical and academic experience. Specialities: Cytopathology, GI & Hepatobiliary.",
+  qualifications: "MBBS, Coimbatore Medical College (1990). MD Pathology, Dr. ALM PGIBMS, Taramani, Chennai (2000). FAIMER Fellow, PSG IMS&R (2015).",
+};
+
+/** The message, one string per paragraph. The homepage shows `about` while it is empty. */
 export const secretariatMessage: string[] = [];
 
 /** Welcome text supplied by the client. The word joiners (\u2060) keep "IAP-ID" on one line. */
@@ -90,14 +99,14 @@ export const keyDates = [
   { label: "Conference in Agra", date: "1–5 December 2027", status: "Save the date" },
 ];
 
-/** Planned highlights, from our draft programme. The first and last are shown with a photograph. */
+/** Headings follow the client's reference, the IAPCON 2027 homepage; the facts are APCON's. */
 export const highlights = [
-  { title: "Slide seminars", when: "Cases and debate", text: "Difficult cases, read under the microscope and argued in the open." },
-  { title: "Hands-on workshops", when: "Before the main sessions", text: "Small groups working on technique, reporting and digital tools." },
-  { title: "Jubilee orations", when: "Invited lectures", text: "Lectures honouring contributions to pathology over 75 conferences." },
-  { title: "Papers and posters", when: "Original research", text: "New work from residents and researchers, with time to meet the authors." },
-  { title: "Trade exhibition", when: "Industry partners", text: "Instruments, reagents and software to see and try for yourself." },
-  { title: "Jubilee evening", when: "Fellowship and celebration", text: "An evening in the city of the Taj to mark the 75th annual conference." },
+  { title: "Theme", text: conference.theme },
+  { title: "Pre-Conference Workshops", text: "Hands-on learning with expert faculty" },
+  { title: "Scientific Sessions", text: "Keynotes, plenary, quizzes and debates" },
+  { title: "Research Showcase", text: "Free papers and e-poster presentations" },
+  { title: "Multidisciplinary Participation", text: "Pathologists, microbiologists, residents and students" },
+  { title: "World-Class Venue", text: `${conference.venue}, ${conference.venueHost} (proposed)` },
 ];
 
 export const programmeTracks = [
@@ -224,12 +233,12 @@ export const organizingCommittee: (Member & { remit: string })[] = [
 
 /** IAPM office bearers, with names and photographs supplied by the client. */
 export const officeBearers: Member[] = [
-  { role: "President", name: "Dr. Francisco Couto", photo: "/assets/people/francisco-couto.webp" },
-  { role: "Honorary Secretary", name: "Dr. Prasenjit Das", photo: "/assets/people/prasenjit-das.webp" },
+  { role: "President", name: "Dr. Francisco Couto", photo: "/assets/people/francisco-couto-framed.webp" },
+  { role: "Honorary Secretary", name: "Dr. Prasenjit Das", photo: "/assets/people/prasenjit-das-framed.webp" },
   { role: "Joint Secretary", name: "Dr. Pallav Gupta", photo: "/assets/people/pallav-gupta.webp" },
-  { role: "Treasurer", name: "Dr. B.H. Srinivas", photo: "/assets/people/bh-srinivas.webp" },
-  { role: "Editor in Chief", name: "Dr. Bharat Rekhi", photo: "/assets/people/bharat-rekhi.webp" },
-  { role: "Joint Secretary (HQ)", name: "Dr. Pranati Mohanty", photo: "/assets/people/pranati-mohanty.webp" },
+  { role: "Treasurer", name: "Dr. B.H. Srinivas", photo: "/assets/people/bh-srinivas-framed.webp" },
+  { role: "Editor in Chief", name: "Dr. Bharat Rekhi", photo: "/assets/people/bharat-rekhi-framed.webp" },
+  { role: "Joint Secretary (HQ)", name: "Dr. Pranati Mohanty", photo: "/assets/people/pranati-mohanty-framed.webp" },
   { role: "Immediate Past Secretary", name: "Dr. Asaranti Kar", photo: "/assets/people/asaranti-kar.webp" },
   { role: "Vice President" },
 ];
