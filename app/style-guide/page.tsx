@@ -5,6 +5,7 @@ import { ModeToggle } from "../../components/theme-controls";
 import { Colours, Gradients, Identity, LayoutGuide, ThemeOptions, Typography } from "./foundations";
 import { Actions, Fields, Media, Motion, Patterns } from "./examples";
 import { GuideInteractions } from "./interactions";
+import "../committee.css";
 import "./guide.css";
 
 export const metadata: Metadata = {

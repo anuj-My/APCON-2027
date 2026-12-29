@@ -17,7 +17,7 @@ export function SupportDesks() {
                   <div key={label}>
                     <Icon size={20} aria-hidden="true" />
                     <dt>{label}</dt>
-                    <dd>{value ? <a href={`${kind === "email" ? "mailto:" : "tel:"}${value.replaceAll(" ", "")}`}>{value}</a> : "To be announced"}</dd>
+                    <dd><a href={`${kind === "email" ? "mailto:" : "tel:"}${value.replaceAll(" ", "")}`}>{value}</a></dd>
                   </div>
                 );
               })}

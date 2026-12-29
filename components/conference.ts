@@ -7,25 +7,60 @@ export const conference = {
   startDate: "2027-12-01",
   endDate: "2027-12-05",
   dates: "1–5 December 2027",
-  dateStatus: "Proposed",
-  venue: "Venue to be announced",
+  theme: "Celebrating 75 Years of Diagnostic Excellence",
+  venue: "Auditorium, Khandhari Campus",
+  venueHost: "Dr. B.R. Ambedkar University, Agra",
+  venueStatus: "Proposed venue",
+  mapUrl: "https://www.google.com/maps/search/?api=1&query=Khandari+Campus%2C+Dr+Bhimrao+Ambedkar+University%2C+Agra",
 };
 
-const navigation = [
-  ["About", "#about"],
-  ["Programme", "#programme"],
-  ["Registration", "#registration"],
-  ["Committee", "#committee"],
-  ["Visit Agra", "#agra"],
-  ["Contact", "/contact"],
+/** Supplied by the client for the footer and contact page. */
+export const secretariat = {
+  name: "Dr. Harendra Kumar",
+  role: "Organizing Secretary",
+  department: "Department of Pathology",
+  institution: "Sarojini Naidu Medical College (SNMC), Agra",
+};
+
+export const organizer = {
+  name: "SEM Events & Meetings Pvt. Ltd.",
+  role: "Professional Conference Organizer",
+  email: "info@apcon2027.com",
+  people: [
+    { name: "Yash Goyal", phone: "+91 84484 59213" },
+    { name: "Harsh Yadav", phone: "+91 78270 97039" },
+  ],
+  hours: "10:00 AM to 6:30 PM",
+};
+
+export const telHref = (phone: string) => "tel:" + phone.replaceAll(" ", "");
+
+type NavLink = { name: string; href: string; text?: string };
+export type NavItem = NavLink | { name: string; links: NavLink[] };
+
+/** Desktop header groups. The mobile menu and footer list every page. */
+export const navigation: NavItem[] = [
+  { name: "About", links: [
+    { name: "About APCON 2027", href: "/about", text: "The Jubilee, its hosts and its purpose" },
+    { name: "Organizing Committee", href: "/committee", text: "The people behind the conference" },
+  ] },
+  { name: "Programme", links: [
+    { name: "Scientific Programme", href: "/programme", text: "Five days, planned day by day" },
+    { name: "Abstract Submission", href: "/abstracts", text: "Guidelines and a drafting desk" },
+  ] },
+  { name: "Attend", links: [
+    { name: "Registration", href: "/registration", text: "Categories and your delegate pass" },
+    { name: "Accommodation", href: "/accommodation", text: "Where to stay, and a stay planner" },
+    { name: "Venue", href: "/venue", text: "The campus, travel and places to see" },
+  ] },
+  { name: "Sponsors", href: "/sponsors" },
+  { name: "Contact", href: "/contact" },
 ];
 
-export function siteNavigation(onContact = false) {
-  return navigation.map(([name, href]) => ({
-    name,
-    href: onContact && href.startsWith("#") ? "/" + href : href,
-  }));
-}
+export const allPages: NavLink[] = [
+  { name: "Home", href: "/" },
+  ...navigation.flatMap(item => "links" in item ? item.links : [item]),
+].map(({ name, href }) => ({ href, name: name === "Sponsors" ? "Sponsors & Partners" : name === "Contact" ? "Contact Us" : name }));
 
 /** `tone` sets the text colour: "light" photographs carry dark text. */
 export const heroSlides = [
@@ -47,14 +82,14 @@ export const keyDates = [
   { label: "Call for abstracts", date: "To be announced", status: "Opens soon" },
   { label: "Delegate registration", date: "To be announced", status: "Opens soon" },
   { label: "Early-bird deadline", date: "To be announced", status: "Upcoming" },
-  { label: "Conference in Agra", date: "1–5 December 2027", status: "Proposed" },
+  { label: "Conference in Agra", date: "1–5 December 2027", status: "Save the date" },
 ];
 
 export const programmeTracks = [
-  { id: "scientific-programme", title: "Scientific programme", text: "Plenaries, symposia and slide seminars across the five days. The session schedule appears here once the scientific committee confirms it.", tag: "Schedule soon" },
-  { id: "abstracts", title: "Abstract submissions", text: "Share a case, a series or original research. Formats, dates and author instructions will be posted when the call opens.", tag: "Call opens soon" },
-  { id: "workshops", title: "Workshops & CME", text: "Hands-on pre-conference workshops and CME sessions. Topics and seat limits will be listed here.", tag: "Topics soon" },
-  { id: "awards", title: "Awards & orations", text: "Jubilee orations, young pathologist awards and poster prizes. Eligibility and nomination details to follow.", tag: "Details soon" },
+  { id: "scientific-programme", href: "/programme", title: "Scientific programme", text: "Plenaries, symposia and slide seminars across the five days. The session schedule appears here once the scientific committee confirms it.", tag: "Schedule soon" },
+  { id: "abstracts", href: "/abstracts", title: "Abstract submissions", text: "Share a case, a series or original research. Formats, dates and author instructions will be posted when the call opens.", tag: "Call opens soon" },
+  { id: "workshops", href: "/programme#workshops", title: "Workshops & CME", text: "Hands-on pre-conference workshops and CME sessions. Topics and seat limits will be listed here.", tag: "Topics soon" },
+  { id: "awards", href: "/programme#awards", title: "Awards & orations", text: "Jubilee orations, young pathologist awards and poster prizes. Eligibility and nomination details to follow.", tag: "Details soon" },
 ];
 
 export const registrationWindows = [
@@ -69,19 +104,19 @@ export const delegateCategories = [
 
 /** Newest first. Add dated announcements here as APCON issues them. */
 export const latestUpdates = [
-  { tag: "Proposed", title: "Conference dates", text: "1–5 December 2027 in Agra, awaiting final confirmation." },
-  { tag: "Opens soon", title: "Delegate registration", text: "Categories are listed below. Fees and opening date to be announced." },
-  { tag: "Opens soon", title: "Call for abstracts", text: "Formats, deadlines and author guidelines will be posted when the call opens." },
+  { tag: "Save the date", title: "1–5 December 2027", text: "Five days in Agra for the 75th Annual Conference of IAPM and IAP-ID." },
+  { tag: "Opens soon", title: "Delegate registration", text: "See the categories and plan your pass. Fees and opening date to be announced." },
+  { tag: "Opens soon", title: "Call for abstracts", text: "Draft your abstract now. Deadlines will be posted when the call opens." },
 ];
 
 /** Add `href` (a page, or a PDF under /public) to turn a "Coming soon" card into a link. */
 export const quickActions: { title: string; text: string; href?: string }[] = [
-  { title: "Registration", text: "Categories and fee windows", href: "#registration" },
-  { title: "Abstracts", text: "How to submit your work", href: "#abstracts" },
+  { title: "Registration", text: "Categories and fee windows", href: "/registration" },
+  { title: "Abstracts", text: "How to submit your work", href: "/abstracts" },
   { title: "Scientific brochure", text: "Sessions and speakers, as a PDF" },
   { title: "Workshop brochure", text: "Pre-conference topics, as a PDF" },
-  { title: "Accommodation", text: "Hotels and room bookings" },
-  { title: "Sponsorship", text: "Partner tiers and exhibition", href: "#sponsors" },
+  { title: "Accommodation", text: "Areas to stay and a planner", href: "/accommodation" },
+  { title: "Sponsorship", text: "Partner tiers and exhibition", href: "/sponsors" },
 ];
 
 export const diagnosticFields = [
@@ -100,18 +135,15 @@ export const sponsorTiers: { name: string; role: string; slots: number; sponsors
 ];
 
 export const venueFacts = [
-  { label: "Venue address", value: "To be announced" },
-  { label: "Conference dates", value: "1–5 December 2027 (proposed)" },
+  { label: "Proposed venue", value: "Auditorium, Khandhari Campus" },
+  { label: "Conference dates", value: "1–5 December 2027" },
   { label: "Pre-conference workshops", value: "Date to be announced" },
   { label: "Nearest airport", value: "Agra Airport (AGR)" },
 ];
 
-/** Add `value` once the secretariat confirms each contact. */
-export const supportContacts: { label: string; kind: "email" | "phone"; value?: string }[] = [
-  { label: "General enquiries", kind: "email" },
-  { label: "Registration email", kind: "email" },
-  { label: "Registration helpline", kind: "phone" },
-  { label: "Abstract helpline", kind: "phone" },
+export const supportContacts: { label: string; kind: "email" | "phone"; value: string }[] = [
+  { label: "Email", kind: "email", value: organizer.email },
+  ...organizer.people.map(({ name, phone }) => ({ label: name, kind: "phone" as const, value: phone })),
 ];
 
 export const supportDesks: { desk: string; remit: string; name?: string }[] = [
@@ -126,9 +158,9 @@ export const supportDesks: { desk: string; remit: string; name?: string }[] = [
 type Member = { role: string; name?: string; photo?: string };
 
 /** Add `name` and `photo` (a path under /assets) as APCON confirms each member. */
-export const organisingCommittee: (Member & { remit: string })[] = [
-  { role: "Organising Chairperson", remit: "Leads the organising committee and welcomes delegates to Agra." },
-  { role: "Organising Secretary", remit: "Coordinates the conference and answers delegate enquiries." },
+export const organizingCommittee: (Member & { remit: string })[] = [
+  { role: "Organizing Chairperson", remit: "Leads the organizing committee and welcomes delegates to Agra." },
+  { role: "Organizing Secretary", name: secretariat.name, remit: "Coordinates the conference and answers delegate enquiries." },
   { role: "Treasurer", remit: "Looks after the conference accounts and registration fees." },
   { role: "Scientific Committee Chair", remit: "Brings together the sessions, abstracts and orations." },
 ];
@@ -155,7 +187,7 @@ export const travel = [
   { mode: "By road", text: "The Yamuna Expressway links Greater Noida and Agra. Allow about three and a half hours from central Delhi." },
 ];
 
-/** An all-day calendar file for the proposed dates. */
+/** An all-day calendar file for the conference dates. */
 export function calendarFile() {
   const end = new Date(conference.endDate);
   end.setUTCDate(end.getUTCDate() + 1);
@@ -164,8 +196,8 @@ export function calendarFile() {
     "BEGIN:VEVENT", "UID:apcon-2027-jubilee@apcon.invalid", "DTSTAMP:20261222T000000Z",
     "DTSTART;VALUE=DATE:" + conference.startDate.replaceAll("-", ""),
     "DTEND;VALUE=DATE:" + end.toISOString().slice(0, 10).replaceAll("-", ""),
-    "SUMMARY:APCON 2027 (proposed dates)", "LOCATION:Agra\\, India", "STATUS:TENTATIVE",
-    "DESCRIPTION:Proposed conference dates. Check APCON updates before booking.",
+    "SUMMARY:APCON 2027", "LOCATION:Agra\\, India", "STATUS:CONFIRMED",
+    "DESCRIPTION:75th Annual Conference of IAPM and IAP-ID. Venue is proposed. Check APCON updates before booking travel.",
     "END:VEVENT", "END:VCALENDAR", "",
   ];
   return "data:text/calendar;charset=utf-8," + encodeURIComponent(lines.join("\r\n"));

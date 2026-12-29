@@ -10,6 +10,8 @@ export const topics = [
   ["abstracts", "Abstract submission"],
   ["registration", "Registration"],
   ["travel", "Travel to Agra"],
+  ["accommodation", "Accommodation"],
+  ["sponsorship", "Sponsorship"],
 ];
 
 export function TopicSelect() {

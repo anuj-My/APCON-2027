@@ -6,6 +6,7 @@ import { HeroVideo } from "../../components/hero-video";
 import { Countdown } from "../../components/countdown";
 import { ModeToggle } from "../../components/theme-controls";
 import { conference } from "../../components/conference";
+import { ArchPortrait } from "../../components/arch-portrait";
 import { motion } from "../theme";
 
 export function Actions() {
@@ -27,6 +28,16 @@ export function Actions() {
         <a className="button button-glass" href="#identity">Contact the secretariat</a>
       </div>
       <p className="guide-note">Gold marks the main visitor action: Register and Add to calendar. Use the gradient button once per section. On blue bands use the white button, with the glass button second.</p>
+      <h3>Choices</h3>
+      <fieldset className="choices"><legend className="visually-hidden">Sample choices</legend><div>
+        {["Learning", "Lectures", "Research"].map((name, index) => (
+          <label className="pill" key={name}><input type="radio" name="guide-choice" defaultChecked={index === 0} /><span>{name}</span></label>
+        ))}
+      </div></fieldset>
+      <p className="guide-note">Inner pages use these native radio and checkbox pills to drive their planners. Results update beside them.</p>
+      <h3>Page banner arch</h3>
+      <div style={{ width: 200 }}><ArchPortrait photo="/assets/agra-fort-print.webp" sizes="200px" /></div>
+      <p className="guide-note">Every inner page opens with one photograph in this arch. The gold outline draws in as the page loads.</p>
       <h3>Cards</h3>
       <div className="surface-grid">
         <article className="card surface-demo"><h4>Card</h4><p>Programme, registration and institutions.</p></article>

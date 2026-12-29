@@ -44,7 +44,7 @@ Original files are in C:\Users\Anuj\Downloads\assets. Copy selected files to pub
 ## Planned routes
 
 - / — conference homepage
-- /contact — contact page with APCON-themed presentation and confirmed contact content
+- /about, /committee, /programme, /abstracts, /registration, /accommodation, /venue, /sponsors, /contact — inner pages in `app/(pages)/`, which share one layout and `pages.css`
 - /style-guide — internal visual reference for the approved theme, header/partner logo grouping, typography, colours, buttons, form controls, image treatment, and motion conventions.
 
 ## Planned Next.js structure
@@ -107,5 +107,9 @@ Add shared components when useful to both pages. Keep event and contact content 
 - Video messages, Organising Committee and Executive Committee share `components/moving-backdrop.tsx` (CSS transforms only, paused off screen, with a pause button). Their styles are in `app/committee.css`. Add member names and photos in `components/conference.ts`.
 - A floating Theme lab (`components/theme-controls.tsx`) lets the client switch mode, palette and font pairing on any page; the choice persists in localStorage. Remove it, or fix the defaults, once the client chooses.
 - The theme is confirmed by the client; do not change it. Newer homepage sections (updates and shortcuts, diagnostics, sponsors, venue facts, support desks) are styled in `app/home-sections.css`. Shortcuts without an `href` show "Coming soon", and sponsor tiers show empty slots until sponsors are added.
-- Event content (dates, slides, stats, schedule, programme, registration, committee roles, Agra places, travel) is in `components/conference.ts`. Fees, names, messages, videos, venue and secretariat details are placeholders until APCON supplies them.
+- Event content (dates, slides, stats, schedule, programme, registration, committee roles, Agra places, travel) is in `components/conference.ts`. Fees, most names, messages and videos are placeholders until APCON supplies them.
+- The client supplied the dates, theme, proposed venue, secretariat, professional conference organizer and ten-page menu in "APCON 2027 – Website Content". They live in `components/conference.ts`. Use the client's "Organizing" spelling. The venue is still proposed.
+- `iamm.jpg` is the International Academy of Pathology seal. The client's text expands IAP-ID differently, so use only "IAP-ID" until they confirm the full name.
+- Inner page copy in `components/page-content.ts` is our own draft, and the page says so where it could be taken as official. Never add invented fees, deadlines, names or hotels. The planners and contact form open the visitor's email app; nothing is stored or submitted.
+- Work on the `develop` branch.
 - The standalone review files in `preview/` predate the theme redesign and need regenerating before they are shared.
