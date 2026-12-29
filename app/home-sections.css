@@ -21,6 +21,7 @@
 .fee-table tbody tr + tr { border-top: var(--rule); }
 .fee-table tbody th { font-weight: 600; }
 .fee-table td { font-weight: 700; font-variant-numeric: tabular-nums; }
+.fee-window { display: none; }
 .fee-table tbody tr:not(.fee-group):hover { background: color-mix(in srgb, var(--brand) 7%, transparent); }
 .fee-table .fee-group { background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 26%, var(--surface)), var(--surface)); }
 .fee-table .fee-group th { padding-block: 14px; font: 700 1.15rem/1.3 var(--display); }
@@ -125,13 +126,19 @@
   .sponsor-tier:not([data-tier="associate"]) ul { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
   .place-card { aspect-ratio: auto; min-height: 470px; }
 }
-/* Small phones: five columns need every pixel. */
-@media (max-width: 379.98px) {
-  .fee-table table { table-layout: fixed; }
-  .fee-table :is(th, td), .fee-picker td { padding-inline: 2px; font-size: .8125rem; }
-  .fee-table tr > :first-child { padding-left: 8px; }
-  .fee-table thead th { font-size: .8125rem; }
-  .fee-table thead th:first-child { width: 24%; }
+/* Phones: five columns do not fit, so each delegate type becomes a block with its four prices, two by two. */
+@media (max-width: 599.98px) {
+  .fee-table :is(table, tbody, .fee-group, .fee-group th) { display: block; }
+  .fee-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .fee-table .fee-group { background: var(--grad-action); color: #fff; }
+  .fee-table .fee-group th { padding: 14px 16px; }
+  .fee-table tbody tr:not(.fee-group) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 16px; }
+  .fee-table tbody tr:not(.fee-group):hover { background: none; }
+  .fee-table tbody tr:not(.fee-group) > th { grid-column: 1 / -1; padding: 0 0 2px; font-size: 1.0625rem; }
+  .fee-table td, .fee-picker td { padding: 10px 9px 10px 10px; border: var(--rule); border-radius: 12px; font-size: 1.1875rem; line-height: 1.4; text-align: left; }
+  .fee-table td:nth-child(2) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+  .fee-window { display: block; font-size: .9375rem; font-weight: 600; }
+  .fee-window small { display: block; white-space: nowrap; color: var(--muted); font-size: .8125rem; font-weight: 400; }
 }
 @media (max-width: 519.98px) {
   .highlight-grid, .venue-facts { grid-template-columns: minmax(0, 1fr); }
