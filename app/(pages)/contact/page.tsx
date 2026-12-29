@@ -31,7 +31,7 @@ export default function ContactPage() {
               <div>
                 <p className="label">Conference Secretariat</p>
                 <h2>{secretariat.name}</h2>
-                <p>{secretariat.role}<br />{secretariat.department}<br />{secretariat.institution}</p>
+                <p>{secretariat.role}<br />{secretariat.position}<br />{secretariat.institution}</p>
               </div>
             </div>
             <p className="contact-venue"><MapPin size={20} aria-hidden="true" /><span>{conference.venueStatus}: <a href={conference.mapUrl} target="_blank" rel="noopener noreferrer">{conference.venue}, {conference.venueHost}</a></span></p>

@@ -5,8 +5,8 @@
 /* ---------- Highlights: six icon cards ---------- */
 .highlight-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
 .highlight { display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; min-height: 250px; border-top: 3px solid var(--accent); padding: clamp(22px, 2.4vw, 30px); }
-.highlight-icon { margin-bottom: auto; padding-bottom: 16px; color: var(--brand); }
-.highlight-icon svg { display: block; }
+.highlight-icon { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: auto; border-radius: 16px; background: color-mix(in srgb, var(--brand) 12%, transparent); color: var(--brand); }
+.highlight-icon + h3 { margin-top: 10px; }
 .highlight > p:last-child { color: var(--muted); }
 
 /* ---------- Registration fees ---------- */

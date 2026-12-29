@@ -16,7 +16,7 @@ export default function CommitteePage() {
   return (
     <>
       <PageBanner page="Organizing Committee" title="Organizing Committee" lead={"The team in Agra preparing the 75th Annual Conference of IAPM and IAP-\u2060ID."} image="agra-fort-print.webp"
-        facts={[[secretariat.role, secretariat.name], ["Department", "Pathology"], ["Institution", "Sarojini Naidu Medical College, Agra"]]} />
+        facts={[[secretariat.role, secretariat.name], ["Institution", secretariat.institution], ["Host college", "Sarojini Naidu Medical College, Agra"]]} />
 
       <section className="section on-dark has-backdrop" aria-labelledby="team-title">
         <MovingBackdrop />

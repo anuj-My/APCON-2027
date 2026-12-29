@@ -47,7 +47,7 @@ export default function HomePage() {
           <div className="container message-grid">
             <div className="message-portrait" data-reveal="up">
               <ArchPortrait photo={secretariat.photo} sizes="340px" />
-              <p><strong>{secretariat.name}</strong>{secretariat.role}, {conference.name}</p>
+              <p><strong>{secretariat.name}</strong>{secretariat.position}, {secretariat.institution}</p>
             </div>
             <div>
               <SectionHeading id="message-title" label="Welcome to APCON 2027" title={<>Message from the <span className="gradient-text">Organizing Secretary</span></>} />
@@ -56,8 +56,8 @@ export default function HomePage() {
                 <Quote size={30} aria-hidden="true" />
                 {secretariatMessage.length > 0
                   ? <blockquote>{secretariatMessage.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</blockquote>
-                  : <p>{secretariat.name}’s message to delegates will appear here once it is supplied.</p>}
-                <figcaption>{secretariat.department}, {secretariat.institution}</figcaption>
+                  : <p>{secretariat.about}</p>}
+                <figcaption>{secretariat.qualifications}</figcaption>
               </figure>
               <p className="section-more" data-reveal="up"><Link className="text-link" href="/about">More about APCON 2027 <ArrowUpRight size={17} aria-hidden="true" /></Link></p>
             </div>

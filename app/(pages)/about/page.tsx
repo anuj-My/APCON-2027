@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { partners } from "../../../components/brand";
-import { conference, secretariat } from "../../../components/conference";
+import { conference, host } from "../../../components/conference";
 import { JubileeMedallion } from "../../../components/jubilee-medallion";
 import { reasons } from "../../../components/page-content";
 import { NextPages, PageBanner } from "../../../components/page-shell";
@@ -16,7 +16,7 @@ export default function AboutPage() {
   return (
     <>
       <PageBanner page="About" title="About APCON 2027" lead={conference.theme} image="agra-inlay-print.webp"
-        facts={[["Dates", conference.dates], [conference.venueStatus, conference.venue], ["Organized by", secretariat.department + ", SNMC Agra"]]}>
+        facts={[["Dates", conference.dates], [conference.venueStatus, conference.venue], ["Organized by", host.department + ", SNMC Agra"]]}>
         <Link className="button button-gold" href="/registration">Plan your registration <ArrowUpRight size={18} aria-hidden="true" /></Link>
         <Link className="text-link" href="/programme">See the programme</Link>
       </PageBanner>
@@ -52,7 +52,7 @@ export default function AboutPage() {
 
       <section className="section hosts" aria-labelledby="hosts-title">
         <div className="container">
-          <SectionHeading id="hosts-title" label="Our hosts" title="The institutions behind the Jubilee" text={`Organized by the ${secretariat.department}, ${secretariat.institution}.`} />
+          <SectionHeading id="hosts-title" label="Our hosts" title="The institutions behind the Jubilee" text={`Organized by the ${host.department}, ${host.institution}.`} />
           <div className="institutions" data-stagger="">
             {partners.map(({ file, name, width, height }) => (
               <figure key={file} className="institution card" data-tilt="">

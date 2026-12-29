@@ -33,13 +33,13 @@ export function SiteFooter() {
           </div>
           <nav aria-labelledby="footer-pages" className="footer-pages">
             <h2 id="footer-pages">Conference</h2>
-            <div>{allPages.map(({ name, href }) => <Link key={href} href={href}>{name}</Link>)}</div>
+            <div>{allPages.map(({ name, href }) => <Link key={href} href={href}><span>{name}</span></Link>)}</div>
           </nav>
           <div className="footer-contact">
             <h2>Conference Secretariat</h2>
-            <p><strong>{secretariat.name}</strong>{secretariat.role}<br />{secretariat.department}<br />{secretariat.institution}</p>
+            <p><strong>{secretariat.name}</strong>{secretariat.role}<br />{secretariat.position}, {secretariat.institution}</p>
           </div>
-          <div className="footer-contact">
+          <div className="footer-contact footer-organizer">
             <h2>{organizer.role}</h2>
             <p><strong>{organizer.name}</strong></p>
             <address>

@@ -14,15 +14,24 @@ export const conference = {
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Khandari+Campus%2C+Dr+Bhimrao+Ambedkar+University%2C+Agra",
 };
 
-/** Supplied by the client for the footer and contact page. */
-export const secretariat: { name: string; role: string; department: string; institution: string; photo?: string } = {
-  name: "Dr. Harendra Kumar",
-  role: "Organizing Secretary",
+/** The department and college organizing the conference, supplied by the client. */
+export const host = {
   department: "Department of Pathology",
   institution: "Sarojini Naidu Medical College (SNMC), Agra",
 };
 
-/** The Organizing Secretary's message, one string per paragraph. The homepage shows a placeholder while it is empty. */
+/** The Organizing Secretary, shown on the homepage, footer, contact and committee pages. */
+export const secretariat = {
+  name: "Dr. S. Shanthakumari",
+  role: "Organizing Secretary",
+  position: "Professor & HOD",
+  institution: "PSG IMS&R, Coimbatore",
+  photo: "/assets/people/shanthakumari-framed.webp",
+  about: "Dr. S. Shanthakumari is Professor and HOD at PSG IMS&R, Coimbatore, with 26 years of post-MD diagnostic, clinical and academic experience. Specialities: Cytopathology, GI & Hepatobiliary.",
+  qualifications: "MBBS, Coimbatore Medical College (1990). MD Pathology, Dr. ALM PGIBMS, Taramani, Chennai (2000). FAIMER Fellow, PSG IMS&R (2015).",
+};
+
+/** The message, one string per paragraph. The homepage shows `about` while it is empty. */
 export const secretariatMessage: string[] = [];
 
 /** Welcome text supplied by the client. The word joiners (\u2060) keep "IAP-ID" on one line. */
