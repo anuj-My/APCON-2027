@@ -296,6 +296,8 @@
 .travel-card p { color: var(--muted); font-size: .9688rem; }
 
 /* ---------- Save the date ---------- */
+/* Extra room below the card, plus the strip the footer overlaps. */
+.save-date { padding-bottom: calc(var(--section-gap) * 1.7 + var(--radius-lg)); }
 .save-card {
   position: relative;
   isolation: isolate;

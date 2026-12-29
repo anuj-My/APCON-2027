@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
-import { ArchPortrait } from "../../../components/arch-portrait";
-import { executiveCommittee, secretariat } from "../../../components/conference";
+import { BedDouble, Compass, FileText, Handshake, HeartHandshake, IndianRupee, MapPin, Microscope, Newspaper } from "lucide-react";
+import { conferenceCommittees, secretariat } from "../../../components/conference";
 import { DeskFinder } from "../../../components/desk-finder";
 import { MovingBackdrop } from "../../../components/moving-backdrop";
+import { OfficeBearers } from "../../../components/office-bearers";
 import { OrganizingPanels } from "../../../components/organizing-panels";
 import { NextPages, PageBanner } from "../../../components/page-shell";
 import { SectionHeading } from "../../../components/section-heading";
 
-export const metadata: Metadata = { title: "Organizing Committee | APCON 2027", description: "The organizing and executive committees of APCON 2027 in Agra." };
+export const metadata: Metadata = { title: "Organizing Committee | APCON 2027", description: "The organizing committee, conference committees and IAPM office bearers for APCON 2027 in Agra." };
+
+const committeeIcons = [Microscope, FileText, Newspaper, IndianRupee, HeartHandshake, MapPin, BedDouble, Compass, Handshake];
 
 export default function CommitteePage() {
   return (
@@ -23,26 +26,34 @@ export default function CommitteePage() {
         </div>
       </section>
 
-      <section className="section wash" aria-labelledby="finder-title">
+      <section className="section wash" aria-labelledby="committees-title">
+        <div className="container">
+          <SectionHeading id="committees-title" label="Behind the scenes" title={<>Nine committees, <span className="gradient-text">one conference</span></>} text="Each committee looks after one part of APCON 2027. Members will be listed as they are confirmed." />
+          <ul className="committees" data-stagger="">
+            {conferenceCommittees.map(({ name, text, members }, index) => {
+              const Icon = committeeIcons[index];
+              return (
+                <li key={name} className="committee card" data-tilt="">
+                  <span className="committee-icon"><Icon size={24} strokeWidth={1.7} aria-hidden="true" /></span>
+                  <h3>{name} <span>Committee</span></h3>
+                  <p>{text}</p>
+                  {members && <p className="committee-members">{members.join(", ")}</p>}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
+      <OfficeBearers />
+
+      <section className="section wash-flip" aria-labelledby="finder-title">
         <div className="container">
           <SectionHeading id="finder-title" label="Who to ask" title={<>What do you <span className="gradient-text">need help</span> with?</>} text="Pick a question and we will point you to the right desk." />
           <DeskFinder />
         </div>
       </section>
 
-      <section className="section has-backdrop" aria-labelledby="executive-title">
-        <MovingBackdrop />
-        <div className="container">
-          <SectionHeading id="executive-title" label="The association" title="Executive Committee" text="The office bearers and members who guide the association." />
-          <ul className="executive-grid" data-stagger="">
-            {executiveCommittee.map(({ role, name, photo }, index) => (
-              <li key={index} className={`executive-card card${index === 0 ? " executive-lead" : ""}`} data-tilt="">
-                <ArchPortrait photo={photo} /><div><strong>{role}</strong><p>{name ?? "To be announced"}</p></div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
       <NextPages links={[{ href: "/programme", name: "Scientific Programme", text: "What they are planning" }, { href: "/contact", name: "Contact Us", text: "Speak to the organizers" }]} />
     </>
   );
