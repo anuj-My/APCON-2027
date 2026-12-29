@@ -37,7 +37,6 @@
   -webkit-mask: var(--tile) 0 0 / 120px;
   mask: var(--tile) 0 0 / 120px;
 }
-.backdrop-toggle { color: #fff; }
 
 @media (prefers-reduced-motion: no-preference) {
   .backdrop i { animation: drift-a 16s ease-in-out infinite alternate; animation-play-state: paused; }
@@ -51,7 +50,6 @@
   @keyframes drift-c { from { transform: translate(-24vw, 16%); } to { transform: translate(28vw, -24%) scale(.85); } }
   @keyframes jali-drift { to { transform: translate(-120px, -120px); } }
 }
-@media (prefers-reduced-motion: reduce) { .backdrop-toggle { display: none; } }
 
 /* ---------- Portrait in a pointed arch ---------- */
 .arch-portrait { position: relative; display: block; aspect-ratio: 5 / 6; }

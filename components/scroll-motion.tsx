@@ -2,13 +2,14 @@
 
 import Script from "next/script";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 declare global {
   interface Window {
-    Lenis?: new (options: { autoRaf: boolean; lerp: number; prevent: (node: Element) => boolean }) => { destroy(): void };
+    Lenis?: new (options: { autoRaf: boolean; lerp: number; prevent: (node: Element) => boolean; virtualScroll: (move: { deltaX: number; deltaY: number }) => boolean }) => LenisScroller;
   }
 }
+type LenisScroller = { destroy(): void; scrollTo(top: number, options: { duration: number; easing: (t: number) => number }): void };
 
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 4);
 
@@ -17,6 +18,7 @@ export function ScrollMotion() {
   const pathname = usePathname();
   const [smooth, setSmooth] = useState(false);
   const [lenisReady, setLenisReady] = useState(false);
+  const scroller = useRef<LenisScroller | null>(null);
 
   useEffect(() => {
     const media = matchMedia("(pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference)");
@@ -31,8 +33,14 @@ export function ScrollMotion() {
     const lenis = new window.Lenis({
       autoRaf: true, lerp: .12,
       prevent: node => node.closest("[data-lenis-prevent]") !== null || document.body.hasAttribute("data-scroll-locked"),
+      // Sideways swipes belong to sliders, so the page leaves them alone.
+      virtualScroll: ({ deltaX, deltaY }) => Math.abs(deltaX) <= Math.abs(deltaY),
     });
-    return () => lenis.destroy();
+    scroller.current = lenis;
+    return () => {
+      scroller.current = null;
+      lenis.destroy();
+    };
   }, [smooth, lenisReady]);
 
   useEffect(() => {
@@ -64,30 +72,45 @@ export function ScrollMotion() {
     const observer = new ResizeObserver(() => root.style.setProperty("--page-h", `${page.offsetHeight}px`));
     observer.observe(page);
 
-    // A pinned page reports shifted positions, so release it while a link jumps to a section.
-    let timer = 0;
-    const release = (event: MouseEvent) => {
-      if (!(event.target as Element).closest('a[href*="#"]')) return;
-      root.setAttribute("data-unpinned", "");
-      clearTimeout(timer);
-      timer = window.setTimeout(() => root.removeAttribute("data-unpinned"), 400);
-    };
     // Keyboard focus must not land on something the footer is covering.
     const uncover = (event: FocusEvent) => {
       const hidden = (event.target as Element).getBoundingClientRect().bottom + 24 - footer.getBoundingClientRect().top;
       if (hidden > 0 && (event.target as Element).matches(":focus-visible")) scrollBy(0, -hidden);
     };
-    document.addEventListener("click", release, true);
     page.addEventListener("focusin", uncover);
     return () => {
       observer.disconnect();
-      clearTimeout(timer);
-      root.removeAttribute("data-unpinned");
       root.style.removeProperty("--page-h");
-      document.removeEventListener("click", release, true);
       page.removeEventListener("focusin", uncover);
     };
   }, [pathname]);
+
+  // Links to a section on the same page glide to it. Skip links stay instant for keyboard users.
+  useEffect(() => {
+    const root = document.documentElement;
+    function glide(event: MouseEvent) {
+      const link = (event.target as Element).closest<HTMLAnchorElement>('a[href*="#"]');
+      if (!link || link.target || link.matches(".skip-link") || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (link.origin !== location.origin || link.pathname !== location.pathname) return;
+      const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+      if (!target) return;
+      event.preventDefault();
+
+      // A pinned page reports shifted positions, so release it while measuring.
+      root.setAttribute("data-unpinned", "");
+      const offset = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+      const top = Math.max(0, target.getBoundingClientRect().top + scrollY - offset);
+      root.removeAttribute("data-unpinned");
+
+      if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
+      if (scroller.current) scroller.current.scrollTo(top, { duration: 1.2, easing: easeOut });
+      else scrollTo({ top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }
+    document.addEventListener("click", glide, true);
+    return () => document.removeEventListener("click", glide, true);
+  }, []);
 
   // Cards marked data-tilt lean toward the pointer and carry a soft spotlight.
   useEffect(() => {

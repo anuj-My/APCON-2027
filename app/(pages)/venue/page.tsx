@@ -5,7 +5,6 @@ import { conference, travel } from "../../../components/conference";
 import { venueTips } from "../../../components/page-content";
 import { NextPages, PageBanner, Questions } from "../../../components/page-shell";
 import { PlacesMap } from "../../../components/places-map";
-import { SectionFilm } from "../../../components/section-film";
 import { SectionHeading } from "../../../components/section-heading";
 
 export const metadata: Metadata = { title: "Venue | APCON 2027", description: "The proposed venue for APCON 2027 in Agra, how to get there and places to see nearby." };
@@ -28,8 +27,7 @@ export default function VenuePage() {
       </section>
 
       <section className="venue" id="travel" aria-labelledby="travel-title">
-        <Image className="venue-image" src="/assets/travel-railway-platform.webp" alt="" width={1600} height={800} sizes="100vw" />
-        <SectionFilm src="/assets/travel-platform-loop.mp4" className="venue-image" label="travel background video" />
+        <Image className="venue-image slow-zoom" src="/assets/travel-railway-platform.webp" alt="" width={1600} height={800} sizes="100vw" />
         <div className="container venue-grid">
           <SectionHeading id="travel-title" label="Travel" title="Getting to Agra" text="Well connected by air, rail and expressway from Delhi and across India." />
           <ul className="travel" data-stagger="">

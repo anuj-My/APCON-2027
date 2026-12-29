@@ -26,7 +26,7 @@
   opacity: .6;
 }
 /* The page holds still once its end is reached, and the footer slides up over it.
-   scroll-motion.tsx measures --page-h and lifts the pin while a link jumps to a section. */
+   scroll-motion.tsx measures --page-h and lifts the pin briefly to find where a section link should land. */
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-unpinned]) body > :has(> #main) { position: sticky; top: calc(100svh - var(--page-h, 99999px)); }
 }

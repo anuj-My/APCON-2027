@@ -16,7 +16,7 @@ export default function CommitteePage() {
         facts={[[secretariat.role, secretariat.name], ["Department", "Pathology"], ["Institution", "Sarojini Naidu Medical College, Agra"]]} />
 
       <section className="section on-dark has-backdrop" aria-labelledby="team-title">
-        <MovingBackdrop label="organizing committee" />
+        <MovingBackdrop />
         <div className="container">
           <SectionHeading id="team-title" label="Agra 2027" title="Meet the organizers" text="Choose a role to see what it covers. More names and portraits will follow." />
           <OrganizingPanels />
@@ -31,7 +31,7 @@ export default function CommitteePage() {
       </section>
 
       <section className="section has-backdrop" aria-labelledby="executive-title">
-        <MovingBackdrop label="executive committee" />
+        <MovingBackdrop />
         <div className="container">
           <SectionHeading id="executive-title" label="The association" title="Executive Committee" text="The office bearers and members who guide the association." />
           <ul className="executive-grid" data-stagger="">

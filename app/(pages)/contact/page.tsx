@@ -5,7 +5,6 @@ import { ContactForm, OfficeHours } from "../../../components/contact-form";
 import { conference, organizer, secretariat, telHref } from "../../../components/conference";
 import { DeskFinder } from "../../../components/desk-finder";
 import { PageBanner } from "../../../components/page-shell";
-import { SectionFilm } from "../../../components/section-film";
 import { SectionHeading } from "../../../components/section-heading";
 
 export const metadata: Metadata = { title: "Contact | APCON 2027", description: "Contact the APCON 2027 secretariat and professional conference organizer." };
@@ -28,8 +27,7 @@ export default function ContactPage() {
             </ul>
             <p className="contact-org"><strong>{organizer.name}</strong>{organizer.role}</p>
             <div className="secretariat">
-              <Image src="/assets/contact-courtyard-poster.webp" fill sizes="(max-width: 1023px) 100vw, 560px" alt="" />
-              <SectionFilm src="/assets/contact-courtyard-loop.mp4" className="secretariat-video" label="courtyard video" />
+              <Image className="slow-zoom" src="/assets/contact-courtyard-poster.webp" fill sizes="(max-width: 1023px) 100vw, 560px" alt="" />
               <div>
                 <p className="label">Conference Secretariat</p>
                 <h2>{secretariat.name}</h2>

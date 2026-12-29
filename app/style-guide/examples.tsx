@@ -155,8 +155,8 @@ export function Media() {
   return (
     <section id="media">
       <h2>Imagery and film</h2>
-      <HeroVideo autoplay={false} />
-      <p className="guide-note">The hero film fills the screen and stays pinned while a pointed arch opens over it to show the photo carousel. It starts muted, pauses once covered, and shows its poster with reduced motion or data saving. In this copy the mock buttons from the supplied film are painted out. The original file is untouched.</p>
+      <HeroVideo />
+      <p className="guide-note">The hero film fills the screen and stays pinned while a pointed arch opens over it to show the photo carousel. It plays silently without controls, pauses once covered, and shows its poster with reduced motion or data saving. In this copy the mock buttons from the supplied film are painted out. The original file is untouched.</p>
       <div className="media-samples">
         <figure>
           <div className="image-crop"><Image src="/assets/agra-night.webp" width={1536} height={1024} alt="The Taj Mahal and Agra Fort lit at night beside the Yamuna" unoptimized /></div>

@@ -16,7 +16,6 @@ import { AgraGallery } from "../components/agra-gallery";
 import { ArchPortrait } from "../components/arch-portrait";
 import { MovingBackdrop } from "../components/moving-backdrop";
 import { OrganizingPanels } from "../components/organizing-panels";
-import { SectionFilm } from "../components/section-film";
 import { DelegateHub } from "../components/delegate-hub";
 import { Diagnostics } from "../components/diagnostics";
 import { SectionHeading } from "../components/section-heading";
@@ -72,7 +71,7 @@ export default function HomePage() {
 
         {/* Video messages */}
         <section className="section messages has-backdrop" id="messages" aria-labelledby="messages-title">
-          <MovingBackdrop label="video messages" />
+          <MovingBackdrop />
           <div className="container">
             <SectionHeading id="messages-title" label="Video messages" title="A word from the organizers" />
             <div className="films" data-stagger="">
@@ -186,7 +185,7 @@ export default function HomePage() {
 
         {/* Organizing committee */}
         <section className="section on-dark has-backdrop" id="committee" tabIndex={-1} aria-labelledby="committee-title">
-          <MovingBackdrop label="organizing committee" />
+          <MovingBackdrop />
           <div className="container">
             <SectionHeading id="committee-title" label="APCON 2027, Agra" title={<>Organizing <span className="gold-text">Committee</span></>} text="The team preparing the Jubilee conference. Names and portraits will be added once confirmed." />
             <OrganizingPanels />
@@ -196,7 +195,7 @@ export default function HomePage() {
 
         {/* Executive committee */}
         <section className="section has-backdrop" id="executive-committee" tabIndex={-1} aria-labelledby="executive-title">
-          <MovingBackdrop label="executive committee" />
+          <MovingBackdrop />
           <div className="container">
             <SectionHeading id="executive-title" label="The association" title={<>Executive <span className="gold-text gold-text-deep">Committee</span></>} text="The office bearers and members who guide the association." />
             <ul className="executive-grid" data-stagger="">
@@ -222,8 +221,7 @@ export default function HomePage() {
 
         {/* Venue and travel */}
         <section className="venue" id="venue" aria-labelledby="venue-title">
-          <Image className="venue-image" src="/assets/travel-railway-platform.webp" alt="" width={1600} height={800} sizes="100vw" />
-          <SectionFilm src="/assets/travel-platform-loop.mp4" className="venue-image" label="travel background video" />
+          <Image className="venue-image slow-zoom" src="/assets/travel-railway-platform.webp" alt="" width={1600} height={800} sizes="100vw" />
           <div className="container venue-grid">
             <div data-reveal="left">
               <p className="label">Venue & travel</p>

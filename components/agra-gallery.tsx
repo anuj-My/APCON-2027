@@ -5,14 +5,15 @@ import { ArrowLeft, ArrowRight, MapPin } from "lucide-react";
 import { useRef } from "react";
 import { agraPlaces } from "./conference";
 
-/** A native scroll-snap rail. Buttons only nudge it, so touch and trackpads work as usual. */
+/** A native scrolling rail. The buttons move to the next whole card, so touch and trackpads work as usual. */
 export function AgraGallery() {
   const rail = useRef<HTMLUListElement>(null);
   function move(direction: number) {
     const track = rail.current!;
     const card = track.firstElementChild as HTMLElement;
     const smooth = matchMedia("(prefers-reduced-motion: no-preference)").matches;
-    track.scrollBy({ left: direction * (card.offsetWidth + 20), behavior: smooth ? "smooth" : "auto" });
+    const step = card.offsetWidth + parseFloat(getComputedStyle(track).columnGap);
+    track.scrollTo({ left: (Math.round(track.scrollLeft / step) + direction) * step, behavior: smooth ? "smooth" : "auto" });
   }
   return (
     <div className="agra-gallery">
@@ -20,7 +21,7 @@ export function AgraGallery() {
         <button type="button" className="icon-button" onClick={() => move(-1)} aria-label="Previous place"><ArrowLeft size={19} aria-hidden="true" /></button>
         <button type="button" className="icon-button" onClick={() => move(1)} aria-label="Next place"><ArrowRight size={19} aria-hidden="true" /></button>
       </div>
-      <ul ref={rail} className="place-rail" data-lenis-prevent="" data-stagger="" aria-label="Places to visit in and around Agra">
+      <ul ref={rail} className="place-rail" data-stagger="" aria-label="Places to visit in and around Agra">
         {agraPlaces.map(({ name, tag, distance, text, image, alt }, index) => (
           <li key={name} className="place-card">
             <Image src={`/assets/${image}`} alt={alt} width={900} height={1100} unoptimized loading="lazy" />

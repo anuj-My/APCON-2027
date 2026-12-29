@@ -10,7 +10,7 @@ type BannerProps = { page: string; title: ReactNode; lead: string; image: string
 export function PageBanner({ page, title, lead, image, facts, children }: BannerProps) {
   return (
     <header className="page-banner has-backdrop">
-      <MovingBackdrop label="page banner" />
+      <MovingBackdrop />
       <div className="container banner-grid">
         <div className="banner-copy">
           <nav aria-label="Breadcrumb" className="crumb">
