@@ -84,8 +84,9 @@ a.action:hover .action-arrow { transform: translate(3px, -3px); }
 .desk p { margin-top: 4px; color: var(--muted); }
 .desk .desk-name { margin-top: 10px; color: var(--brand); font-weight: 600; font-size: .9375rem; }
 
+@media (max-width: 1180px) { .hub-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 1023.98px) {
-  .hub-grid, .support-grid { grid-template-columns: minmax(0, 1fr); }
+  .support-grid { grid-template-columns: minmax(0, 1fr); }
   .fields { grid-template-columns: minmax(0, 1fr); }
   .field-card { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
   .field-art { aspect-ratio: auto; }

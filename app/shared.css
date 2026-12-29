@@ -45,3 +45,8 @@
 .pill:hover span { border-color: var(--brand); translate: 0 -2px; }
 .pill input:checked + span { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
 .pill input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+/* Text links keep their size but gain a comfortable touch area. */
+.text-link { position: relative; }
+.text-link::before { content: ""; position: absolute; inset: -9px 0; }
+@media (max-width: 360px) { .button { gap: 8px; padding-inline: 18px; } }

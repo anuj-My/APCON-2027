@@ -131,7 +131,7 @@ export const stayTips = [
 /* ---------- Venue ---------- */
 /** Approximate directions from the city, on a 100 × 100 sketch. Not to scale. */
 export const placePositions: Record<string, [number, number]> = {
-  "Taj Mahal": [66, 60], "Agra Fort": [51, 74], "Fatehpur Sikri": [24, 73], "Mathura": [27, 20], "Etawah Safari Park": [82, 74], "Keoladeo National Park": [15, 47],
+  "Taj Mahal": [66, 60], "Agra Fort": [51, 74], "Fatehpur Sikri": [24, 73], "Mathura": [27, 20], "Etawah Safari Park": [82, 80], "Keoladeo National Park": [18, 47],
 };
 
 export const venueTips = [

@@ -93,20 +93,7 @@ html:not([data-scrolled]) .home > .site-header {
   white-space: nowrap;
   transition: color var(--feedback), background-color var(--feedback);
 }
-.nav-link::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: 4px;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--accent);
-  transform: translateX(-50%) scale(0);
-  transition: transform .3s var(--ease-spring);
-}
 .nav-link:is(:hover, [aria-current], [data-current="true"], [aria-expanded="true"]) { color: var(--brand); background: color-mix(in oklab, var(--brand) 9%, transparent); }
-.nav-link:is(:hover, [aria-current], [data-current="true"])::after { transform: translateX(-50%) scale(1); }
 .nav-link svg { transition: rotate .3s var(--ease-out); }
 .nav-link[aria-expanded="true"] svg { rotate: 180deg; }
 .nav-group { position: relative; }

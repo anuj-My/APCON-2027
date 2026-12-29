@@ -144,3 +144,8 @@
   .executive-card:not(.executive-lead) { flex-direction: column; text-align: center; padding: 18px 12px; }
   .executive-lead .arch-portrait { width: 116px; }
 }
+@media (max-width: 400px) {
+  .executive-lead { gap: 16px; padding: 20px; }
+  .executive-lead .arch-portrait { width: 88px; }
+  .executive-lead strong { font-size: 1.6rem; }
+}

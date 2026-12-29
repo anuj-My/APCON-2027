@@ -149,3 +149,4 @@
   .footer-partners .partner-marks img { height: 52px; }
   .footer-bottom { padding-bottom: 76px; }
 }
+@media (max-width: 480px) { .footer-wordmark { font-size: calc(16vw * var(--display-scale)); } }
