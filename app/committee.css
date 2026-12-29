@@ -66,7 +66,8 @@
 .arch-window svg { display: block; width: 100%; fill: color-mix(in srgb, var(--brand-deep) 62%, white); }
 .arch-outline { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .arch-outline path { fill: none; stroke: #E3B04B; stroke-width: 4; }
-:is(.organiser[data-open="true"], .bearer:hover) .arch-window > * { scale: 1.08; }
+.organiser[data-open="true"] .arch-window > * { scale: 1.08; }
+.bearer:hover .arch-window > * { scale: 1.03; }
 
 /* ---------- Organising committee ---------- */
 .organisers { display: flex; gap: 16px; margin: 0; padding: 0; list-style: none; }
@@ -119,6 +120,8 @@
 .bearer p { margin-top: 6px; color: var(--muted); line-height: 1.4; }
 .bearer:first-child { border-color: transparent; background: var(--grad-band); color: #fff; }
 .bearer:first-child p { color: #fff; }
+.on-dark .bearer:first-child { border-color: var(--accent); }
+.on-dark .bearer .arch-portrait { width: min(100%, 220px); }
 .committee { padding: 28px; }
 .committee-icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: color-mix(in srgb, var(--brand) 12%, transparent); color: var(--brand); transition: background-color .3s, color .3s; }
 .committee:hover .committee-icon { background: var(--brand); color: var(--on-brand); }

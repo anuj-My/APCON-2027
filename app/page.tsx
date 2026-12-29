@@ -15,8 +15,9 @@ import { JubileeMedallion } from "../components/jubilee-medallion";
 import { ArchPortrait } from "../components/arch-portrait";
 import { AgraGallery } from "../components/agra-gallery";
 import { MovingBackdrop } from "../components/moving-backdrop";
-import { OfficeBearers } from "../components/office-bearers";
-import { OrganizingPanels } from "../components/organizing-panels";
+import { BearerList } from "../components/office-bearers";
+// import { OfficeBearers } from "../components/office-bearers";
+// import { OrganizingPanels } from "../components/organizing-panels";
 import { Highlights } from "../components/highlights";
 import { RegistrationFees } from "../components/registration-fees";
 import { SectionHeading } from "../components/section-heading";
@@ -84,8 +85,9 @@ export default function HomePage() {
         <section className="section on-dark has-backdrop" id="committee" tabIndex={-1} aria-labelledby="committee-title">
           <MovingBackdrop />
           <div className="container">
-            <SectionHeading id="committee-title" label="APCON 2027, Agra" title={<>Organizing <span className="gold-text">Committee</span></>} text="The team preparing the Jubilee conference. More names and portraits will be added once confirmed." />
-            <OrganizingPanels />
+            <SectionHeading id="committee-title" label="APCON 2027, Agra" title={<>Organizing <span className="gold-text">Committee</span></>} text="The people who lead IAPM, the Indian Association of Pathologists and Microbiologists." />
+            <BearerList />
+            {/* The four organizing roles, kept for later: <OrganizingPanels /> */}
             <p className="section-more" data-reveal="up"><Link className="button button-white" href="/committee">Meet the committees <ArrowUpRight size={18} aria-hidden="true" /></Link></p>
           </div>
         </section>
@@ -109,7 +111,9 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* Office Bearers, hidden for now because its people are shown under Organizing Committee. To restore it, also uncomment its import.
         <OfficeBearers />
+        */}
 
         <Highlights />
 
