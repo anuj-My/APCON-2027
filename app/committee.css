@@ -150,7 +150,7 @@
   .bearer p { font-size: .9375rem; }
 }
 @media (max-width: 599.98px) {
-  /* Homepage Organizing Committee: one card per row. */
+  /* Homepage Office Bearers: one card per row. */
   .on-dark .bearers { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .on-dark .bearer { gap: 18px; padding: 28px 16px; }
   .on-dark .bearer strong { font-size: 1.25rem; }

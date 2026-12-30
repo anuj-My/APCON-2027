@@ -106,4 +106,5 @@ Add shared components when useful to both pages. Keep event and contact content 
 - Video messages, Organising Committee and Executive Committee share `components/moving-backdrop.tsx` (CSS transforms only, paused off screen, with a pause button). Their styles are in `app/committee.css`. Add member names and photos in `components/conference.ts`.
 - A floating Theme lab (`components/theme-controls.tsx`) lets the client switch mode, palette and font pairing on any page; the choice persists in localStorage. Remove it, or fix the defaults, once the client chooses.
 - Event content (dates, slides, stats, schedule, programme, registration, committee roles, Agra places, travel) is in `components/conference.ts`. Fees, names, messages, videos, venue and secretariat details are placeholders until APCON supplies them.
+- The homepage section with the id `committee` shows the IAPM office bearers. The user retitled it "Office Bearers".
 - The standalone review files in `preview/` predate the theme redesign and need regenerating before they are shared.

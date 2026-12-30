@@ -26,23 +26,12 @@ export function SiteFooter() {
         </div>
 
         <div className="footer-main">
-          <div className="footer-brand">
-            <Link className="logo-badge footer-mark" href="/" aria-label="APCON 2027 home"><ConferenceMark /></Link>
-            <p>{conference.title}. <span className="nowrap">{conference.dates}</span>, {conference.city}.</p>
-            <div className="logo-badge footer-partners"><PartnerMarks /></div>
-          </div>
-          <div className="footer-contact">
-            <h2>Conference Secretariat</h2>
-            <p><strong>{secretariat.name}</strong>{secretariat.role}<br />{secretariat.position}, {secretariat.institution}</p>
-          </div>
-          <nav aria-labelledby="footer-pages" className="footer-pages">
-            <h2 id="footer-pages">Conference</h2>
-            <div>{allPages.map(({ name, href }) => <Link key={href} href={href}><span>{name}</span></Link>)}</div>
-          </nav>
           <div className="footer-contact footer-organizer">
             <div className="logo-badge footer-organizer-logo"><Image src="/assets/logos/sem-events.webp" alt={`${organizer.name} logo`} width={480} height={449} unoptimized loading="lazy" /></div>
-            <h2>{organizer.role}</h2>
-            <p><strong>{organizer.name}</strong></p>
+            <div>
+              <h2>{organizer.role}</h2>
+              <p><strong>{organizer.name}</strong></p>
+            </div>
             <address>
               {organizer.people.map(({ name, phone }) => (
                 <span key={name}><Phone aria-hidden="true" /> <span>{name}: <a className="nowrap" href={telHref(phone)}>{phone}</a></span></span>
@@ -58,6 +47,19 @@ export function SiteFooter() {
               ))}
             </div>
           </div>
+          <div className="footer-brand">
+            <Link className="logo-badge footer-mark" href="/" aria-label="APCON 2027 home"><ConferenceMark /></Link>
+            <p>{conference.title}. <span className="nowrap">{conference.dates}</span>, {conference.city}.</p>
+            <div className="logo-badge footer-partners"><PartnerMarks /></div>
+          </div>
+          <div className="footer-contact">
+            <h2>Conference Secretariat</h2>
+            <p><strong>{secretariat.name}</strong>{secretariat.role}<br />{secretariat.position}, {secretariat.institution}</p>
+          </div>
+          <nav aria-labelledby="footer-pages" className="footer-pages">
+            <h2 id="footer-pages">Conference</h2>
+            <div>{allPages.map(({ name, href }) => <Link key={href} href={href}><span>{name}</span></Link>)}</div>
+          </nav>
         </div>
       </div>
 
