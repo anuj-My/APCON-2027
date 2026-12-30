@@ -80,7 +80,7 @@
 .lens-stage { --lens: clamp(140px, 19vw, 240px); position: relative; overflow: hidden; container-type: size; aspect-ratio: 3 / 2; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); cursor: none; }
 .lens-stage > img { object-fit: cover; }
 .lens { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: var(--lens); height: var(--lens); overflow: hidden; translate: -50% -50%; border-radius: 50%; border: 5px solid #fff; box-shadow: 0 0 0 3px var(--accent), 0 22px 44px -12px rgb(20 38 79 / 65%); pointer-events: none; transition: left .8s var(--ease-out), top .8s var(--ease-out); }
-.lens i { position: absolute; left: 50%; top: 50%; width: 100cqw; height: 100cqh; background: url("/assets/home-histology-slides.webp") center / cover; transform-origin: 0 0; transform: scale(var(--power)) translate(calc(var(--x) * -1%), calc(var(--y) * -1%)); transition: transform .8s var(--ease-out); }
+.lens i { position: absolute; left: 50%; top: 50%; width: 100cqw; height: 100cqh; background: url("/assets/photos/home-histology-slides.webp") center / cover; transform-origin: 0 0; transform: scale(var(--power)) translate(calc(var(--x) * -1%), calc(var(--y) * -1%)); transition: transform .8s var(--ease-out); }
 .lens-stage[data-following="true"] .lens, .lens-stage[data-following="true"] .lens i { transition-duration: .08s; }
 .lens-panel { display: grid; gap: 24px; }
 .lens-stops { margin: 0; padding: 0; list-style: none; }

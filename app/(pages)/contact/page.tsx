@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Contact | APCON 2027", description: 
 export default function ContactPage() {
   return (
     <>
-      <PageBanner page="Contact" title="Contact us" lead="For any queries or assistance, call or write to us. A real person will pick it up." image="contact-courtyard-poster.webp">
+      <PageBanner page="Contact" title="Contact us" lead="For any queries or assistance, call or write to us. A real person will pick it up." image="photos/contact-courtyard-poster.webp">
         <OfficeHours />
       </PageBanner>
 
@@ -27,7 +27,7 @@ export default function ContactPage() {
             </ul>
             <p className="contact-org"><strong>{organizer.name}</strong>{organizer.role}</p>
             <div className="secretariat">
-              <Image className="slow-zoom" src="/assets/contact-courtyard-poster.webp" fill sizes="(max-width: 1023px) 100vw, 560px" alt="" />
+              <Image className="slow-zoom" src="/assets/photos/contact-courtyard-poster.webp" fill sizes="(max-width: 1023px) 100vw, 560px" alt="" />
               <div>
                 <p className="label">Conference Secretariat</p>
                 <h2>{secretariat.name}</h2>

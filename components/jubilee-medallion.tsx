@@ -76,7 +76,7 @@ export function JubileeMedallion() {
           <small>Years</small>
         </div>
         <div className="medallion-face medallion-back">
-          <Image src="/assets/apcon-logo.jpg" alt="" width={1122} height={876} unoptimized />
+          <Image src="/assets/logos/apcon-logo.jpg" alt="" width={1122} height={876} unoptimized />
         </div>
       </div>
     </div>

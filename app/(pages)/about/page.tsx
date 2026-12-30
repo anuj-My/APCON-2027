@@ -10,12 +10,12 @@ import { NextPages, PageBanner } from "../../../components/page-shell";
 import { SectionHeading } from "../../../components/section-heading";
 import { SlideLens } from "../../../components/slide-lens";
 
-export const metadata: Metadata = { title: "About | APCON 2027", description: "The 75th Platinum Jubilee Annual Conference of IAPM and IAP-ID, in Agra from 1 to 5 December 2027." };
+export const metadata: Metadata = { title: "About | APCON 2027", description: "The 75th Platinum Jubilee Annual Conference of IAPM and IAP-ID, in Agra from 1st to 5th December 2027." };
 
 export default function AboutPage() {
   return (
     <>
-      <PageBanner page="About" title="About APCON 2027" lead={conference.theme} image="agra-inlay-print.webp"
+      <PageBanner page="About" title="About APCON 2027" lead={conference.theme} image="agra/agra-inlay-print.webp"
         facts={[["Dates", conference.dates], [conference.venueStatus, conference.venue], ["Organized by", host.department + ", SNMC Agra"]]}>
         <Link className="button button-gold" href="/registration">Plan your registration <ArrowUpRight size={18} aria-hidden="true" /></Link>
         <Link className="text-link" href="/programme">See the programme</Link>
@@ -56,7 +56,7 @@ export default function AboutPage() {
           <div className="institutions" data-stagger="">
             {partners.map(({ file, name, width, height }) => (
               <figure key={file} className="institution card" data-tilt="">
-                <div className="logo-badge"><Image src={`/assets/${file}.jpg`} alt="" width={width} height={height} unoptimized loading="lazy" /></div>
+                <div className="logo-badge"><Image src={`/assets/logos/${file}.jpg`} alt="" width={width} height={height} unoptimized loading="lazy" /></div>
                 <figcaption><strong>{name}</strong></figcaption>
               </figure>
             ))}

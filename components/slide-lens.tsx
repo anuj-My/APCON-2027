@@ -24,7 +24,7 @@ export function SlideLens() {
     <div className="lens-grid">
       <div className="lens-stage" data-following={spot === null} onPointerMove={follow} onPointerDown={follow}
         style={{ "--x": point.x, "--y": point.y, "--power": powers[power] } as CSSProperties}>
-        <Image src="/assets/home-histology-slides.webp" alt="Illustration of three glass slides with violet and pink tissue" fill sizes="(max-width: 1023px) 100vw, 760px" />
+        <Image src="/assets/photos/home-histology-slides.webp" alt="Illustration of three glass slides with violet and pink tissue" fill sizes="(max-width: 1023px) 100vw, 760px" />
         <div className="lens" aria-hidden="true"><i /></div>
       </div>
       <div className="lens-panel">

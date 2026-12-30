@@ -14,7 +14,7 @@ const clamp = (value: number) => Math.min(1, Math.max(0, value));
 function archOutline(open: number, width: number, height: number) {
   const half = width / 2 * open;
   const spring = height * .62 * (1 - open);
-  const base = height * (.84 + .16 * open);
+  const base = height * (.75 + .25 * open);
   const rise = half * 1.15;
   const steps = 18;
   const side = (direction: number) => Array.from({ length: steps + 1 }, (_, i) => {
@@ -114,7 +114,10 @@ export function HeroStage() {
           <div ref={content} className="container hero-content">
             <div className="hero-copy">
               <h1 id="conference-name">{conference.name}</h1>
+              <p className="hero-jubilee">Platinum Jubilee</p>
               <p className="hero-subtitle">75th Annual Conference of IAPM and <span className="nowrap">IAP-ID</span></p>
+              <p className="hero-detail"><strong>Theme:</strong> {conference.theme}</p>
+              <p className="hero-detail"><strong>Venue:</strong> {conference.venue}, {conference.venueHost}</p>
               <p className="hero-when"><strong>{conference.dates}</strong> <span>{conference.city}</span></p>
               <div className="hero-actions">
                 <a className="button" href="/registration">Registration details</a>

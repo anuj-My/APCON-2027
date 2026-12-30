@@ -1,4 +1,4 @@
-import Image from "next/image";
+// import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import type { CSSProperties } from "react";
 import { sponsorTiers } from "./conference";
@@ -7,29 +7,29 @@ import { SectionHeading } from "./section-heading";
 type Sponsor = (typeof sponsorTiers)[number]["sponsors"][number];
 
 /**
- * One tier's logos, drifting sideways in an endless loop (CSS only). The row holds two identical halves,
+ * One tier's logo boxes, empty for now, drifting sideways in an endless loop (CSS only). The row holds two identical halves,
  * each wide enough to fill the lane. Repeats are hidden from screen readers and with reduced motion.
  */
 function LogoLane({ sponsors }: { sponsors: Sponsor[] }) {
   const half = sponsors.length * Math.ceil(6 / sponsors.length);
   return (
-    <div className="logo-lane">
+    <div className="logo-lane" aria-hidden="true">
       <ul style={{ "--cards": half } as CSSProperties}>
-        {Array.from({ length: half * 2 }, (_, index) => {
-          const { name, logo, width, height } = sponsors[index % sponsors.length];
-          return (
-            <li key={index} aria-hidden={index >= sponsors.length || undefined}>
-              <span className="sponsor-logo"><Image src={`/assets/partners/${logo}`} alt="" width={width} height={height} unoptimized /></span>
-              {name}
-            </li>
-          );
-        })}
+        {Array.from({ length: half * 2 }, (_, index) => (
+          <li key={index} aria-hidden={index >= sponsors.length || undefined}>
+            <span className="sponsor-logo" />
+            {/* Logos and names are hidden for now. To restore them, uncomment the Image import, remove aria-hidden from .logo-lane,
+                read { name, logo, width, height } from sponsors[index % sponsors.length], and replace the empty box with:
+            <span className="sponsor-logo"><Image src={`/assets/partners/${logo}`} alt="" width={width} height={height} unoptimized /></span>
+            {name} */}
+          </li>
+        ))}
       </ul>
     </div>
   );
 }
 
-/** Partner logos by tier. */
+/** Partner tiers. */
 export function Sponsors() {
   return (
     <section className="section sponsors" id="sponsors" tabIndex={-1} aria-labelledby="sponsors-title">

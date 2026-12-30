@@ -36,7 +36,7 @@ export function Actions() {
       </div></fieldset>
       <p className="guide-note">Inner pages use these native radio and checkbox pills to drive their planners. Results update beside them.</p>
       <h3>Page banner arch</h3>
-      <div style={{ width: 200 }}><ArchPortrait photo="/assets/agra-fort-print.webp" sizes="200px" /></div>
+      <div style={{ width: 200 }}><ArchPortrait photo="/assets/agra/agra-fort-print.webp" sizes="200px" /></div>
       <p className="guide-note">Every inner page opens with one photograph in this arch. The gold outline draws in as the page loads.</p>
       <h3>Cards</h3>
       <div className="surface-grid">
@@ -159,19 +159,19 @@ export function Media() {
       <p className="guide-note">The hero film fills the screen and stays pinned while a pointed arch opens over it to show the photo carousel. It plays silently without controls, pauses once covered, and shows its poster with reduced motion or data saving. In this copy the mock buttons from the supplied film are painted out. The original file is untouched.</p>
       <div className="media-samples">
         <figure>
-          <div className="image-crop"><Image src="/assets/tajmahal.jpeg" width={1600} height={900} alt="The Taj Mahal lit at dusk beside the Yamuna" unoptimized /></div>
+          <div className="image-crop"><Image src="/assets/agra/tajmahal.jpeg" width={1600} height={900} alt="The Taj Mahal lit at dusk beside the Yamuna" unoptimized /></div>
           <figcaption>Dusk still · Hero carousel.</figcaption>
         </figure>
         <figure>
-          <div className="image-crop"><Image src="/assets/home-histology-slides.webp" width={1536} height={1024} alt="Overlapping glass histology slides" sizes="(max-width: 767px) 100vw, 540px" /></div>
+          <div className="image-crop"><Image src="/assets/photos/home-histology-slides.webp" width={1536} height={1024} alt="Overlapping glass histology slides" sizes="(max-width: 767px) 100vw, 540px" /></div>
           <figcaption>Welcome section · Histology still life with a portrait crop and mask reveal.</figcaption>
         </figure>
         <figure>
-          <div className="image-crop"><Image src="/assets/travel-railway-platform.webp" width={1600} height={800} alt="Blue passenger train beside a sunlit platform" sizes="(max-width: 767px) 100vw, 540px" /></div>
+          <div className="image-crop"><Image src="/assets/photos/travel-railway-platform.webp" width={1600} height={800} alt="Blue passenger train beside a sunlit platform" sizes="(max-width: 767px) 100vw, 540px" /></div>
           <figcaption>Travel section · A silent railway loop plays in view. The still serves readers who prefer reduced motion or data saving.</figcaption>
         </figure>
         <figure>
-          <div className="image-crop"><Image src="/assets/contact-sandstone-arcade.webp" width={1536} height={1024} alt="Sandstone arches leading to a courtyard garden" sizes="(max-width: 767px) 100vw, 540px" /></div>
+          <div className="image-crop"><Image src="/assets/photos/contact-sandstone-arcade.webp" width={1536} height={1024} alt="Sandstone arches leading to a courtyard garden" sizes="(max-width: 767px) 100vw, 540px" /></div>
           <figcaption>Contact header · Center the garden in the archway across screen sizes.</figcaption>
         </figure>
       </div>

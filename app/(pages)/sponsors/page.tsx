@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Sponsors & Partners | APCON 2027", d
 export default function SponsorsPage() {
   return (
     <>
-      <PageBanner page="Sponsors & Partners" title="Sponsors & Partners" lead="Stand beside the pathology community as it celebrates its Platinum Jubilee." image="yamuna-print.webp"
+      <PageBanner page="Sponsors & Partners" title="Sponsors & Partners" lead="Stand beside the pathology community as it celebrates its Platinum Jubilee." image="agra/yamuna-print.webp"
         facts={[["Partner tiers", "Five, from Associate to Diamond"], ["Exhibition", "During the conference"], ["Packages", "To be announced"]]}>
         <a className="button button-gold" href="#tiers">Compare tiers</a>
       </PageBanner>

@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Abstract Submission | APCON 2027", d
 export default function AbstractsPage() {
   return (
     <>
-      <PageBanner page="Abstract Submission" title="Abstract Submission" lead="A case, a series or original research. If it taught you something, it can teach the room." image="home-histology-slides.webp"
+      <PageBanner page="Abstract Submission" title="Abstract Submission" lead="A case, a series or original research. If it taught you something, it can teach the room." image="photos/home-histology-slides.webp"
         facts={[["Status", "Call opens soon"], ["Deadline", "To be announced"], ["Suggested length", `Up to ${abstractLimit} words`]]}>
         <a className="button button-gold" href="#draft">Start a draft</a>
       </PageBanner>

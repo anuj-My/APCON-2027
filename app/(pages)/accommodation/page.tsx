@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { conference } from "../../../components/conference";
 import { stayTips } from "../../../components/page-content";
 import { DraftNote, NextPages, PageBanner, Questions } from "../../../components/page-shell";
 import { SectionHeading } from "../../../components/section-heading";
@@ -9,8 +10,8 @@ export const metadata: Metadata = { title: "Accommodation | APCON 2027", descrip
 export default function AccommodationPage() {
   return (
     <>
-      <PageBanner page="Accommodation" title="Accommodation" lead="Wake up near the lecture hall, the market or the Taj Mahal. Agra has a corner for every kind of traveller." image="contact-sandstone-arcade.webp"
-        facts={[["Conference days", "1–5 December 2027"], ["Partner hotels", "To be announced"], ["Season", "Busy, so plan early"]]}>
+      <PageBanner page="Accommodation" title="Accommodation" lead="Wake up near the lecture hall, the market or the Taj Mahal. Agra has a corner for every kind of traveller." image="photos/contact-sandstone-arcade.webp"
+        facts={[["Conference days", conference.dates], ["Partner hotels", "To be announced"], ["Season", "Busy, so plan early"]]}>
         <a className="button button-gold" href="#stay">Plan my stay</a>
       </PageBanner>
 

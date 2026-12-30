@@ -6,7 +6,7 @@ export const conference = {
   city: "Agra, India",
   startDate: "2027-12-01",
   endDate: "2027-12-05",
-  dates: "1–5 December 2027",
+  dates: "1st – 5th December 2027",
   theme: "Celebrating 75 Years of Diagnostic Excellence",
   venue: "Auditorium, Khandhari Campus",
   venueHost: "Dr. B.R. Ambedkar University, Agra",
@@ -22,17 +22,24 @@ export const host = {
 
 /** The Organizing Secretary, shown on the homepage, footer, contact and committee pages. */
 export const secretariat = {
-  name: "Dr. S. Shanthakumari",
+  name: "Dr. Harendra Kumar",
   role: "Organizing Secretary",
-  position: "Professor & HOD",
-  institution: "PSG IMS&R, Coimbatore",
+  position: "Principal & Dean",
+  institution: "Autonomous State Medical College, Sultanpur, Uttar Pradesh",
   photo: "/assets/people/organizing-secretary-framed.webp",
-  about: "Dr. S. Shanthakumari is Professor and HOD at PSG IMS&R, Coimbatore, with 26 years of post-MD diagnostic, clinical and academic experience. Specialities: Cytopathology, GI & Hepatobiliary.",
-  qualifications: "MBBS, Coimbatore Medical College (1990). MD Pathology, Dr. ALM PGIBMS, Taramani, Chennai (2000). FAIMER Fellow, PSG IMS&R (2015).",
 };
 
-/** The message, one string per paragraph. The homepage shows `about` while it is empty. */
-export const secretariatMessage: string[] = [];
+/** The Organizing Secretary's message, supplied by the client, one string per paragraph. */
+export const secretariatMessage = [
+  "Dear Esteemed Colleagues and Delegates,",
+  "Greetings!",
+  "It gives me immense pride and pleasure to warmly welcome you all to APCON 2027 – the 75th Annual Conference of the Indian Association of Pathologists and Microbiologists (IAPM) and the International Academy of Pathology – Indian Division (IAP\u2060-\u2060ID), scheduled to be held from 1st to 5th December 2027 in the historic city of Agra, Uttar Pradesh, India.",
+  "This year marks a truly remarkable milestone as we celebrate the 75th Annual Conference of IAPM and IAP\u2060-\u2060ID, commemorating decades of excellence, innovation, dedication and significant contributions to the field of pathology. It is an occasion to honour our rich legacy while embracing the future of diagnostic medicine.",
+  "Under the theme “Celebrating 75 Years of Diagnostic Excellence,” APCON 2027 will bring together eminent pathologists, academicians, researchers, clinicians and young professionals from across India and around the world. The scientific programme will provide an enriching platform for sharing knowledge, exploring emerging technologies, discussing advances in diagnostic practices and fostering meaningful academic collaborations.",
+  "Beyond its academic significance, APCON 2027 offers an opportunity to experience the timeless heritage and cultural grandeur of Agra, home to the magnificent Taj Mahal and a rich legacy of art, architecture and hospitality.",
+  "I warmly invite you all to join us in this historic celebration and contribute to making APCON 2027 a memorable milestone in the journey of Indian pathology. Your presence and participation will make this occasion truly special.",
+  "I look forward to welcoming you all to Agra!",
+];
 
 /** Welcome text supplied by the client. The word joiners (\u2060) keep "IAP-ID" on one line. */
 export const welcomeText = "Join us in celebrating a remarkable milestone in the field of pathology. APCON 2027 marks the 75th Platinum Jubilee of the Annual Conference of IAPM and IAP\u2060-\u2060ID.";
@@ -79,10 +86,10 @@ export const allPages: NavLink[] = [
 
 /** `tone` sets the text colour: "light" photographs carry dark text. */
 export const heroSlides = [
-  { image: "agra-sunrise.webp", tone: "light", position: "78% center", title: "Sunrise on the Yamuna", text: "The Taj Mahal, seen from the river.", alt: "The Taj Mahal and its reflection in the Yamuna at sunrise" },
-  { image: "pathology-lab.webp", tone: "dark", position: "center 30%", title: "At the microscope", text: "Bring a case, a finding or a question to discuss.", alt: "A pathologist examining a slide under a microscope" },
-  { image: "agra-fort-print.webp", tone: "dark", position: "center", title: "Agra Fort", text: "The red sandstone fort of the Mughal emperors.", alt: "Illustration of a sandstone courtyard at Agra Fort" },
-  { image: "tajmahal.jpeg", tone: "dark", position: "88% center", title: "The riverfront at dusk", text: "Evening light along the Yamuna.", alt: "The Taj Mahal lit at dusk beside the Yamuna" },
+  { image: "agra/agra-sunrise.webp", tone: "light", position: "78% center", title: "Sunrise on the Yamuna", text: "The Taj Mahal, seen from the river.", alt: "The Taj Mahal and its reflection in the Yamuna at sunrise" },
+  { image: "photos/pathology-lab.webp", tone: "dark", position: "center 30%", title: "At the microscope", text: "Bring a case, a finding or a question to discuss.", alt: "A pathologist examining a slide under a microscope" },
+  { image: "agra/agra-fort-print.webp", tone: "dark", position: "center", title: "Agra Fort", text: "The red sandstone fort of the Mughal emperors.", alt: "Illustration of a sandstone courtyard at Agra Fort" },
+  { image: "agra/tajmahal.jpeg", tone: "dark", position: "88% center", title: "The riverfront at dusk", text: "Evening light along the Yamuna.", alt: "The Taj Mahal lit at dusk beside the Yamuna" },
 ] as const;
 
 /** Figures marked `draft` come from the poster artwork and need organiser approval. */
@@ -97,7 +104,7 @@ export const keyDates = [
   { label: "Call for abstracts", date: "To be announced", status: "Opens soon" },
   { label: "Delegate registration", date: "To be announced", status: "Opens soon" },
   { label: "Early-bird deadline", date: "31 March 2027", status: "Upcoming" },
-  { label: "Conference in Agra", date: "1–5 December 2027", status: "Save the date" },
+  { label: "Conference in Agra", date: conference.dates, status: "Save the date" },
 ];
 
 /** Headings follow the client's reference, the IAPCON 2027 homepage; the facts are APCON's. */
@@ -215,19 +222,27 @@ export const sponsorTiers: { name: string; role: string; sponsors: { name: strin
   ] },
 ];
 
-export const venueFacts = [
-  { label: "Proposed venue", value: "Auditorium, Khandhari Campus" },
-  { label: "Conference dates", value: "1–5 December 2027" },
-  { label: "Pre-conference workshops", value: "Date to be announced" },
-  { label: "Nearest airport", value: "Agra Airport (AGR)" },
-];
+/** The university hosting the venue, from the client's "Conference venue" document. */
+export const university = {
+  tagline: "A Legacy of Academic Excellence Since 1927",
+  formerName: "Formerly known as Agra University",
+  about: "Established on 1st July 1927, Dr. Bhimrao Ambedkar University is one of North India's historic public universities, recognised for its contribution to higher education, research and academic development.",
+  highlights: ["Established in 1927", "NAAC A+ Accredited", "Four University Campuses", "Diverse Academic Disciplines", "Central Library and Academic Infrastructure", "Affiliated Colleges across the region"],
+  facilities: ["Administrative Block", "Main University Building", "Central Library", "Jubilee Hall", "Convocation Ground", "Academic and Research Institutes"],
+  distances: [
+    { place: "Raja Ki Mandi Railway Station", distance: "2.5–3 km" },
+    { place: "Agra Cantt Railway Station", distance: "7–8 km" },
+    { place: "Agra Airport (Kheria)", distance: "9–11 km" },
+  ],
+  address: "Paliwal Park, Agra, Uttar Pradesh – 282004",
+};
 
 type Member = { role: string; name?: string; photo?: string };
 
 /** Add `name` and `photo` (a path under /assets) as APCON confirms each member. */
 export const organizingCommittee: (Member & { remit: string })[] = [
   { role: "Organizing Chairperson", remit: "Leads the organizing committee and welcomes delegates to Agra." },
-  { role: "Organizing Secretary", name: secretariat.name, remit: "Coordinates the conference and answers delegate enquiries." },
+  { role: "Organizing Secretary", name: secretariat.name, photo: secretariat.photo, remit: "Coordinates the conference and answers delegate enquiries." },
   { role: "Joint Organizing Secretary", name: "Dr. Prashant Singh", remit: "Works with the Organizing Secretary to run the conference." },
   { role: "Treasurer", remit: "Looks after the conference accounts and registration fees." },
 ];
@@ -241,7 +256,7 @@ export const officeBearers: Member[] = [
   { role: "Treasurer", name: "Dr. B.H. Srinivas", photo: "/assets/people/bh-srinivas-framed.webp" },
   { role: "Editor in Chief", name: "Dr. Bharat Rekhi", photo: "/assets/people/bharat-rekhi-framed.webp" },
   { role: "Joint Secretary (HQ)", name: "Dr. Pranati Mohanty", photo: "/assets/people/pranati-mohanty-framed.webp" },
-  { role: "Immediate Past Secretary", name: "Dr. Asaranti Kar", photo: "/assets/people/asaranti-kar.webp" },
+  { role: "Immediate Past President", name: "Dr. Asaranti Kar", photo: "/assets/people/asaranti-kar.webp" },
 ];
 
 /** Committee names from the client. The descriptions are our draft. Add `members` as APCON confirms them. */
@@ -259,12 +274,12 @@ export const conferenceCommittees: { name: string; text: string; members?: strin
 
 /** Places and distances from the client's "Agra tourist places" document. */
 export const agraPlaces = [
-  { name: "Taj Mahal", tag: "UNESCO World Heritage", distance: "6 km", text: "A symbol of eternal love and one of the Seven Wonders of the World, in white marble with intricate craftsmanship and beautiful gardens.", image: "tour-tajmahal.jpeg", alt: "The Taj Mahal and its reflection in the Yamuna at sunset" },
-  { name: "Agra Fort", tag: "Mughal history", distance: "3–4 km", text: "The red sandstone fort that was once the main residence of the Mughal emperors, with impressive palaces and courtyards.", image: "tour-agra-fort.webp", alt: "The red sandstone gateway of a palace at Agra Fort, seen across a lawn" },
-  { name: "Fatehpur Sikri", tag: "UNESCO World Heritage", distance: "40 km", text: "Emperor Akbar’s historic city, famous for the grand Buland Darwaza, its palaces and red sandstone architecture.", image: "tour-fatehpur-sikri.webp", alt: "The towering Buland Darwaza gateway at Fatehpur Sikri" },
-  { name: "Mathura", tag: "Sacred city", distance: "55–60 km", text: "Traditionally known as the birthplace of Lord Krishna, with famous temples, spiritual ghats and a vibrant religious atmosphere.", image: "tour-mathura.webp", alt: "Visitors on the steps of a riverside ghat beside a pink temple" },
-  { name: "Etawah Safari Park", tag: "Wildlife", distance: "125 km", text: "Also known as Etawah Lion Safari, a chance to see wildlife in a naturalistic environment.", image: "tour-etawah-lion.webp", alt: "A lion walking through dry grass under trees" },
-  { name: "Keoladeo National Park", tag: "UNESCO World Heritage", distance: "55–60 km", text: "A paradise for birdwatchers in Bharatpur, known for its migratory birds and peaceful wetlands.", image: "tour-keoladeo.webp", alt: "Flamingos wading in a calm wetland" },
+  { name: "Taj Mahal", tag: "UNESCO World Heritage", distance: "6 km", text: "A symbol of eternal love and one of the Seven Wonders of the World, in white marble with intricate craftsmanship and beautiful gardens.", image: "agra/tour-tajmahal.jpeg", alt: "The Taj Mahal and its reflection in the Yamuna at sunset" },
+  { name: "Agra Fort", tag: "Mughal history", distance: "3–4 km", text: "The red sandstone fort that was once the main residence of the Mughal emperors, with impressive palaces and courtyards.", image: "agra/tour-agra-fort.webp", alt: "The red sandstone gateway of a palace at Agra Fort, seen across a lawn" },
+  { name: "Fatehpur Sikri", tag: "UNESCO World Heritage", distance: "40 km", text: "Emperor Akbar’s historic city, famous for the grand Buland Darwaza, its palaces and red sandstone architecture.", image: "agra/tour-fatehpur-sikri.webp", alt: "The towering Buland Darwaza gateway at Fatehpur Sikri" },
+  { name: "Mathura", tag: "Sacred city", distance: "55–60 km", text: "Traditionally known as the birthplace of Lord Krishna, with famous temples, spiritual ghats and a vibrant religious atmosphere.", image: "agra/tour-mathura.webp", alt: "Visitors on the steps of a riverside ghat beside a pink temple" },
+  { name: "Etawah Safari Park", tag: "Wildlife", distance: "125 km", text: "Also known as Etawah Lion Safari, a chance to see wildlife in a naturalistic environment.", image: "agra/tour-etawah-lion.webp", alt: "A lion walking through dry grass under trees" },
+  { name: "Keoladeo National Park", tag: "UNESCO World Heritage", distance: "55–60 km", text: "A paradise for birdwatchers in Bharatpur, known for its migratory birds and peaceful wetlands.", image: "agra/tour-keoladeo.webp", alt: "Flamingos wading in a calm wetland" },
 ];
 
 export const travel = [

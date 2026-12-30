@@ -13,8 +13,8 @@ export const metadata: Metadata = { title: "Scientific Programme | APCON 2027", 
 export default function ProgrammePage() {
   return (
     <>
-      <PageBanner page="Scientific Programme" title="Scientific Programme" lead="Five days of cases, research and conversation, from hands-on workshops to the closing awards." image="pathology-lab.webp"
-        facts={[["Opens", "Wednesday, 1 December"], ["Closes", "Sunday, 5 December"], ["Theme", conference.theme]]}>
+      <PageBanner page="Scientific Programme" title="Scientific Programme" lead="Five days of cases, research and conversation, from hands-on workshops to the closing awards." image="photos/pathology-lab.webp"
+        facts={[["Opens", "Wednesday, 1st December"], ["Closes", "Sunday, 5th December"], ["Theme", conference.theme]]}>
         <a className="button button-gold" download="APCON-2027.ics" href={calendarFile()}><CalendarPlus size={18} aria-hidden="true" /> Add to calendar</a>
         <Link className="text-link" href="/abstracts">Submit your work</Link>
       </PageBanner>

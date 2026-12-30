@@ -3,10 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import {
-  ArrowUpRight, Award, BookOpen, CalendarPlus, FileText, FlaskConical, Play, Quote,
+  ArrowUpRight, Award, BookOpen, Building2, CalendarPlus, Check, FileText, FlaskConical, MapPin, Play, Quote, Route,
 } from "lucide-react";
 import {
-  calendarFile, conference, keyDates, programmeTracks, secretariat, secretariatMessage, stats, venueFacts, welcomeText,
+  calendarFile, conference, keyDates, programmeTracks, secretariat, secretariatMessage, stats, university, welcomeText,
 } from "../components/conference";
 import { partners } from "../components/brand";
 import { HeroStage } from "../components/hero-stage";
@@ -21,7 +21,7 @@ import { BearerList } from "../components/office-bearers";
 import { Highlights } from "../components/highlights";
 import { RegistrationFees } from "../components/registration-fees";
 import { SectionHeading } from "../components/section-heading";
-// import { Sponsors } from "../components/sponsors";
+import { Sponsors } from "../components/sponsors";
 import "./home.css";
 import "./committee.css";
 import "./home-sections.css";
@@ -54,10 +54,8 @@ export default function HomePage() {
               <p className="lead" data-reveal="up" style={delay(100)}>{welcomeText}</p>
               <figure className="message-note card card-gradient" data-reveal="zoom" style={delay(180)}>
                 <Quote size={30} aria-hidden="true" />
-                {secretariatMessage.length > 0
-                  ? <blockquote>{secretariatMessage.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</blockquote>
-                  : <p>{secretariat.about}</p>}
-                <figcaption>{secretariat.qualifications}</figcaption>
+                <blockquote>{secretariatMessage.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</blockquote>
+                <figcaption>With warm regards,<strong>{secretariat.name}</strong>{secretariat.role}, {conference.name}</figcaption>
               </figure>
               <p className="section-more" data-reveal="up"><Link className="text-link" href="/about">More about APCON 2027 <ArrowUpRight size={17} aria-hidden="true" /></Link></p>
             </div>
@@ -143,22 +141,36 @@ export default function HomePage() {
         <section className="section venue-intro" id="venue" tabIndex={-1} aria-labelledby="venue-title">
           <div className="container venue-split">
             <figure data-reveal="mask">
-              <Image src="/assets/contact-sandstone-arcade.webp" width={1536} height={1024} sizes="(max-width: 1023px) 100vw, 600px" alt="A sandstone arcade with carved arches opening onto a garden" />
+              <Image src="/assets/photos/contact-sandstone-arcade.webp" width={1536} height={1024} sizes="(max-width: 1023px) 100vw, 600px" alt="A sandstone arcade with carved arches opening onto a garden" />
             </figure>
             <div>
-              <SectionHeading id="venue-title" label="Conference venue" title={<>Meet us in <span className="gradient-text">Agra</span></>} />
-              <p className="lead" data-reveal="up">The proposed venue is the {conference.venue}, at {conference.venueHost}.</p>
-              <p className="venue-body" data-reveal="up" style={delay(100)}>Agra is well connected by air, rail and expressway from Delhi and across India. The Taj Mahal is about 6 km from the venue and Agra Fort is closer still, so there is time to see the city around the sessions.</p>
+              <SectionHeading id="venue-title" label="Meet us in Agra" title={<>Conference <span className="gradient-text">venue</span></>} />
+              <h3 className="venue-name" data-reveal="up">Dr. Bhimrao Ambedkar University, Agra</h3>
+              <p className="lead venue-tagline" data-reveal="up">{university.tagline}</p>
+              <p className="venue-former" data-reveal="up">{university.formerName}</p>
+              <p className="venue-body" data-reveal="up" style={delay(100)}>{university.about}</p>
+              <p className="venue-body" data-reveal="up" style={delay(140)}><strong>{conference.venueStatus}:</strong> {conference.venue}</p>
               <div className="venue-actions" data-reveal="up" style={delay(180)}>
-                <Link className="button button-gradient" href="/venue">Explore the venue <ArrowUpRight size={18} aria-hidden="true" /></Link>
+                <Link className="button button-gradient" href="/venue">Read more<span className="visually-hidden"> about the venue</span> <ArrowUpRight size={18} aria-hidden="true" /></Link>
                 <Link className="text-link" href="/venue#travel">How to get there</Link>
               </div>
             </div>
           </div>
-          <div className="container">
-            <dl className="venue-facts" data-stagger="">
-              {venueFacts.map(({ label, value }) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
-            </dl>
+          <div className="container venue-cards" data-stagger="">
+            <div className="venue-card card">
+              <h3><Award size={22} aria-hidden="true" /> University highlights</h3>
+              <ul>{university.highlights.map(item => <li key={item}><Check size={18} aria-hidden="true" />{item}</li>)}</ul>
+            </div>
+            <div className="venue-card card">
+              <h3><Building2 size={22} aria-hidden="true" /> Campus facilities</h3>
+              <ul>{university.facilities.map(item => <li key={item}><Check size={18} aria-hidden="true" />{item}</li>)}</ul>
+            </div>
+            <div className="venue-card card">
+              <h3><Route size={22} aria-hidden="true" /> Convenient connectivity</h3>
+              <p className="venue-note">Approximate distances</p>
+              <dl>{university.distances.map(({ place, distance }) => <div key={place}><dt>{place}</dt><dd>{distance}</dd></div>)}</dl>
+              <address><MapPin size={20} aria-hidden="true" /><span><strong>Location</strong>{university.address}</span></address>
+            </div>
           </div>
         </section>
 
@@ -171,7 +183,7 @@ export default function HomePage() {
             <div className="institutions" data-stagger="">
               {partners.map(({ file, name, width, height }) => (
                 <figure key={file} className="institution card" data-tilt="">
-                  <div className="logo-badge"><Image src={`/assets/${file}.jpg`} alt="" width={width} height={height} unoptimized loading="lazy" /></div>
+                  <div className="logo-badge"><Image src={`/assets/logos/${file}.jpg`} alt="" width={width} height={height} unoptimized loading="lazy" /></div>
                   <figcaption><strong>{name}</strong></figcaption>
                 </figure>
               ))}
@@ -204,9 +216,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Our trade partners, hidden for now. To restore it, also uncomment its import.
         <Sponsors />
-        */}
 
         {/* Save the date */}
         <section className="section save-date" id="save-date" aria-labelledby="save-title">

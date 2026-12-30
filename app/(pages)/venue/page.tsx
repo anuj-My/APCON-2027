@@ -13,7 +13,7 @@ const icons = [Plane, TrainFront, Car];
 export default function VenuePage() {
   return (
     <>
-      <PageBanner page="Venue" title="Venue" lead={`${conference.venueStatus}: ${conference.venue}, ${conference.venueHost}.`} image="tour-agra-fort.webp"
+      <PageBanner page="Venue" title="Venue" lead={`${conference.venueStatus}: ${conference.venue}, ${conference.venueHost}.`} image="agra/tour-agra-fort.webp"
         facts={[["Hall", "Auditorium"], ["Campus", "Khandhari Campus"], ["University", conference.venueHost]]}>
         <a className="button button-gold" href={conference.mapUrl} target="_blank" rel="noopener noreferrer">Open in Google Maps <ArrowUpRight size={18} aria-hidden="true" /></a>
         <a className="text-link" href="#travel">How to get there</a>
@@ -27,7 +27,7 @@ export default function VenuePage() {
       </section>
 
       <section className="venue" id="travel" aria-labelledby="travel-title">
-        <Image className="venue-image slow-zoom" src="/assets/travel-railway-platform.webp" alt="" width={1600} height={800} sizes="100vw" />
+        <Image className="venue-image slow-zoom" src="/assets/photos/travel-railway-platform.webp" alt="" width={1600} height={800} sizes="100vw" />
         <div className="container venue-grid">
           <SectionHeading id="travel-title" label="Travel" title="Getting to Agra" text="Well connected by air, rail and expressway from Delhi and across India." />
           <ul className="travel" data-stagger="">
