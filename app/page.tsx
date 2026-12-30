@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import {
-  ArrowDown, ArrowUpRight, Award, BookOpen, Building2, CalendarPlus, Check, FileText, FlaskConical, MapPin, Play, Route,
+  ArrowDown, ArrowUpRight, Award, BookOpen, Building2, CalendarPlus, Check, FileText, FlaskConical, MapPin, Play, Quote, Route,
 } from "lucide-react";
 import {
   calendarFile, conference, keyDates, organizer, programmeTracks, secretariat, secretariatMessage, stats, university,
@@ -54,7 +54,10 @@ export default function HomePage() {
                 {secretariatMessage.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
                 <p>With warm regards,</p>
               </div>
-              <p className="message-sign card card-gradient" data-reveal="up"><strong>{secretariat.name}</strong>{secretariat.role}, {conference.name}</p>
+              <div className="message-sign card card-gradient" data-reveal="up">
+                <Quote size={30} aria-hidden="true" />
+                <p><strong>{secretariat.name}</strong>{secretariat.role}, {conference.name}</p>
+              </div>
             </div>
           </div>
         </section>
