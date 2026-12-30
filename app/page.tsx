@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import {
-  ArrowUpRight, Award, BookOpen, Building2, CalendarPlus, Check, FileText, FlaskConical, MapPin, Play, Route,
+  ArrowUpRight, Award, BookOpen, Building2, CalendarPlus, Check, FileText, FlaskConical, MapPin, Play, Quote, Route,
 } from "lucide-react";
 import {
   calendarFile, conference, keyDates, programmeTracks, secretariat, secretariatMessage, stats, university,
@@ -55,7 +55,10 @@ export default function HomePage() {
                 {secretariatMessage.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
                 <p>With warm regards,</p>
               </div>
-              <p className="message-sign card card-gradient" data-reveal="up"><strong>{secretariat.name}</strong>{secretariat.role}, {conference.name}</p>
+              <div className="message-sign card card-gradient" data-reveal="up">
+                <Quote size={30} aria-hidden="true" />
+                <p><strong>{secretariat.name}</strong>{secretariat.role}, {conference.name}</p>
+              </div>
               <p className="section-more" data-reveal="up"><Link className="text-link" href="/about">More about APCON 2027 <ArrowUpRight size={17} aria-hidden="true" /></Link></p>
             </div>
           </div>
