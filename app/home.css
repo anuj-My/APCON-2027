@@ -88,13 +88,6 @@
 .hero-link { font-weight: 600; }
 .hero-link:hover { text-decoration-thickness: 2px; }
 .hero-copy .countdown { margin-top: clamp(20px, 5cqh, 44px); }
-.hero-carousel-nav { flex-shrink: 0; width: 300px; padding: 18px 20px 10px; background: #fff; color: #14264f; }
-.hero-carousel-nav p { min-height: 4.6em; font-size: 1rem; line-height: 1.5; }
-.hero-carousel-nav strong { display: block; font: 600 1.2rem/1.4 var(--display); }
-.hero-carousel-nav > div { display: flex; align-items: center; margin-left: -12px; }
-.hero-carousel-nav button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; }
-.hero-carousel-nav button:hover { color: #1f57d0; }
-.hero-carousel-nav span { margin-left: auto; font-size: .9375rem; font-variant-numeric: tabular-nums; }
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-slide img { transform: scale(1.06); transition: transform 8s linear; }
@@ -109,8 +102,6 @@
 
 @media (max-width: 1023.98px) {
   .hero-content { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 24px; }
-  .hero-carousel-nav { width: min(100%, 420px); }
-  .hero-carousel-nav p { min-height: 0; }
 }
 @media (max-width: 767.98px) {
   .hero-content { padding-block: 20px; gap: 18px; }
@@ -118,8 +109,6 @@
   .hero-subtitle + .hero-detail { margin-top: 10px; }
   .hero-when { margin-top: 10px; font-size: 1rem; }
   .hero-when span { display: block; }
-  .hero-carousel-nav { padding: 12px 16px 4px; }
-  .hero-carousel-nav > div { padding-right: 40px; }
 }
 /* Phones held sideways: copy and carousel sit side by side, clear of the header. */
 @media (max-height: 520px) and (orientation: landscape) {
@@ -131,8 +120,6 @@
   .hero-when { margin-top: 4px; font-size: 1rem; }
   .hero-when span { display: inline; }
   .hero-actions { margin-top: 12px; }
-  .hero-carousel-nav { width: 230px; padding: 10px 14px 2px; }
-  .hero-carousel-nav > div { padding-right: 40px; }
 }
 /* The conference details matter more than the countdown when height is short. */
 @media (max-height: 520px) and (orientation: landscape) { .hero-copy .countdown { display: none; } }
@@ -378,5 +365,5 @@
   .hero-content { gap: 12px; }
   .hero-link { display: none; }
   .hero-actions { margin-top: 14px; }
-  .hero-copy .countdown { display: none; }
+  .hero-copy .countdown { margin-top: 14px; }
 }

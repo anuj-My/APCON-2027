@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowDown, ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { conference, heroSlides } from "./conference";
 import { Countdown } from "./countdown";
@@ -88,11 +88,6 @@ export function HeroStage() {
     return () => clearTimeout(timer);
   }, [playing, covered, index]);
 
-  // Choosing a photograph restarts the timer. Only the pause button stops the carousel.
-  function choose(next: number) {
-    setIndex((next + heroSlides.length) % heroSlides.length);
-  }
-
   return (
     <section ref={track} className="hero-track" aria-labelledby="conference-name">
       <div ref={stage} className="hero-stage">
@@ -124,17 +119,6 @@ export function HeroStage() {
                 <a className="hero-link" href="/programme">See the programme</a>
               </div>
               <Countdown start={conference.startDate} />
-            </div>
-            <div className="hero-carousel-nav" role="group" aria-label="Photographs">
-              <p aria-live={playing ? "off" : "polite"}><strong>{slide.title}</strong>{slide.text}</p>
-              <div>
-                <button type="button" onClick={() => choose(index - 1)} aria-label="Previous photograph"><ArrowLeft size={20} aria-hidden="true" /></button>
-                <button type="button" onClick={() => setPlaying(value => !value)} aria-label={playing ? "Pause carousel" : "Play carousel"}>
-                  {playing ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}
-                </button>
-                <button type="button" onClick={() => choose(index + 1)} aria-label="Next photograph"><ArrowRight size={20} aria-hidden="true" /></button>
-                <span>{index + 1} of {heroSlides.length}</span>
-              </div>
             </div>
           </div>
         </div>

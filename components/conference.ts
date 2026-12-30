@@ -83,10 +83,10 @@ export const allPages: NavLink[] = [
 
 /** `tone` sets the text colour: "light" photographs carry dark text. */
 export const heroSlides = [
-  { image: "agra/agra-sunrise.webp", tone: "light", position: "78% center", title: "Sunrise on the Yamuna", text: "The Taj Mahal, seen from the river.", alt: "The Taj Mahal and its reflection in the Yamuna at sunrise" },
-  { image: "photos/pathology-lab.webp", tone: "dark", position: "center 30%", title: "At the microscope", text: "Bring a case, a finding or a question to discuss.", alt: "A pathologist examining a slide under a microscope" },
-  { image: "agra/agra-fort-print.webp", tone: "dark", position: "center", title: "Agra Fort", text: "The red sandstone fort of the Mughal emperors.", alt: "Illustration of a sandstone courtyard at Agra Fort" },
-  { image: "agra/tajmahal.jpeg", tone: "dark", position: "88% center", title: "The riverfront at dusk", text: "Evening light along the Yamuna.", alt: "The Taj Mahal lit at dusk beside the Yamuna" },
+  { image: "agra/agra-sunrise.webp", tone: "light", position: "78% center", alt: "The Taj Mahal and its reflection in the Yamuna at sunrise" },
+  { image: "photos/pathology-lab.webp", tone: "dark", position: "center 30%", alt: "A pathologist examining a slide under a microscope" },
+  { image: "agra/agra-fort-print.webp", tone: "dark", position: "center", alt: "Illustration of a sandstone courtyard at Agra Fort" },
+  { image: "agra/tajmahal.jpeg", tone: "dark", position: "88% center", alt: "The Taj Mahal lit at dusk beside the Yamuna" },
 ] as const;
 
 /** Figures marked `draft` are expected numbers and need organizer approval. */
