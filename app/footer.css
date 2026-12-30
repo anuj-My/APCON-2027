@@ -78,8 +78,8 @@
 .footer-partners .partner-marks img { height: 60px; }
 .site-footer h2:not(.footer-cta h2) { font: 700 .78rem/1.4 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
 /* The badge matches the off-white ground of the supplied logo. */
-.footer-organizer-logo { display: grid; place-items: center; width: 104px; height: 104px; margin-bottom: 20px; padding: 0; border-radius: 50%; background: #F5F5F5; overflow: hidden; }
-.footer-organizer-logo img { width: auto; height: 79px; }
+.footer-organizer-logo { display: grid; place-items: center; width: 84px; height: 84px; margin-bottom: 20px; padding: 0; border-radius: 50%; background: #F5F5F5; overflow: hidden; }
+.footer-organizer-logo img { width: auto; height: 64px; }
 .footer-pages > div { columns: 2; column-gap: 20px; }
 .footer-pages a { display: block; width: fit-content; break-inside: avoid; }
 .footer-contact p { color: var(--muted); }
