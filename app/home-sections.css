@@ -93,7 +93,7 @@
 /* ---------- Venue ---------- */
 .venue-split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
 .venue-split .section-heading { margin-bottom: 0; }
-.venue-split img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
+.venue-split img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; object-position: 25% center; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
 .venue-body { margin-top: 16px; color: var(--muted); max-width: 60ch; }
 .venue-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 28px; }
 .venue-name { margin-top: 18px; font-size: clamp(1.35rem, 2vw, 1.7rem); }

@@ -139,7 +139,7 @@ export default function HomePage() {
         <section className="section venue-intro" id="venue" tabIndex={-1} aria-labelledby="venue-title">
           <div className="container venue-split">
             <figure data-reveal="mask">
-              <Image src="/assets/photos/contact-sandstone-arcade.webp" width={1536} height={1024} sizes="(max-width: 1023px) 100vw, 600px" alt="A sandstone arcade with carved arches opening onto a garden" />
+              <Image src="/assets/photos/ambedkar-university.webp" width={1280} height={853} sizes="(max-width: 1023px) 100vw, 600px" alt="The red brick building and arched entrance gate of Dr. Bhimrao Ambedkar University, Agra" />
             </figure>
             <div>
               <SectionHeading id="venue-title" label="Meet us in Agra" title={<>Conference <span className="gradient-text">venue</span></>} />
