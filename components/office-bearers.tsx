@@ -3,7 +3,7 @@ import { officeBearers } from "./conference";
 import { MovingBackdrop } from "./moving-backdrop";
 import { SectionHeading } from "./section-heading";
 
-/** Portrait cards for the IAPM office bearers. The homepage shows them under Organizing Committee. */
+/** Portrait cards for the IAPM office bearers. The homepage shows them in its own section. */
 export function BearerList() {
   return (
     <ul className="bearers" data-stagger="">

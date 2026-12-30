@@ -66,7 +66,7 @@
 
 .footer-main {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr) minmax(0, 1.1fr) minmax(0, 1.2fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(28px, 4vw, 64px);
   padding-block: clamp(48px, 6vw, 80px) 32px;
 }
@@ -77,11 +77,24 @@
 .footer-partners { padding: 10px 16px; }
 .footer-partners .partner-marks img { height: 60px; }
 .site-footer h2:not(.footer-cta h2) { font: 700 .78rem/1.4 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+/* The organizer is a full-width row above the other columns. */
+.footer-organizer {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 2fr) auto;
+  align-items: center;
+  gap: 24px clamp(24px, 3vw, 48px);
+  padding-bottom: clamp(28px, 4vw, 48px);
+  border-bottom: 1px solid var(--line);
+}
+.site-footer .footer-organizer h2 { margin-bottom: 8px; }
+.footer-organizer strong { font-size: 1.25rem; }
+.site-footer .footer-organizer address { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; margin-top: 0; }
 /* The badge matches the off-white ground of the supplied logo. */
-.footer-organizer-logo { display: grid; place-items: center; width: 132px; height: 132px; margin-bottom: 20px; padding: 0; border-radius: 50%; background: #F5F5F5; overflow: hidden; }
+.footer-organizer-logo { display: grid; place-items: center; width: 132px; height: 132px; padding: 0; border-radius: 50%; background: #F5F5F5; overflow: hidden; }
 .footer-organizer-logo img { width: auto; height: 100px; }
 .footer-pages > div { columns: 2; column-gap: 20px; }
-.footer-pages a { display: block; width: fit-content; }
+.footer-pages a { display: block; width: fit-content; break-inside: avoid; }
 .footer-contact p { color: var(--muted); }
 .footer-contact strong { display: block; color: #fff; }
 .footer-main nav a { padding-block: 6px; color: var(--muted); text-decoration: none; transition: color var(--feedback); }
@@ -100,7 +113,7 @@
 .site-footer address { display: grid; gap: 12px; margin-top: 12px; font-style: normal; color: var(--muted); }
 .site-footer address span { display: flex; gap: 10px; overflow-wrap: anywhere; }
 .site-footer address svg { width: 17px; height: 17px; flex-shrink: 0; margin-top: 4px; color: var(--accent); }
-.footer-socials { display: flex; gap: 10px; margin-top: 22px; }
+.footer-socials { display: flex; gap: 10px; }
 .footer-socials span {
   display: grid;
   place-items: center;
@@ -146,6 +159,10 @@
 .back-to-top svg { transition: translate .3s var(--ease-spring); }
 .back-to-top:hover svg { translate: 0 -3px; }
 
+@media (max-width: 1279.98px) {
+  .footer-organizer { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .footer-organizer address { grid-column: 1 / -1; grid-row: 2; }
+}
 @media (max-width: 1023.98px) {
   .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-brand { grid-column: 1 / -1; }
@@ -156,8 +173,9 @@
   .footer-scene::after { background: linear-gradient(color-mix(in srgb, var(--brand-deep) 25%, transparent), color-mix(in srgb, var(--brand-deep) 80%, transparent) 38%); }
   .footer-main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .footer-main > * { grid-column: 1 / -1; }
-  .footer-brand { order: -2; }
-  .footer-organizer { order: -1; }
+  .footer-organizer { grid-template-columns: minmax(0, 1fr); }
+  .footer-organizer address { grid-row: auto; }
+  .site-footer .footer-organizer address { grid-template-columns: minmax(0, 1fr); }
   .footer-partners .partner-marks img { height: 52px; }
   .footer-bottom { padding-bottom: 76px; }
 }

@@ -81,11 +81,11 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Organizing committee */}
+        {/* Office bearers */}
         <section className="section on-dark has-backdrop" id="committee" tabIndex={-1} aria-labelledby="committee-title">
           <MovingBackdrop />
           <div className="container">
-            <SectionHeading id="committee-title" label="APCON 2027, Agra" title={<>Organizing <span className="gold-text">Committee</span></>} text="The people who lead IAPM, the Indian Association of Pathologists and Microbiologists." />
+            <SectionHeading id="committee-title" label="APCON 2027, Agra" title={<>Office <span className="gold-text">Bearers</span></>} text="The people who lead IAPM, the Indian Association of Pathologists and Microbiologists." />
             <BearerList />
             {/* The four organizing roles, kept for later: <OrganizingPanels /> */}
             <p className="section-more" data-reveal="up"><Link className="button button-white" href="/committee">Meet the committees <ArrowUpRight size={18} aria-hidden="true" /></Link></p>
@@ -111,7 +111,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Office Bearers, hidden for now because its people are shown under Organizing Committee. To restore it, also uncomment its import.
+        {/* The separate Office Bearers section, hidden because the section above shows the same people. To restore it, also uncomment its import.
         <OfficeBearers />
         */}
 
