@@ -41,9 +41,6 @@ export const secretariatMessage = [
   "I look forward to welcoming you all to Agra!",
 ];
 
-/** Welcome text supplied by the client. The word joiners (\u2060) keep "IAP-ID" on one line. */
-export const welcomeText = "Join us in celebrating a remarkable milestone in the field of pathology. APCON 2027 marks the 75th Platinum Jubilee of the Annual Conference of IAPM and IAP\u2060-\u2060ID.";
-
 export const organizer = {
   name: "SEM Events & Meetings Pvt. Ltd.",
   role: "Professional Conference Organizer",
@@ -92,12 +89,12 @@ export const heroSlides = [
   { image: "agra/tajmahal.jpeg", tone: "dark", position: "88% center", title: "The riverfront at dusk", text: "Evening light along the Yamuna.", alt: "The Taj Mahal lit at dusk beside the Yamuna" },
 ] as const;
 
-/** Figures marked `draft` come from the poster artwork and need organiser approval. */
+/** Figures marked `draft` are expected numbers and need organizer approval. */
 export const stats = [
   { value: 75, suffix: "th", label: "Annual conference", draft: false },
   { value: 5, suffix: "", label: "Days in Agra", draft: false },
-  { value: 2000, suffix: "+", label: "Expected delegates", draft: true },
-  { value: 100, suffix: "+", label: "International faculty", draft: true },
+  { value: 1500, suffix: "+", label: "Expected delegates", draft: true },
+  { value: 10, suffix: "+", label: "International faculty", draft: true },
 ];
 
 export const keyDates = [

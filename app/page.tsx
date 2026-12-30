@@ -3,10 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import {
-  ArrowUpRight, Award, BookOpen, Building2, CalendarPlus, Check, FileText, FlaskConical, MapPin, Play, Quote, Route,
+  ArrowUpRight, Award, BookOpen, Building2, CalendarPlus, Check, FileText, FlaskConical, MapPin, Play, Route,
 } from "lucide-react";
 import {
-  calendarFile, conference, keyDates, programmeTracks, secretariat, secretariatMessage, stats, university, welcomeText,
+  calendarFile, conference, keyDates, programmeTracks, secretariat, secretariatMessage, stats, university,
 } from "../components/conference";
 import { partners } from "../components/brand";
 import { HeroStage } from "../components/hero-stage";
@@ -47,16 +47,15 @@ export default function HomePage() {
           <div className="container message-grid">
             <div className="message-portrait" data-reveal="up">
               <ArchPortrait photo={secretariat.photo} sizes="340px" />
-              <p><strong>{secretariat.name}</strong>{secretariat.position}, {secretariat.institution}</p>
+              <p><strong>{secretariat.name}</strong><span>{secretariat.role}</span>{secretariat.position}, {secretariat.institution}</p>
             </div>
             <div>
               <SectionHeading id="message-title" label="Welcome to APCON 2027" title={<>Message from the <span className="gradient-text">Organizing Secretary</span></>} />
-              <p className="lead" data-reveal="up" style={delay(100)}>{welcomeText}</p>
-              <figure className="message-note card card-gradient" data-reveal="zoom" style={delay(180)}>
-                <Quote size={30} aria-hidden="true" />
-                <blockquote>{secretariatMessage.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</blockquote>
-                <figcaption>With warm regards,<strong>{secretariat.name}</strong>{secretariat.role}, {conference.name}</figcaption>
-              </figure>
+              <div className="message-body" data-reveal="up" style={delay(100)}>
+                {secretariatMessage.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+                <p>With warm regards,</p>
+              </div>
+              <p className="message-sign card card-gradient" data-reveal="up"><strong>{secretariat.name}</strong>{secretariat.role}, {conference.name}</p>
               <p className="section-more" data-reveal="up"><Link className="text-link" href="/about">More about APCON 2027 <ArrowUpRight size={17} aria-hidden="true" /></Link></p>
             </div>
           </div>
@@ -104,7 +103,7 @@ export default function HomePage() {
                   </div>
                 ))}
               </dl>
-              <p className="stats-note" data-reveal="up">* Figures shown on the draft poster. Awaiting organizer confirmation.</p>
+              <p className="stats-note" data-reveal="up">* Expected figures. Awaiting organizer confirmation.</p>
             </div>
           </div>
         </section>

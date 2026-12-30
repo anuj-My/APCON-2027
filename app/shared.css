@@ -30,6 +30,7 @@
 .medallion-front small { font: 600 1rem/1 var(--sans); color: inherit; }
 .medallion-ring-text { position: absolute; inset: 0; width: 100%; height: 100%; }
 .medallion-ring-text text { font: 600 11px/1 var(--sans); fill: #1746b0; }
+.medallion-ring-text .medallion-jubilee { font: 800 14.5px/1 var(--display); }
 .medallion-back { transform: rotateY(180deg) translateZ(7.4px); background: linear-gradient(#fff, #fff) padding-box, var(--grad-rim) border-box; }
 .medallion-back img { width: 80%; height: auto; }
 

@@ -69,7 +69,7 @@ export function JubileeMedallion() {
         <div className="medallion-face medallion-front">
           <svg className="medallion-ring-text" viewBox="0 0 200 200">
             <defs><path id="medallion-ring" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0" /></defs>
-            <text><textPath href="#medallion-ring" textLength="505">Platinum Jubilee  •  Agra 2027  •  IAPM and IAP-ID  •</textPath></text>
+            <text><textPath href="#medallion-ring" textLength="505"><tspan className="medallion-jubilee">Platinum Jubilee</tspan>  •  Agra 2027  •  IAPM and IAP-ID  •</textPath></text>
           </svg>
           <small>APCON</small>
           <b>75</b>
