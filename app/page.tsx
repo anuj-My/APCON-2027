@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import {
-  ArrowUpRight, Award, BookOpen, Building2, CalendarPlus, Check, FileText, FlaskConical, MapPin, Play, Quote, Route,
+  ArrowDown, ArrowUpRight, Award, BookOpen, Building2, CalendarPlus, Check, FileText, FlaskConical, MapPin, Play, Quote, Route,
 } from "lucide-react";
 import {
   calendarFile, conference, keyDates, organizer, programmeTracks, secretariat, secretariatMessage, stats, university, welcomeText,
@@ -147,11 +147,12 @@ export default function HomePage() {
               <p className="venue-body" data-reveal="up" style={delay(100)}>{university.about}</p>
               <p className="venue-body" data-reveal="up" style={delay(140)}><strong>{conference.venueStatus}:</strong> {conference.venue}</p>
               <div className="venue-actions" data-reveal="up" style={delay(180)}>
-                <a className="button button-gradient" href={conference.mapUrl} target="_blank" rel="noopener noreferrer">Open the map <ArrowUpRight size={18} aria-hidden="true" /></a>
+                <a className="button button-gradient" href="#venue-details">Read more<span className="visually-hidden"> about the venue</span> <ArrowDown size={18} aria-hidden="true" /></a>
+                <a className="text-link" href={conference.mapUrl} target="_blank" rel="noopener noreferrer">How to get there</a>
               </div>
             </div>
           </div>
-          <div className="container venue-cards" data-stagger="">
+          <div className="container venue-cards" id="venue-details" tabIndex={-1} data-stagger="">
             <div className="venue-card card">
               <h3><Award size={22} aria-hidden="true" /> University highlights</h3>
               <ul>{university.highlights.map(item => <li key={item}><Check size={18} aria-hidden="true" />{item}</li>)}</ul>
