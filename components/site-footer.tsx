@@ -40,8 +40,8 @@ export function SiteFooter() {
             <div>{allPages.map(({ name, href }) => <Link key={href} href={href}><span>{name}</span></Link>)}</div>
           </nav>
           <div className="footer-contact footer-organizer">
-            <h2>{organizer.role}</h2>
             <div className="logo-badge footer-organizer-logo"><Image src="/assets/logos/sem-events.webp" alt={`${organizer.name} logo`} width={480} height={449} unoptimized loading="lazy" /></div>
+            <h2>{organizer.role}</h2>
             <p><strong>{organizer.name}</strong></p>
             <address>
               {organizer.people.map(({ name, phone }) => (
