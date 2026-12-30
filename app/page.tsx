@@ -21,7 +21,7 @@ import { BearerList } from "../components/office-bearers";
 import { Highlights } from "../components/highlights";
 import { RegistrationFees } from "../components/registration-fees";
 import { SectionHeading } from "../components/section-heading";
-import { Sponsors } from "../components/sponsors";
+// import { Sponsors } from "../components/sponsors";
 import "./home.css";
 import "./committee.css";
 import "./home-sections.css";
@@ -204,7 +204,9 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* Our trade partners, hidden for now. To restore it, also uncomment its import.
         <Sponsors />
+        */}
 
         {/* Save the date */}
         <section className="section save-date" id="save-date" aria-labelledby="save-title">
