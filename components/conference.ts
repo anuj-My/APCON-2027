@@ -26,7 +26,7 @@ export const secretariat = {
   role: "Organizing Secretary",
   position: "Professor & HOD",
   institution: "PSG IMS&R, Coimbatore",
-  photo: "/assets/people/shanthakumari-framed.webp",
+  photo: "/assets/people/organizing-secretary-framed.webp",
   about: "Dr. S. Shanthakumari is Professor and HOD at PSG IMS&R, Coimbatore, with 26 years of post-MD diagnostic, clinical and academic experience. Specialities: Cytopathology, GI & Hepatobiliary.",
   qualifications: "MBBS, Coimbatore Medical College (1990). MD Pathology, Dr. ALM PGIBMS, Taramani, Chennai (2000). FAIMER Fellow, PSG IMS&R (2015).",
 };
@@ -67,7 +67,6 @@ export const navigation: NavItem[] = [
     { name: "Registration", href: "/#registration", text: "Categories and fee windows" },
     { name: "Venue", href: "/#venue", text: "The campus and how to get there" },
   ] },
-  { name: "Sponsors", href: "/#sponsors" },
   { name: "Contact", href: "/contact" },
 ];
 
@@ -234,13 +233,13 @@ export const organizingCommittee: (Member & { remit: string })[] = [
 /** IAPM office bearers, with names and photographs supplied by the client. */
 export const officeBearers: Member[] = [
   { role: "President", name: "Dr. Francisco Couto", photo: "/assets/people/francisco-couto-framed.webp" },
+  { role: "Vice President" },
   { role: "Honorary Secretary", name: "Dr. Prasenjit Das", photo: "/assets/people/prasenjit-das-framed.webp" },
   { role: "Joint Secretary", name: "Dr. Pallav Gupta", photo: "/assets/people/pallav-gupta.webp" },
   { role: "Treasurer", name: "Dr. B.H. Srinivas", photo: "/assets/people/bh-srinivas-framed.webp" },
   { role: "Editor in Chief", name: "Dr. Bharat Rekhi", photo: "/assets/people/bharat-rekhi-framed.webp" },
   { role: "Joint Secretary (HQ)", name: "Dr. Pranati Mohanty", photo: "/assets/people/pranati-mohanty-framed.webp" },
   { role: "Immediate Past Secretary", name: "Dr. Asaranti Kar", photo: "/assets/people/asaranti-kar.webp" },
-  { role: "Vice President" },
 ];
 
 /** Committee names from the client. The descriptions are our draft. Add `members` as APCON confirms them. */

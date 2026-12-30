@@ -119,16 +119,13 @@ html:not([data-scrolled]) .home > .site-header {
   .site-header { padding: 8px 10px; }
   .header-shell { padding: 0 8px; gap: 8px; }
   .conference-mark { height: 44px; }
-  [data-scrolled] .site-header .conference-mark { height: 40px; }
-  .header-partners { padding: 5px 8px; }
-  .partner-marks img, [data-scrolled] .header-partners .partner-marks img { height: 28px; }
-  .partner-marks { gap: 6px; }
-  .header-cta { display: none; }
-  .site-header .icon-button { width: 40px; height: 40px; }
+  [data-scrolled] .site-header .conference-mark { height: 38px; }
+  /* Phones keep the logo, Register and the menu. The partner logos and mode switch are in the menu. */
+  .header-partners, .site-header .mode-toggle { display: none; }
+  .header-cta { margin-left: auto; }
+  .header-cta svg { display: none; }
 }
-@media (max-width: 380px) {
-  .header-partners .partner-marks img { height: 22px !important; }
-}
+@media (min-width: 768px) { .menu-actions .mode-toggle { display: none; } }
 
 /* Full-screen menu */
 .dialog-shade { position: fixed; inset: 0; z-index: 50; background: rgb(18 58 140 / 45%); backdrop-filter: blur(6px); }
@@ -148,27 +145,51 @@ html:not([data-scrolled]) .home > .site-header {
 .menu-dialog-head { display: flex; justify-content: space-between; align-items: center; }
 .menu-dialog h2 { font-size: 1.25rem; }
 .menu-dialog .icon-button { background: transparent; color: #fff; border-color: rgb(255 255 255 / 30%); }
-.menu-links { display: grid; margin-block: 24px auto; }
-.menu-links a {
+.menu-actions { display: flex; gap: 8px; }
+.menu-dialog nav { margin-block: 12px auto; }
+.menu-links, .menu-children ul { margin: 0; padding: 0; list-style: none; }
+.menu-links > li { border-bottom: 1px solid rgb(255 255 255 / 16%); }
+.menu-row {
   display: flex;
-  align-items: baseline;
-  gap: 16px;
-  padding-block: 11px;
-  border-bottom: 1px solid rgb(255 255 255 / 14%);
-  font: 700 clamp(1.35rem, 5vw, 1.7rem)/1.2 var(--display);
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 56px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 700 1.4375rem/1.2 var(--display);
   letter-spacing: var(--display-tracking);
+  text-align: left;
   text-decoration: none;
-  transition: color var(--feedback), padding .3s var(--ease-out);
+  cursor: pointer;
+  transition: color var(--feedback);
 }
-.menu-links a:hover, .menu-links a[aria-current] { color: var(--gold-light); padding-left: 8px; }
-.menu-foot { display: grid; gap: 18px; margin-top: 32px; }
+.menu-row svg { flex-shrink: 0; transition: rotate .3s var(--ease-out); }
+.menu-row[aria-expanded="true"] svg { rotate: 180deg; }
+.menu-row:is(:hover, [aria-current], [aria-expanded="true"]), .menu-children [aria-current] strong { color: var(--gold-light); }
+/* Closed groups are hidden from the keyboard and screen readers as well. */
+.menu-children { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .3s var(--ease-out), visibility .3s; }
+.menu-children[data-open="true"] { grid-template-rows: 1fr; visibility: visible; }
+.menu-children ul { min-height: 0; overflow: hidden; }
+.menu-children a { display: block; padding: 9px 14px; border-left: 2px solid rgb(255 221 148 / 50%); text-decoration: none; transition: background-color var(--feedback); }
+.menu-children a:is(:hover, [aria-current]) { background: rgb(255 255 255 / 10%); }
+.menu-children a:focus-visible { outline-offset: -3px; }
+.menu-children li:last-child { padding-bottom: 14px; }
+.menu-children strong { display: block; font-size: 1.0625rem; line-height: 1.35; }
+.menu-children span { display: block; color: rgb(255 255 255 / 90%); font-size: .9375rem; line-height: 1.4; }
+.menu-foot { display: grid; gap: 16px; margin-top: 24px; }
+.menu-event { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.menu-event .logo-badge { padding: 6px 10px; }
+.menu-event .partner-marks img { height: 38px; }
 .menu-foot p { font-weight: 700; }
 .menu-foot span { display: block; font-weight: 400; color: rgb(255 255 255 / 90%); }
 .menu-dialog :focus-visible { outline-color: var(--gold-light); }
 @media (prefers-reduced-motion: no-preference) {
   .menu-dialog[data-state="open"] { animation: menu-in .5s var(--ease-out); }
   .dialog-shade[data-state="open"] { animation: fade-in .4s ease; }
-  .menu-dialog[data-state="open"] .menu-links a { animation: link-in .6s var(--ease-out) backwards; animation-delay: calc(120ms + var(--i) * 55ms); }
+  .menu-dialog[data-state="open"] .menu-links > li { animation: link-in .6s var(--ease-out) backwards; animation-delay: calc(120ms + var(--i) * 55ms); }
   @keyframes menu-in { from { transform: translateX(100%); } }
   @keyframes fade-in { from { opacity: 0; } }
   @keyframes link-in { from { opacity: 0; transform: translateX(40px); } }
