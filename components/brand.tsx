@@ -8,7 +8,7 @@ export const partners = [
 
 export function ConferenceMark() {
   return (
-    <Image className="conference-mark" src="/assets/apcon-logo.jpg" alt="APCON 2027 Platinum Jubilee" width={1122} height={876} unoptimized loading="eager" />
+    <Image className="conference-mark" src="/assets/logos/apcon-logo.jpg" alt="APCON 2027 Platinum Jubilee" width={1122} height={876} unoptimized loading="eager" />
   );
 }
 
@@ -16,7 +16,7 @@ export function PartnerMarks() {
   return (
     <div className="partner-marks" role="group" aria-label="Partner institutions">
       {partners.map(({ file, alt, width, height }) => (
-        <Image key={file} src={`/assets/${file}.jpg`} alt={alt} width={width} height={height} unoptimized loading="eager" />
+        <Image key={file} src={`/assets/logos/${file}.jpg`} alt={alt} width={width} height={height} unoptimized loading="eager" />
       ))}
     </div>
   );

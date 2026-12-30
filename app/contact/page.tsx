@@ -36,7 +36,7 @@ export default function ContactPage() {
               <p className="lead">{conference.title}</p>
             </div>
             <figure className="contact-city">
-              <Image src="/assets/contact-sandstone-arcade.webp" width={1536} height={1024} sizes="(max-width: 767px) 100vw, (max-width: 1280px) 45vw, 600px" alt="Red sandstone arches frame a sunlit courtyard garden" priority />
+              <Image src="/assets/photos/contact-sandstone-arcade.webp" width={1536} height={1024} sizes="(max-width: 767px) 100vw, (max-width: 1280px) 45vw, 600px" alt="Red sandstone arches frame a sunlit courtyard garden" priority />
               <figcaption><MapPin size={16} aria-hidden="true" />{conference.city}</figcaption>
             </figure>
           </div>
@@ -47,7 +47,7 @@ export default function ContactPage() {
             <h2 id="secretariat-heading">Conference secretariat</h2>
             <p>For questions about attending or taking part in APCON 2027, the secretariat’s email address and telephone number will appear here once confirmed.</p>
             <div className="secretariat-film">
-              <Image className="slow-zoom" src="/assets/contact-courtyard-poster.webp" width={960} height={480} sizes="(max-width: 767px) 100vw, 600px" alt="" />
+              <Image className="slow-zoom" src="/assets/photos/contact-courtyard-poster.webp" width={960} height={480} sizes="(max-width: 767px) 100vw, 600px" alt="" />
             </div>
           </section>
           <nav className="contact-resources" aria-labelledby="delegate-heading">

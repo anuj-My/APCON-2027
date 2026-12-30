@@ -38,10 +38,10 @@ export function HeroVideo({ covered = false }: { covered?: boolean }) {
     <div className="jubilee-film">
       <video
         ref={player}
-        src="/assets/jubilee-film.mp4"
-        poster="/assets/jubilee-film-poster.webp"
+        src="/assets/video/hero-film.mp4"
+        poster="/assets/video/hero-film-poster.webp"
         preload="none"
-        aria-label="A lion roars and birds fly across the APCON 2027 Platinum Jubilee mark, with the Taj Mahal and the Yamuna behind it"
+        aria-label="A lion steps out and roars, and birds fly across the APCON 2027 Platinum Jubilee mark, with the Taj Mahal and the Yamuna behind it"
         playsInline
         muted
         loop

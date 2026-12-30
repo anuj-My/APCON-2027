@@ -14,7 +14,7 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="footer-scene" aria-hidden="true">
-        <Image src="/assets/agra-sunrise.webp" alt="" fill sizes="100vw" unoptimized loading="lazy" />
+        <Image src="/assets/agra/agra-sunrise.webp" alt="" fill sizes="100vw" unoptimized loading="lazy" />
       </div>
       <div className="container">
         <div className="footer-cta">
@@ -31,16 +31,17 @@ export function SiteFooter() {
             <p>{conference.title}. <span className="nowrap">{conference.dates}</span>, {conference.city}.</p>
             <div className="logo-badge footer-partners"><PartnerMarks /></div>
           </div>
-          <nav aria-labelledby="footer-pages" className="footer-pages">
-            <h2 id="footer-pages">Conference</h2>
-            <div>{allPages.map(({ name, href }) => <Link key={href} href={href}><span>{name}</span></Link>)}</div>
-          </nav>
           <div className="footer-contact">
             <h2>Conference Secretariat</h2>
             <p><strong>{secretariat.name}</strong>{secretariat.role}<br />{secretariat.position}, {secretariat.institution}</p>
           </div>
+          <nav aria-labelledby="footer-pages" className="footer-pages">
+            <h2 id="footer-pages">Conference</h2>
+            <div>{allPages.map(({ name, href }) => <Link key={href} href={href}><span>{name}</span></Link>)}</div>
+          </nav>
           <div className="footer-contact footer-organizer">
             <h2>{organizer.role}</h2>
+            <div className="logo-badge footer-organizer-logo"><Image src="/assets/logos/sem-events.webp" alt={`${organizer.name} logo`} width={480} height={449} unoptimized loading="lazy" /></div>
             <p><strong>{organizer.name}</strong></p>
             <address>
               {organizer.people.map(({ name, phone }) => (
