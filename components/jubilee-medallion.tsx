@@ -72,8 +72,8 @@ export function JubileeMedallion() {
             <text><textPath href="#medallion-ring" textLength="505"><tspan className="medallion-jubilee">Platinum Jubilee</tspan>  •  Agra 2027  •  IAPM and IAP-ID  •</textPath></text>
           </svg>
           <small>APCON</small>
-          <b>75</b>
-          <small>Years</small>
+          <b>75<sup>th</sup></b>
+          <small>Edition</small>
         </div>
         <div className="medallion-face medallion-back">
           <Image src="/assets/logos/apcon-logo.jpg" alt="" width={1122} height={876} unoptimized />

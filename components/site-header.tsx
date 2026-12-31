@@ -3,7 +3,6 @@ import { ArrowUpRight } from "lucide-react";
 import { ConferenceMark, PartnerMarks } from "./brand";
 import { MenuDialog } from "./conference-dialogs";
 import { SiteNav } from "./site-nav";
-import { ModeToggle } from "./theme-controls";
 
 export function SiteHeader() {
   return (
@@ -12,10 +11,9 @@ export function SiteHeader() {
         <Link className="header-mark logo-badge" href="/" aria-label="APCON 2027 home">
           <ConferenceMark />
         </Link>
-        <p className="header-title">75th Annual Conference<span>of IAPM and IAP-ID</span></p>
+        <p className="header-title">75<sup className="ordinal">th</sup> Annual Conference<span>of IAPM and IAP-ID</span></p>
         <SiteNav />
         <div className="header-partners logo-badge"><PartnerMarks /></div>
-        <ModeToggle />
         <Link className="button button-gold header-cta" href="/#registration">
           Register <ArrowUpRight size={17} aria-hidden="true" />
         </Link>

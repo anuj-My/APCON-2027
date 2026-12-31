@@ -120,12 +120,11 @@ html:not([data-scrolled]) .home > .site-header {
   .header-shell { padding: 0 8px; gap: 8px; }
   .conference-mark { height: 44px; }
   [data-scrolled] .site-header .conference-mark { height: 38px; }
-  /* Phones keep the logo, Register and the menu. The partner logos and mode switch are in the menu. */
-  .header-partners, .site-header .mode-toggle { display: none; }
+  /* Phones keep the logo, Register and the menu. The partner logos are in the menu. */
+  .header-partners { display: none; }
   .header-cta { margin-left: auto; }
   .header-cta svg { display: none; }
 }
-@media (min-width: 768px) { .menu-actions .mode-toggle { display: none; } }
 
 /* Full-screen menu */
 .dialog-shade { position: fixed; inset: 0; z-index: 50; background: rgb(18 58 140 / 45%); backdrop-filter: blur(6px); }
@@ -145,7 +144,6 @@ html:not([data-scrolled]) .home > .site-header {
 .menu-dialog-head { display: flex; justify-content: space-between; align-items: center; }
 .menu-dialog h2 { font-size: 1.25rem; }
 .menu-dialog .icon-button { background: transparent; color: #fff; border-color: rgb(255 255 255 / 30%); }
-.menu-actions { display: flex; gap: 8px; }
 .menu-dialog nav { margin-block: 12px auto; }
 .menu-links, .menu-children ul { margin: 0; padding: 0; list-style: none; }
 .menu-links > li { border-bottom: 1px solid rgb(255 255 255 / 16%); }

@@ -2,8 +2,8 @@
 
 import { useEffect, useRef } from "react";
 
-/** The silent Jubilee film. It plays while on screen and shows its poster with reduced motion or data saving. */
-export function HeroVideo({ covered = false }: { covered?: boolean }) {
+/** The Jubilee film. It starts muted, and the sound button in the hero turns its sound on. It plays while on screen and shows its poster with reduced motion or data saving. */
+export function HeroVideo({ covered = false, muted = true }: { covered?: boolean; muted?: boolean }) {
   const player = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -43,7 +43,7 @@ export function HeroVideo({ covered = false }: { covered?: boolean }) {
         preload="none"
         aria-label="A lion steps out and roars, and birds fly across the APCON 2027 Platinum Jubilee mark, with the Taj Mahal and the Yamuna behind it"
         playsInline
-        muted
+        muted={muted}
         loop
       />
     </div>

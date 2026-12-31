@@ -27,6 +27,7 @@
 .medallion-face { display: grid; place-items: center; align-content: center; border: 10px solid transparent; backface-visibility: hidden; }
 .medallion-front { transform: translateZ(7.4px); color: #1746b0; background: linear-gradient(145deg, #fff 20%, #dce7ff 60%, #f6f9ff) padding-box, var(--grad-rim) border-box; }
 .medallion-front b { font: 800 calc(clamp(5.5rem, 12vw, 9.5rem) * var(--display-scale))/.95 var(--display); letter-spacing: -.05em; }
+.medallion-front sup { margin-left: .08em; font-size: .3em; line-height: 1; letter-spacing: 0; vertical-align: baseline; position: relative; top: -1.45em; }
 .medallion-front small { font: 600 1rem/1 var(--sans); color: inherit; }
 .medallion-ring-text { position: absolute; inset: 0; width: 100%; height: 100%; }
 .medallion-ring-text text { font: 600 11px/1 var(--sans); fill: #1746b0; }
@@ -52,3 +53,6 @@
 .text-link { position: relative; }
 .text-link::before { content: ""; position: absolute; inset: -9px 0; }
 @media (max-width: 360px) { .button { gap: 8px; padding-inline: 18px; } }
+
+/* Raised ordinal endings: 75th, 1st. Zero line height keeps the row spacing even. */
+.ordinal { margin-left: .04em; font-size: .6em; line-height: 0; letter-spacing: 0; vertical-align: .55em; }

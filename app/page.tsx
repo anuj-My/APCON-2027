@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import {
-  ArrowDown, ArrowUpRight, Award, BookOpen, Building2, CalendarPlus, Check, FileText, FlaskConical, MapPin, Play, Quote, Route,
+   Award, BookOpen, Building2, CalendarPlus, Check, FileText, FlaskConical, MapPin, Play, Quote, Route,
 } from "lucide-react";
 import {
   calendarFile, conference, keyDates, organizer, programmeTracks, secretariat, secretariatMessage, stats, university,
@@ -21,6 +21,8 @@ import { Highlights } from "../components/highlights";
 import { RegistrationFees } from "../components/registration-fees";
 import { SectionHeading } from "../components/section-heading";
 import { Sponsors } from "../components/sponsors";
+import { VenueDetails, VenueDisclosure, VenueToggle } from "../components/venue-disclosure";
+import { Ordinals } from "../components/ordinals";
 import "./home.css";
 import "./committee.css";
 import "./home-sections.css";
@@ -51,7 +53,7 @@ export default function HomePage() {
             <div>
               <SectionHeading id="message-title" label="Welcome to APCON 2027" title={<>Message from the <span className="gradient-text">Organizing Secretary</span></>} />
               <div className="message-body" data-reveal="up" style={delay(100)}>
-                {secretariatMessage.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+                {secretariatMessage.map(paragraph => <p key={paragraph}>{paragraph.split("**").map((part, index) => index % 2 ? <strong key={index}>{part}</strong> : <Ordinals key={index} text={part} />)}</p>)}
                 <p>With warm regards,</p>
               </div>
               <div className="message-sign card card-gradient" data-reveal="up">
@@ -94,12 +96,12 @@ export default function HomePage() {
           <div className="container jubilee-grid">
             <JubileeMedallion />
             <div>
-              <SectionHeading id="jubilee-title" label="The Platinum Jubilee" title="A milestone edition" text={`${conference.theme}. Five days of science, fellowship and celebration.`} />
+              <SectionHeading id="jubilee-title" label="The Platinum Jubilee" title="A milestone edition" text={`Theme: ${conference.theme}. Five days of science, fellowship and celebration.`} />
               <dl className="stats" data-stagger="">
                 {stats.map(({ value, suffix, label, draft }) => (
                   <div key={label} className="stat">
                     <dt>{label}{draft && <sup aria-label="figure awaiting confirmation">*</sup>}</dt>
-                    <dd><span data-count={value}>{value.toLocaleString("en-IN")}</span>{suffix}</dd>
+                    <dd><span data-count={value}>{value.toLocaleString("en-IN")}</span>{suffix === "th" ? <sup className="ordinal">th</sup> : suffix}</dd>
                   </div>
                 ))}
               </dl>
@@ -137,39 +139,43 @@ export default function HomePage() {
 
         {/* Venue */}
         <section className="section venue-intro" id="venue" tabIndex={-1} aria-labelledby="venue-title">
-          <div className="container venue-split">
-            <figure data-reveal="mask">
-              <Image src="/assets/photos/ambedkar-university.webp" width={1280} height={853} sizes="(max-width: 1023px) 100vw, 600px" alt="The red brick building and arched entrance gate of Dr. Bhimrao Ambedkar University, Agra" />
-            </figure>
-            <div>
-              <SectionHeading id="venue-title" label="Meet us in Agra" title={<>Conference <span className="gradient-text">venue</span></>} />
-              <h3 className="venue-name" data-reveal="up">Dr. Bhimrao Ambedkar University, Agra</h3>
-              <p className="lead venue-tagline" data-reveal="up">{university.tagline}</p>
-              <p className="venue-former" data-reveal="up">{university.formerName}</p>
-              <p className="venue-body" data-reveal="up" style={delay(100)}>{university.about}</p>
-              <p className="venue-body" data-reveal="up" style={delay(140)}><strong>{conference.venueStatus}:</strong> {conference.venue}</p>
-              <div className="venue-actions" data-reveal="up" style={delay(180)}>
-                <a className="button button-gradient" href="#venue-details">Read more<span className="visually-hidden"> about the venue</span> <ArrowDown size={18} aria-hidden="true" /></a>
-                <a className="text-link" href={conference.mapUrl} target="_blank" rel="noopener noreferrer">How to get there</a>
+          <VenueDisclosure>
+            <div className="container venue-split">
+              <figure data-reveal="mask">
+                <Image src="/assets/photos/ambedkar-university.webp" width={1280} height={853} sizes="(max-width: 1023px) 100vw, 600px" alt="The red brick building and arched entrance gate of Dr. Bhimrao Ambedkar University, Agra" />
+              </figure>
+              <div>
+                <SectionHeading id="venue-title" label="Meet us in Agra" title={<>Conference <span className="gradient-text">venue</span></>} />
+                <h3 className="venue-name" data-reveal="up">Dr. Bhimrao Ambedkar University, Agra</h3>
+                <p className="lead venue-tagline" data-reveal="up">{university.tagline}</p>
+                <p className="venue-former" data-reveal="up">{university.formerName}</p>
+                <p className="venue-body" data-reveal="up" style={delay(100)}><Ordinals text={university.about} /></p>
+                <p className="venue-body" data-reveal="up" style={delay(140)}><strong>{conference.venueStatus}:</strong> {conference.venue}</p>
+                <div className="venue-actions" data-reveal="up" style={delay(180)}>
+                  <VenueToggle />
+                  <a className="text-link" href={conference.mapUrl} target="_blank" rel="noopener noreferrer">How to get there</a>
+                </div>
               </div>
             </div>
-          </div>
-          <div className="container venue-cards" id="venue-details" tabIndex={-1} data-stagger="">
-            <div className="venue-card card">
-              <h3><Award size={22} aria-hidden="true" /> University highlights</h3>
-              <ul>{university.highlights.map(item => <li key={item}><Check size={18} aria-hidden="true" />{item}</li>)}</ul>
-            </div>
-            <div className="venue-card card">
-              <h3><Building2 size={22} aria-hidden="true" /> Campus facilities</h3>
-              <ul>{university.facilities.map(item => <li key={item}><Check size={18} aria-hidden="true" />{item}</li>)}</ul>
-            </div>
-            <div className="venue-card card">
-              <h3><Route size={22} aria-hidden="true" /> Convenient connectivity</h3>
-              <p className="venue-note">Approximate distances</p>
-              <dl>{university.distances.map(({ place, distance }) => <div key={place}><dt>{place}</dt><dd>{distance}</dd></div>)}</dl>
-              <address><MapPin size={20} aria-hidden="true" /><span><strong>Location</strong>{university.address}</span></address>
-            </div>
-          </div>
+            <VenueDetails>
+              <div className="container venue-cards" data-stagger="">
+                <div className="venue-card card">
+                  <h3><Award size={22} aria-hidden="true" /> University highlights</h3>
+                  <ul>{university.highlights.map(item => <li key={item}><Check size={18} aria-hidden="true" />{item}</li>)}</ul>
+                </div>
+                <div className="venue-card card">
+                  <h3><Building2 size={22} aria-hidden="true" /> Campus facilities</h3>
+                  <ul>{university.facilities.map(item => <li key={item}><Check size={18} aria-hidden="true" />{item}</li>)}</ul>
+                </div>
+                <div className="venue-card card">
+                  <h3><Route size={22} aria-hidden="true" /> Convenient connectivity</h3>
+                  <p className="venue-note">Approximate distances</p>
+                  <dl>{university.distances.map(({ place, distance }) => <div key={place}><dt>{place}</dt><dd>{distance}</dd></div>)}</dl>
+                  <address><MapPin size={20} aria-hidden="true" /><span><strong>Location</strong>{university.address}</span></address>
+                </div>
+              </div>
+            </VenueDetails>
+          </VenueDisclosure>
         </section>
 
         <RegistrationFees />
@@ -207,7 +213,7 @@ export default function HomePage() {
                   <span className="timeline-dot" aria-hidden="true">{index + 1}</span>
                   <span className="chip">{status}</span>
                   <h3>{label}</h3>
-                  <p>{date}</p>
+                  <p><Ordinals text={date} /></p>
                 </li>
               ))}
             </ol>
@@ -222,8 +228,8 @@ export default function HomePage() {
             <div className="save-card" data-reveal="zoom">
               <span className="save-glow" aria-hidden="true" />
               <p className="label">Save the date</p>
-              <h2 id="save-title"><span className="gold-text">{conference.dates}</span></h2>
-              <p>{conference.theme}, in Agra.</p>
+              <h2 id="save-title"><span className="gold-text"><Ordinals text={conference.dates} /></span></h2>
+              <p>Theme: {conference.theme}</p>
               <div className="hero-actions">
                 <a className="button button-gold" download="APCON-2027.ics" href={calendarFile()}><CalendarPlus size={18} aria-hidden="true" /> Add to calendar</a>
                 <a className="button button-glass" href={`mailto:${organizer.email}`}>Contact the secretariat</a>

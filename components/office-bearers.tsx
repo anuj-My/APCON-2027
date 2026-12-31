@@ -7,9 +7,9 @@ import { SectionHeading } from "./section-heading";
 export function BearerList() {
   return (
     <ul className="bearers" data-stagger="">
-      {officeBearers.map(({ role, name, photo }) => (
+      {officeBearers.map(({ role, name, photo, ground }) => (
         <li key={role} className="bearer card" data-tilt="">
-          <ArchPortrait photo={photo} />
+          <ArchPortrait photo={photo} ground={ground} />
           <div><strong>{name ?? "To be announced"}</strong><p>{role}</p></div>
         </li>
       ))}
