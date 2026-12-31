@@ -7,7 +7,7 @@ export const conference = {
   startDate: "2027-12-01",
   endDate: "2027-12-05",
   dates: "1st – 5th December 2027",
-  theme: "Celebrating 75 Years of Diagnostic Excellence",
+  theme: "TBA",
   venue: "Auditorium, Khandhari Campus",
   venueHost: "Dr. B.R. Ambedkar University, Agra",
   venueStatus: "Proposed venue",
@@ -29,13 +29,20 @@ export const secretariat = {
   photo: "/assets/people/organizing-secretary-framed.webp",
 };
 
+/** Shown under the Organizing Secretary in the footer, as worded by the client. */
+export const jointSecretary = {
+  name: "Dr. Prashant Singh",
+  role: "Joint Organizing Secretary",
+  department: "Department of Pathology at S.N. Medical College",
+};
+
 /** The Organizing Secretary's message, supplied by the client, one string per paragraph. */
 export const secretariatMessage = [
   "Dear Esteemed Colleagues and Delegates,",
   "Greetings!",
   "It gives me immense pride and pleasure to warmly welcome you all to APCON 2027 – the 75th Annual Conference of the Indian Association of Pathologists and Microbiologists (IAPM) and the International Academy of Pathology – Indian Division (IAP\u2060-\u2060ID), scheduled to be held from 1st to 5th December 2027 in the historic city of Agra, Uttar Pradesh, India.",
   "This year marks a truly remarkable milestone as we celebrate the 75th Annual Conference of IAPM and IAP\u2060-\u2060ID, commemorating decades of excellence, innovation, dedication and significant contributions to the field of pathology. It is an occasion to honour our rich legacy while embracing the future of diagnostic medicine.",
-  "Under the theme “Celebrating 75 Years of Diagnostic Excellence,” APCON 2027 will bring together eminent pathologists, academicians, researchers, clinicians and young professionals from across India and around the world. The scientific programme will provide an enriching platform for sharing knowledge, exploring emerging technologies, discussing advances in diagnostic practices and fostering meaningful academic collaborations.",
+  `Under the theme **${conference.theme}**, APCON 2027 will bring together eminent pathologists, academicians, researchers, clinicians and young professionals from across India and around the world. The scientific programme will provide an enriching platform for sharing knowledge, exploring emerging technologies, discussing advances in diagnostic practices and fostering meaningful academic collaborations.`,
   "Beyond its academic significance, APCON 2027 offers an opportunity to experience the timeless heritage and cultural grandeur of Agra, home to the magnificent Taj Mahal and a rich legacy of art, architecture and hospitality.",
   "I warmly invite you all to join us in this historic celebration and contribute to making APCON 2027 a memorable milestone in the journey of Indian pathology. Your presence and participation will make this occasion truly special.",
   "I look forward to welcoming you all to Agra!",
@@ -100,18 +107,18 @@ export const stats = [
 export const keyDates = [
   { label: "Call for abstracts", date: "To be announced", status: "Opens soon" },
   { label: "Delegate registration", date: "To be announced", status: "Opens soon" },
-  { label: "Early-bird deadline", date: "31 March 2027", status: "Upcoming" },
+  { label: "Early-bird deadline", date: "31st March 2027", status: "Upcoming" },
   { label: "Conference in Agra", date: conference.dates, status: "Save the date" },
 ];
 
 /** Headings follow the client's reference, the IAPCON 2027 homepage; the facts are APCON's. */
 export const highlights = [
   { title: "Theme", text: conference.theme },
-  { title: "Pre-Conference Workshops", text: "Hands-on learning with expert faculty" },
-  { title: "Scientific Sessions", text: "Keynotes, plenary, quizzes and debates" },
+  { title: "Pre-Conference Workshop", text: "To be announced" },
+  { title: "Scientific Sessions", text: "To be announced" },
   { title: "Research Showcase", text: "Free papers and e-poster presentations" },
   { title: "Multidisciplinary Participation", text: "Pathologists, microbiologists, residents and students" },
-  { title: "World-Class Venue", text: `${conference.venue}, ${conference.venueHost} (proposed)` },
+  { title: "World-Class Venue", text: conference.venue },
 ];
 
 export const programmeTracks = [
@@ -123,10 +130,10 @@ export const programmeTracks = [
 
 /** Fees and dates supplied by the client in "Registration Fee Structure - APCON 2027". All fees exclude 18% GST. */
 export const registrationWindows = [
-  { name: "Early bird", period: "Until 31 Mar 2027" },
-  { name: "Regular 1", period: "Until 30 Jun 2027" },
-  { name: "Regular 2", period: "Until 31 Oct 2027" },
-  { name: "Spot", period: "From 1 Nov 2027" },
+  { name: "Early bird", period: "Until 31st Mar 2027" },
+  { name: "Regular 1", period: "Until 30th Jun 2027" },
+  { name: "Regular 2", period: "Until 31st Oct 2027" },
+  { name: "Spot", period: "From 1st Nov 2027" },
 ];
 
 type Fees = [number, number, number, number];
@@ -234,19 +241,19 @@ export const university = {
   address: "Paliwal Park, Agra, Uttar Pradesh – 282004",
 };
 
-type Member = { role: string; name?: string; photo?: string };
+type Member = { role: string; name?: string; photo?: string; ground?: string };
 
 /** Add `name` and `photo` (a path under /assets) as APCON confirms each member. */
 export const organizingCommittee: (Member & { remit: string })[] = [
   { role: "Organizing Chairperson", remit: "Leads the organizing committee and welcomes delegates to Agra." },
   { role: "Organizing Secretary", name: secretariat.name, photo: secretariat.photo, remit: "Coordinates the conference and answers delegate enquiries." },
-  { role: "Joint Organizing Secretary", name: "Dr. Prashant Singh", remit: "Works with the Organizing Secretary to run the conference." },
+  { role: jointSecretary.role, name: jointSecretary.name, remit: "Works with the Organizing Secretary to run the conference." },
   { role: "Treasurer", remit: "Looks after the conference accounts and registration fees." },
 ];
 
 /** IAPM office bearers, with names and photographs supplied by the client. */
 export const officeBearers: Member[] = [
-  { role: "President", name: "Dr. Francisco Couto", photo: "/assets/people/francisco-couto-framed.webp" },
+  { role: "President", name: "Dr. Francisco Couto", photo: "/assets/people/francisco-couto-framed.webp", ground: "#e0cdac" },
   { role: "Vice President" },
   { role: "Honorary Secretary", name: "Dr. Prasenjit Das", photo: "/assets/people/prasenjit-das-framed.webp" },
   { role: "Joint Secretary", name: "Dr. Pallav Gupta", photo: "/assets/people/pallav-gupta.webp" },

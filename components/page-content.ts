@@ -36,27 +36,27 @@ export const sessionTypes = ["Learning", "Lectures", "Research", "Community"] as
 type Session = { when: string; title: string; text: string; type: typeof sessionTypes[number] };
 
 export const programmeDays: { day: string; date: string; theme: string; sessions: Session[] }[] = [
-  { day: "Wed", date: "1 Dec", theme: "Hands-on day", sessions: [
+  { day: "Wed", date: "1st Dec", theme: "Hands-on day", sessions: [
     { when: "Morning", title: "Pre-conference workshops", text: "Small groups working on technique, reporting and digital tools.", type: "Learning" },
     { when: "Afternoon", title: "CME sessions", text: "Focused updates for residents and practising pathologists.", type: "Learning" },
     { when: "Evening", title: "Delegate welcome", text: "Collect your badge and meet colleagues before the main programme.", type: "Community" },
   ] },
-  { day: "Thu", date: "2 Dec", theme: "The Jubilee opens", sessions: [
+  { day: "Thu", date: "2nd Dec", theme: "The Jubilee opens", sessions: [
     { when: "Morning", title: "Opening plenary", text: "Where diagnostic pathology stands, and where it goes next.", type: "Lectures" },
     { when: "Midday", title: "Oral presentations", text: "Original research from across the country.", type: "Research" },
     { when: "Evening", title: "Inaugural ceremony", text: "The formal opening of the 75th Annual Conference.", type: "Community" },
   ] },
-  { day: "Fri", date: "3 Dec", theme: "Cases and debate", sessions: [
+  { day: "Fri", date: "3rd Dec", theme: "Cases and debate", sessions: [
     { when: "Morning", title: "Slide seminar", text: "Difficult cases, read and argued in the open.", type: "Learning" },
     { when: "Midday", title: "Orations", text: "Invited lectures honouring contributions to the field.", type: "Lectures" },
     { when: "Afternoon", title: "Poster walk", text: "Meet authors at their boards and ask the awkward questions.", type: "Research" },
   ] },
-  { day: "Sat", date: "4 Dec", theme: "New directions", sessions: [
+  { day: "Sat", date: "4th Dec", theme: "New directions", sessions: [
     { when: "Morning", title: "Specialty symposia", text: "Parallel tracks across histopathology, cytology, haematology and molecular methods.", type: "Lectures" },
     { when: "Afternoon", title: "Young pathologists’ session", text: "Award papers and quiz rounds for residents.", type: "Research" },
     { when: "Evening", title: "Jubilee evening", text: "Dinner and a celebration of 75 annual meetings.", type: "Community" },
   ] },
-  { day: "Sun", date: "5 Dec", theme: "Looking ahead", sessions: [
+  { day: "Sun", date: "5th Dec", theme: "Looking ahead", sessions: [
     { when: "Morning", title: "Year in review", text: "The papers and guidelines worth taking home.", type: "Lectures" },
     { when: "Midday", title: "Awards and closing", text: "Prizes, thanks and the handover to the next host.", type: "Community" },
   ] },
@@ -119,7 +119,7 @@ export const stayAreas = [
   { name: "Agra Cantt & Sadar Bazaar", best: "Handy for trains", text: "Near the main railway station, with a lively market for evening snacks and shopping.", scores: { "Near the venue": 2, "Near the Taj": 4, "Places to eat": 4 } },
 ];
 
-export const stayDates = ["29 Nov", "30 Nov", "1 Dec", "2 Dec", "3 Dec", "4 Dec", "5 Dec", "6 Dec", "7 Dec"];
+export const stayDates = ["29th Nov", "30th Nov", "1st Dec", "2nd Dec", "3rd Dec", "4th Dec", "5th Dec", "6th Dec", "7th Dec"];
 export const roomTypes = ["Single room", "Double room", "Twin sharing", "Group booking"];
 
 export const stayTips = [
@@ -135,7 +135,7 @@ export const placePositions: Record<string, [number, number]> = {
 };
 
 export const venueTips = [
-  { q: "When can I visit the Taj Mahal?", a: "The Taj Mahal is closed to general visitors on Fridays, and 3 December 2027 is a Friday. Plan your visit for another day." },
+  { q: "When can I visit the Taj Mahal?", a: "The Taj Mahal is closed to general visitors on Fridays, and 3rd December 2027 is a Friday. Plan your visit for another day." },
   { q: "What about winter fog?", a: "Morning fog is common in December and can slow trains, flights and expressway traffic. Leave some spare time if you travel early." },
   { q: "Is the venue final?", a: "The auditorium at Khandhari Campus is the proposed venue. Check this page before you book anything non-refundable." },
 ];

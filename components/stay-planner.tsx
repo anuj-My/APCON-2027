@@ -46,7 +46,7 @@ export function StayPlanner() {
           </div>
         </div>
         <ol className="night-strip" aria-hidden="true">
-          {stayDates.map((date, index) => <li key={date} data-on={index >= arrive && index < leave} data-conference={index >= 2 && index <= 6}>{date.split(" ")[0]}</li>)}
+          {stayDates.map((date, index) => <li key={date} data-on={index >= arrive && index < leave} data-conference={index >= 2 && index <= 6}>{parseInt(date)}</li>)}
         </ol>
         <p className="night-key" aria-hidden="true">Gold marks the conference days</p>
         <div className="field">

@@ -7,7 +7,7 @@ import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { useState, type CSSProperties } from "react";
 import { PartnerMarks } from "./brand";
 import { conference, navigation } from "./conference";
-import { ModeToggle } from "./theme-controls";
+import { Ordinals } from "./ordinals";
 
 const menuItems: typeof navigation = [{ name: "Home", href: "/" }, ...navigation];
 
@@ -61,15 +61,12 @@ export function MenuDialog() {
         <Dialog.Content aria-describedby={undefined} className="menu-dialog" data-lenis-prevent="">
           <div className="menu-dialog-head">
             <Dialog.Title>{conference.name}</Dialog.Title>
-            <div className="menu-actions">
-              <ModeToggle />
-              <Dialog.Close className="icon-button" aria-label="Close navigation"><X size={22} aria-hidden="true" /></Dialog.Close>
-            </div>
+            <Dialog.Close className="icon-button" aria-label="Close navigation"><X size={22} aria-hidden="true" /></Dialog.Close>
           </div>
           <MenuLinks />
           <div className="menu-foot">
             <div className="menu-event">
-              <p>{conference.dates}<span>{conference.city}</span></p>
+              <p><Ordinals text={conference.dates} /><span>{conference.city}</span></p>
               <div className="logo-badge"><PartnerMarks /></div>
             </div>
             <Dialog.Close asChild>

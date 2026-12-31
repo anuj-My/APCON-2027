@@ -1,11 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, Volume2, VolumeX } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { conference, heroSlides } from "./conference";
 import { Countdown } from "./countdown";
 import { HeroVideo } from "./hero-video";
+import { Ordinals } from "./ordinals";
 
 const slideDuration = 3000;
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
@@ -32,6 +33,7 @@ export function HeroStage() {
   const content = useRef<HTMLDivElement>(null);
   const edge = useRef<SVGPathElement>(null);
   const [covered, setCovered] = useState(false);
+  const [muted, setMuted] = useState(true);
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(true);
   const slide = heroSlides[index];
@@ -93,9 +95,12 @@ export function HeroStage() {
       <div ref={stage} className="hero-stage">
         <div className="scene-film">
           <div ref={film} className="film-box">
-            <HeroVideo covered={covered} />
+            <HeroVideo covered={covered} muted={muted} />
             <a className="film-cue" href="#welcome">Scroll to enter <ArrowDown size={18} aria-hidden="true" /></a>
           </div>
+          <button type="button" className="film-sound" hidden={covered} aria-label={muted ? "Turn sound on" : "Turn sound off"} title={muted ? "Turn sound on" : "Turn sound off"} onClick={() => setMuted(value => !value)}>
+            {muted ? <VolumeX size={22} aria-hidden="true" /> : <Volume2 size={22} aria-hidden="true" />}
+          </button>
         </div>
 
         <div ref={carousel} className="scene-carousel" data-tone={slide.tone}>
@@ -110,10 +115,10 @@ export function HeroStage() {
             <div className="hero-copy">
               <h1 id="conference-name">{conference.name}</h1>
               <p className="hero-jubilee">Platinum Jubilee</p>
-              <p className="hero-subtitle">75th Annual Conference of IAPM and <span className="nowrap">IAP-ID</span></p>
+              <p className="hero-subtitle">75<sup className="ordinal">th</sup> Annual Conference of IAPM and <span className="nowrap">IAP-ID</span></p>
               <p className="hero-detail"><strong>Theme:</strong> {conference.theme}</p>
               <p className="hero-detail"><strong>Venue:</strong> {conference.venue}, {conference.venueHost}</p>
-              <p className="hero-when"><strong>{conference.dates}</strong> <span>{conference.city}</span></p>
+              <p className="hero-when"><strong><Ordinals text={conference.dates} /></strong> <span>{conference.city}</span></p>
               <div className="hero-actions">
                 <a className="button" href="/registration">Registration details</a>
                 <a className="hero-link" href="/programme">See the programme</a>

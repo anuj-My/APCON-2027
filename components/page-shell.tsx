@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { ArrowUpRight, ChevronRight, Info } from "lucide-react";
 import { ArchPortrait } from "./arch-portrait";
 import { MovingBackdrop } from "./moving-backdrop";
+import { Ordinals } from "./ordinals";
 
 type BannerProps = { page: string; title: ReactNode; lead: string; image: string; facts?: [string, string][]; children?: ReactNode };
 
@@ -17,14 +18,14 @@ export function PageBanner({ page, title, lead, image, facts, children }: Banner
             <Link href="/">Home</Link><ChevronRight size={14} aria-hidden="true" /><span aria-current="page">{page}</span>
           </nav>
           <h1>{title}</h1>
-          <p className="lead">{lead}</p>
+          <p className="lead"><Ordinals text={lead} /></p>
           {children && <div className="banner-actions">{children}</div>}
         </div>
         <div className="banner-arch"><ArchPortrait photo={`/assets/${image}`} sizes="(max-width: 767px) 60vw, 420px" priority /></div>
       </div>
       {facts && (
         <div className="container">
-          <dl className="banner-facts card">{facts.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
+          <dl className="banner-facts card">{facts.map(([name, value]) => <div key={name}><dt>{name}</dt><dd><Ordinals text={value} /></dd></div>)}</dl>
         </div>
       )}
     </header>
@@ -39,7 +40,7 @@ export function DraftNote({ children }: { children: ReactNode }) {
 export function Questions({ items }: { items: { q: string; a: string }[] }) {
   return (
     <div className="questions" data-reveal="up">
-      {items.map(({ q, a }) => <details key={q} className="disclosure" name="questions"><summary>{q}</summary><p>{a}</p></details>)}
+      {items.map(({ q, a }) => <details key={q} className="disclosure" name="questions"><summary>{q}</summary><p><Ordinals text={a} /></p></details>)}
     </div>
   );
 }

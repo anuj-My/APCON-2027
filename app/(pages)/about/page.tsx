@@ -15,7 +15,7 @@ export const metadata: Metadata = { title: "About | APCON 2027", description: "T
 export default function AboutPage() {
   return (
     <>
-      <PageBanner page="About" title="About APCON 2027" lead={conference.theme} image="agra/agra-inlay-print.webp"
+      <PageBanner page="About" title="About APCON 2027" lead={`Theme: ${conference.theme}`} image="agra/agra-inlay-print.webp"
         facts={[["Dates", conference.dates], [conference.venueStatus, conference.venue], ["Organized by", host.department + ", SNMC Agra"]]}>
         <Link className="button button-gold" href="/registration">Plan your registration <ArrowUpRight size={18} aria-hidden="true" /></Link>
         <Link className="text-link" href="/programme">See the programme</Link>
@@ -27,7 +27,7 @@ export default function AboutPage() {
           <div>
             <SectionHeading id="milestone" label="75th Platinum Jubilee" title="A remarkable milestone in pathology" />
             <div className="prose" data-reveal="up">
-              <p>Join us in celebrating a remarkable milestone in the field of pathology. APCON 2027 marks the 75th Platinum Jubilee of the Annual Conference of IAPM and <span className="nowrap">IAP-ID</span>.</p>
+              <p>Join us in celebrating a remarkable milestone in the field of pathology. APCON 2027 marks the 75<sup className="ordinal">th</sup> Platinum Jubilee of the Annual Conference of IAPM and <span className="nowrap">IAP-ID</span>.</p>
               <p>For five days, Agra becomes a meeting place for people who read tissue, cells and molecules for a living, and for those just learning how.</p>
             </div>
           </div>

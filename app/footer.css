@@ -74,8 +74,6 @@
 .footer-brand p { color: var(--muted); max-width: 34ch; }
 .footer-mark { padding: 8px 12px; }
 .footer-mark .conference-mark { height: 112px; }
-.footer-partners { padding: 10px 16px; }
-.footer-partners .partner-marks img { height: 60px; }
 .site-footer h2:not(.footer-cta h2) { font: 700 .78rem/1.4 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
 /* The badge matches the off-white ground of the supplied logo. */
 .footer-organizer-logo { display: grid; place-items: center; width: 84px; height: 84px; margin-bottom: 20px; padding: 0; border-radius: 50%; background: #F5F5F5; overflow: hidden; }
@@ -83,6 +81,7 @@
 .footer-pages > div { columns: 2; column-gap: 20px; }
 .footer-pages a { display: block; width: fit-content; break-inside: avoid; }
 .footer-contact p { color: var(--muted); }
+.footer-contact p + p { margin-top: 16px; }
 .footer-contact strong { display: block; color: #fff; }
 .footer-main nav a { padding-block: 6px; color: var(--muted); text-decoration: none; transition: color var(--feedback); }
 /* The line belongs to the inline text, so on a wrapped name it follows each line. */
@@ -100,18 +99,42 @@
 .site-footer address { display: grid; gap: 12px; margin-top: 12px; font-style: normal; color: var(--muted); }
 .site-footer address span { display: flex; gap: 10px; overflow-wrap: anywhere; }
 .site-footer address svg { width: 17px; height: 17px; flex-shrink: 0; margin-top: 4px; color: var(--accent); }
-.footer-socials { display: flex; gap: 10px; margin-top: 22px; }
+/* Gold medallions with a passing shine. Hovering lifts one and fills it with its network's colour. */
+.footer-socials { display: flex; gap: 14px; margin-top: 6px; }
 .footer-socials span {
+  --network: #1877F2;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
-  border: 1px solid var(--line);
-  transition: background-color .25s, color .25s, translate .3s var(--ease-spring);
+  background: var(--grad-gold);
+  color: var(--on-accent);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 55%), 0 8px 20px -8px rgb(8 28 80 / 70%);
+  transition: color .3s, translate .4s var(--ease-spring), box-shadow .3s;
 }
-.footer-socials svg { width: 18px; height: 18px; }
-.footer-socials span:hover { background: var(--accent); color: var(--on-accent); translate: 0 -3px; }
+.footer-socials [data-social="instagram"] { --network: linear-gradient(45deg, #F58529, #DD2A7B 50%, #8134AF 80%, #515BD4); }
+.footer-socials [data-social="linkedin"] { --network: #0A66C2; }
+.footer-socials span::before, .footer-socials span::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.footer-socials span::before { z-index: -1; background: var(--network); scale: 0; transition: scale .4s var(--ease-out); }
+.footer-socials span::after { background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 85%) 50%, transparent 65%); translate: -110% 0; }
+.footer-socials svg { width: 22px; height: 22px; transition: scale .4s var(--ease-spring), rotate .4s var(--ease-spring); }
+.footer-socials span:hover { color: #fff; translate: 0 -6px; box-shadow: 0 0 0 2px var(--gold-light), 0 16px 26px -8px rgb(8 28 80 / 80%); }
+.footer-socials span:hover::before { scale: 1; }
+.footer-socials span:hover svg { scale: 1.18; rotate: -8deg; }
+@media (prefers-reduced-motion: no-preference) {
+  .footer-socials span::after { animation: social-shine 5s ease-in-out infinite; }
+  .footer-socials span:nth-child(2)::after { animation-delay: .25s; }
+  .footer-socials span:nth-child(3)::after { animation-delay: .5s; }
+  @keyframes social-shine { 0%, 70% { translate: -110% 0; } 95%, 100% { translate: 110% 0; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-socials span:hover { translate: none; }
+  .footer-socials span:hover svg { scale: none; rotate: none; }
+}
 
 .footer-wordmark {
   display: flex;
@@ -150,15 +173,12 @@
   .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-brand { grid-column: 1 / -1; }
 }
-/* On phones the partner logos sit under the APCON mark, with the conference details last. */
-@media (max-width: 767.98px) { .footer-brand p { order: 1; } }
 @media (max-width: 560px) {
   .footer-scene::after { background: linear-gradient(color-mix(in srgb, var(--brand-deep) 25%, transparent), color-mix(in srgb, var(--brand-deep) 80%, transparent) 38%); }
   .footer-main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .footer-main > * { grid-column: 1 / -1; }
   .footer-brand { order: -2; }
   .footer-organizer { order: -1; }
-  .footer-partners .partner-marks img { height: 52px; }
   .footer-bottom { padding-bottom: 76px; }
 }
 @media (max-width: 480px) { .footer-wordmark { font-size: calc(16vw * var(--display-scale)); } }

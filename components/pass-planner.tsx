@@ -5,6 +5,7 @@ import { useState } from "react";
 import { conference } from "./conference";
 import { Choices } from "./choices";
 import { enquiryHref, passExtras, passTypes } from "./page-content";
+import { Ordinals } from "./ordinals";
 
 /** Builds a sample delegate pass, then hands the plan to the visitor's email app. */
 export function PassPlanner() {
@@ -37,7 +38,7 @@ export function PassPlanner() {
       <div className="pass-stage">
         <div className="pass" data-tilt="">
           <span className="pass-slot" aria-hidden="true" />
-          <div className="pass-head"><strong>{conference.name}</strong><span>{conference.dates}</span></div>
+          <div className="pass-head"><strong>{conference.name}</strong><span><Ordinals text={conference.dates} /></span></div>
           <p className="pass-75" aria-hidden="true">75<sup>th</sup></p>
           <p className="pass-name">{name || "Dr. Your Name"}</p>
           <p key={type} className="pass-type swap">{type}</p>

@@ -1,4 +1,5 @@
 import { registrationFees, registrationWindows } from "./conference";
+import { Ordinals } from "./ordinals";
 
 type Props = { labelledBy: string; categories?: typeof registrationFees };
 
@@ -11,7 +12,7 @@ export function FeeTable({ labelledBy, categories = registrationFees }: Props) {
         <thead role="rowgroup">
           <tr role="row">
             <th role="columnheader" scope="col">Delegate type</th>
-            {registrationWindows.map(({ name, period }) => <th key={name} role="columnheader" scope="col">{name}<span>{period}</span></th>)}
+            {registrationWindows.map(({ name, period }) => <th key={name} role="columnheader" scope="col">{name}<span><Ordinals text={period} /></span></th>)}
           </tr>
         </thead>
         {categories.map(({ category, rows }) => (
@@ -24,7 +25,7 @@ export function FeeTable({ labelledBy, categories = registrationFees }: Props) {
                   const { name, period } = registrationWindows[index];
                   return (
                     <td key={name} role="cell">
-                      <span className="fee-window" aria-hidden="true">{name}<small>{period}</small></span>
+                      <span className="fee-window" aria-hidden="true">{name}<small><Ordinals text={period} /></small></span>
                       {usd ? "$" : "₹"}{fee.toLocaleString("en-IN")}
                     </td>
                   );

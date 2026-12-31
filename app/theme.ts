@@ -66,7 +66,6 @@ export const layout = { maxWidth: 1280, tablet: 768, desktop: 1024 };
 export const spacing = [4, 8, 12, 16, 24, 32, 48, 64, 96, 128];
 export const motion = { feedback: 160, reveal: 900 };
 export const defaults = { palette: "cobalt", type: "agra", mode: "light" } as const;
-export const themeStorageKey = "apcon-theme-v2";
 
 const kebab = (name: string) => name.replace(/[A-Z]/g, letter => "-" + letter.toLowerCase());
 const declarations = (tokens: Tokens) =>
@@ -85,7 +84,5 @@ export function themeCss() {
   return `:root{${fixed}}${colours}${type}`;
 }
 
-// Runs before first paint so the stored theme never flashes.
-export const themeBootScript = `(function(){var d=document.documentElement,s={};try{s=JSON.parse(localStorage.getItem("${themeStorageKey}")||"{}")}catch(e){}
-d.dataset.palette=s.palette||"${defaults.palette}";d.dataset.type=s.type||"${defaults.type}";
-d.dataset.mode=s.mode||"${defaults.mode}";d.classList.add("js")})()`;
+// Marks that JavaScript is running before first paint, so reveals can start hidden. The site is always light.
+export const bootScript = `document.documentElement.classList.add("js")`;

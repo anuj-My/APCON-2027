@@ -12,7 +12,7 @@ export default function RegistrationPage() {
   return (
     <>
       <PageBanner page="Registration" title="Registration" lead="Registration opens soon. Plan your delegate pass now and tell us you are coming." image="agra/tour-tajmahal.jpeg"
-        facts={[["Status", "Opens soon"], ["Early bird", "Until 31 March 2027"], ["Conference", conference.dates]]}>
+        facts={[["Status", "Opens soon"], ["Early bird", "Until 31st March 2027"], ["Conference", conference.dates]]}>
         <a className="button button-gold" href="#pass">Plan my pass</a>
         <a className="text-link" href="#fees">See the fees</a>
       </PageBanner>
