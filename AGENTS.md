@@ -46,6 +46,14 @@ Original files are in C:\Users\Anuj\Downloads\assets. Copy selected files to pub
 - /contact — contact page with APCON-themed presentation and confirmed contact content
 - /style-guide — git-ignored at the user's request, so it exists only on their computer and nothing tracked may import from it. Internal visual reference for the approved theme, header/partner logo grouping, typography, colours, buttons, form controls, image treatment, and motion conventions.
 
+## Header menu
+
+- The menu lives in `navigation` in `components/conference.ts`, in the order of the client's handwritten list: About, Programme, Faculty, Registration, Abstracts, Sponsors ("Trade" in that list, "Exhibitor Pavilion" in 2026), Downloads, Hospitality (Hotels, Tours, Invitation Letter, General Information), Venue, Contact. It should cover every page the 2026 site has.
+- On desktop the header has two rows: logos, title and Register above, the menu below. Up to 1180px wide it uses the menu button.
+- A link without `href` has no page or PDF yet and shows a "Soon" tag that cannot be clicked. Add the `href` when the page is built. On `main` the inner pages are not released, so links go to homepage sections, and a page with no matching section shows "Soon".
+- All message pages will share one design. "Message from Principal" stands in for the 2026 host's message: the client has still to confirm who it is from.
+- The Invitation Letter page will let registered delegates download an official letter, so it needs registration data.
+
 ## Planned Next.js structure
 
     app/

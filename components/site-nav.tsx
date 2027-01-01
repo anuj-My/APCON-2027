@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { navigation } from "./conference";
+import { SoonTag } from "./soon-tag";
 
 /** Grouped links. A group opens on hover for a mouse, and on click or Enter for touch and keyboard. */
 export function SiteNav() {
@@ -41,20 +42,26 @@ export function SiteNav() {
             onClick={event => setOpen(open === item.name && event.detail === 0 ? null : item.name)}>
             {item.name}<ChevronDown size={15} aria-hidden="true" />
           </button>
-          <div className="nav-panel">
+          <div className="nav-panel" data-wide={item.links.length > 6 || undefined}>
             <ul>
               {item.links.map(({ name, href, text }) => (
-                <li key={href}>
-                  <Link href={href} aria-current={href === pathname ? "page" : undefined} onClick={() => setOpen(null)}>
-                    <strong>{name}</strong><span>{text}</span>
-                  </Link>
+                <li key={name}>
+                  {href ? (
+                    <Link href={href} aria-current={href === pathname ? "page" : undefined} onClick={() => setOpen(null)}>
+                      <strong>{name}</strong>{text && <span>{text}</span>}
+                    </Link>
+                  ) : (
+                    <div className="nav-pending"><strong>{name} <SoonTag /></strong>{text && <span>{text}</span>}</div>
+                  )}
                 </li>
               ))}
             </ul>
           </div>
         </div>
+      ) : !item.href ? (
+        <span key={item.name} className="nav-link nav-pending">{item.name} <SoonTag /></span>
       ) : (
-        <Link key={item.href} className="nav-link" href={item.href} aria-current={item.href === pathname ? "page" : undefined}>{item.name}</Link>
+        <Link key={item.name} className="nav-link" href={item.href} aria-current={item.href === pathname ? "page" : undefined}>{item.name}</Link>
       ))}
     </nav>
   );

@@ -1,5 +1,5 @@
 .home { overflow: clip; }
-.home [id] { scroll-margin-top: 96px; }
+.home [id] { scroll-margin-top: var(--anchor-gap); }
 .home:focus, .home [tabindex="-1"]:focus { outline: none; }
 .section { padding-block: var(--section-gap); position: relative; }
 /* Washes fade to the page colour at both edges, so neighbouring sections meet without a seam. */

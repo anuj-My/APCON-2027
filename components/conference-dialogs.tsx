@@ -8,6 +8,7 @@ import { useRef, useState, type CSSProperties } from "react";
 import { PartnerMarks } from "./brand";
 import { conference, navigation } from "./conference";
 import { Ordinals } from "./ordinals";
+import { SoonTag } from "./soon-tag";
 
 const menuItems: typeof navigation = [{ name: "Home", href: "/" }, ...navigation];
 
@@ -23,7 +24,9 @@ function MenuLinks({ onNavigate }: { onNavigate: (href: string) => void }) {
           const style = { "--i": index } as CSSProperties;
           if (!("links" in item)) return (
             <li key={item.name} style={style}>
-              <Dialog.Close asChild><Link className="menu-row" href={item.href} aria-current={current(item.href)} onClick={() => onNavigate(item.href)}>{item.name}</Link></Dialog.Close>
+              {item.href
+                ? <Dialog.Close asChild><Link className="menu-row" href={item.href} aria-current={current(item.href)} onClick={() => onNavigate(item.href!)}>{item.name}</Link></Dialog.Close>
+                : <span className="menu-row nav-pending">{item.name} <SoonTag /></span>}
             </li>
           );
           const expanded = open === item.name;
@@ -36,8 +39,10 @@ function MenuLinks({ onNavigate }: { onNavigate: (href: string) => void }) {
               <div id={id} className="menu-children" data-open={expanded}>
                 <ul>
                   {item.links.map(({ name, href, text }) => (
-                    <li key={href}>
-                      <Dialog.Close asChild><Link href={href} aria-current={current(href)} onClick={() => onNavigate(href)}><strong>{name}</strong><span>{text}</span></Link></Dialog.Close>
+                    <li key={name}>
+                      {href
+                        ? <Dialog.Close asChild><Link href={href} aria-current={current(href)} onClick={() => onNavigate(href)}><strong>{name}</strong>{text && <span>{text}</span>}</Link></Dialog.Close>
+                        : <div className="nav-pending"><strong>{name} <SoonTag /></strong>{text && <span>{text}</span>}</div>}
                     </li>
                   ))}
                 </ul>

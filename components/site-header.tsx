@@ -12,12 +12,12 @@ export function SiteHeader() {
           <ConferenceMark />
         </Link>
         <p className="header-title">75<sup className="ordinal">th</sup> Annual Conference<span>of IAPM and IAP-ID</span></p>
-        <SiteNav />
         <div className="header-partners logo-badge"><PartnerMarks /></div>
         <Link className="button button-gold header-cta" href="/#registration">
           Register <ArrowUpRight size={17} aria-hidden="true" />
         </Link>
         <MenuDialog />
+        <SiteNav />
         <span className="header-progress" aria-hidden="true" />
       </div>
     </header>
