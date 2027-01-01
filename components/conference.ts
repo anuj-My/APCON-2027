@@ -61,32 +61,69 @@ export const organizer = {
 
 export const telHref = (phone: string) => "tel:" + phone.replaceAll(" ", "");
 
-type NavLink = { name: string; href: string; text?: string };
+/** A link without `href` has no page or file yet: the menus show it with a "Soon" tag. */
+type NavLink = { name: string; href?: string; text?: string };
 export type NavItem = NavLink | { name: string; links: NavLink[] };
 
-/** Desktop header groups. The mobile menu and footer list every page. */
+/** Header menu, in the client's order. The footer lists the pages that exist. */
 export const navigation: NavItem[] = [
   { name: "About", links: [
-    { name: "About APCON 2027", href: "/about", text: "The Jubilee, its hosts and its purpose" },
-    { name: "Organizing Committee", href: "/committee", text: "The people behind the conference" },
+    { name: "About APCON 2027", href: "/about" },
+    { name: "Message from IAPM President" },
+    { name: "Message from IAPM Hon. Secretary" },
+    { name: "Message from IAP-ID President" },
+    { name: "Message from IAP-ID Hon. Secretary" },
+    // The host institution's Principal. The client has still to confirm who this is.
+    { name: "Message from Principal" },
+    { name: "Message from Organizing Chairperson" },
+    { name: "Message from Organizing Secretary", href: "/#message" },
+    { name: "Organizing Committee", href: "/committee" },
+    { name: "IAPM Office Bearers", href: "/#committee" },
+    { name: "IAP-ID Office Bearers" },
   ] },
   { name: "Programme", links: [
-    { name: "Scientific Programme", href: "/programme", text: "Five days, planned day by day" },
-    { name: "Abstract Submission", href: "/abstracts", text: "Guidelines and a drafting desk" },
+    { name: "Workshops", text: "Hands-on pre-conference sessions" },
+    { name: "IAP-ID Programme", text: "Sessions of the Indian Division" },
+    { name: "IAPM Programme", href: "/programme", text: "Five days, planned day by day" },
   ] },
-  { name: "Attend", links: [
-    { name: "Registration", href: "/registration", text: "Categories and your delegate pass" },
-    { name: "Accommodation", href: "/accommodation", text: "Where to stay, and a stay planner" },
-    { name: "Venue", href: "/venue", text: "The campus, travel and places to see" },
+  { name: "Faculty" },
+  { name: "Registration", links: [
+    { name: "Registration Details", href: "/registration", text: "Categories, fees and dates" },
+    { name: "Online Registration", text: "Register on this website" },
+    { name: "Offline Registration Form", text: "A PDF to print and fill in" },
+  ] },
+  { name: "Abstracts", links: [
+    { name: "Abstract Submission", href: "/abstracts", text: "Guidelines and a drafting desk" },
+    { name: "Award Guidelines", text: "Eligibility and how to apply" },
+    { name: "Poster Guidelines", text: "Preparing your poster" },
+    { name: "Oral Paper Guidelines", text: "Preparing your talk" },
   ] },
   { name: "Sponsors", href: "/sponsors" },
+  { name: "Downloads", links: [
+    { name: "Scientific Brochure" },
+    { name: "Workshop Brochure" },
+    { name: "Trade Brochure" },
+    { name: "Exhibitor Registration Form" },
+    { name: "Offline Registration Form" },
+    { name: "APCON 2027 Souvenir" },
+    { name: "IAP-ID Souvenir" },
+    { name: "IJPM APCON 2027" },
+  ] },
+  { name: "Hospitality", links: [
+    { name: "Hotels", href: "/accommodation", text: "Where to stay, and a stay planner" },
+    { name: "Tours", href: "/#agra", text: "Six places to see around Agra" },
+    { name: "Invitation Letter", text: "For duty leave and travel" },
+    { name: "General Information", text: "Practical help for your visit" },
+  ] },
+  { name: "Venue", href: "/venue" },
   { name: "Contact", href: "/contact" },
 ];
 
-export const allPages: NavLink[] = [
+/** Existing pages only: no unfinished links and no links to homepage sections. */
+export const allPages = [
   { name: "Home", href: "/" },
   ...navigation.flatMap(item => "links" in item ? item.links : [item]),
-].map(({ name, href }) => ({ href, name: name === "Sponsors" ? "Sponsors & Partners" : name === "Contact" ? "Contact Us" : name }));
+].flatMap(({ name, href }) => href && !href.includes("#") ? [{ name, href }] : []);
 
 /** `tone` sets the text colour: "light" photographs carry dark text. */
 export const heroSlides = [

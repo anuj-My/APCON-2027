@@ -1,13 +1,13 @@
 /* Inner pages. Shared sections come from home.css, committee.css and home-sections.css. */
 .inner { overflow: clip; }
-.inner [id] { scroll-margin-top: 96px; }
+.inner [id] { scroll-margin-top: var(--anchor-gap); }
 .inner main:focus { outline: none; }
 .inner > .site-header { margin-bottom: calc(-1 * var(--header-h)); }
 .wash { background: var(--grad-wash); }
 .wash-flip { background: var(--grad-wash-flip); }
 .band { background: var(--grad-band); }
 .split { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(28px, 6vw, 96px); align-items: start; }
-.split > .section-heading { position: sticky; top: 120px; margin-bottom: 0; }
+.split > .section-heading { position: sticky; top: calc(var(--anchor-gap) + 24px); margin-bottom: 0; }
 .prose { display: grid; gap: 16px; max-width: 60ch; color: var(--muted); font-size: 1.125rem; }
 .section-heading + .draft-note { margin-top: calc(-1 * clamp(16px, 2.6vw, 36px)); }
 .draft-note { display: flex; gap: 10px; width: fit-content; margin-bottom: 32px; padding: 12px 18px; border-radius: var(--radius-sm); background: color-mix(in srgb, var(--accent) 20%, var(--surface)); font-size: .9688rem; line-height: 1.5; }
