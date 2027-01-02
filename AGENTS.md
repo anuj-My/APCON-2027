@@ -49,7 +49,7 @@ Original files are in C:\Users\Anuj\Downloads\assets. Copy selected files to pub
 ## Header menu
 
 - The menu lives in `navigation` in `components/conference.ts`, in the order of the client's handwritten list: About, Programme, Faculty, Registration, Abstracts, Sponsors ("Trade" in that list, "Exhibitor Pavilion" in 2026), Downloads, Hospitality (Hotels, Tours, Invitation Letter, General Information), Venue, Contact. It should cover every page the 2026 site has.
-- On desktop the header has two rows: logos, title and Register above, the menu below. Up to 1180px wide it uses the menu button.
+- On desktop the header has two rows: logos, title and Register above, the menu below. Up to 1180px wide it uses the menu button. Its glass background always shows, including at the top of the page, at the user's request.
 - A link without `href` has no page or PDF yet and shows a "Soon" tag that cannot be clicked. Add the `href` when the page is built. On `main` the inner pages are not released, so links go to homepage sections, and a page with no matching section shows "Soon".
 - All message pages will share one design. "Message from Principal" stands in for the 2026 host's message: the client has still to confirm who it is from.
 - The Invitation Letter page will let registered delegates download an official letter, so it needs registration data.
