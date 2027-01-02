@@ -99,7 +99,7 @@ export default function HomePage() {
           <div className="container jubilee-grid">
             <JubileeMedallion />
             <div>
-              <SectionHeading id="jubilee-title" label="The Platinum Jubilee" title="A milestone edition" text={`Theme: ${conference.theme}. Five days of science, fellowship and celebration.`} />
+              <SectionHeading id="jubilee-title" label="The Platinum Jubilee" title="A milestone edition" text={`Theme: ${conference.theme}`} />
               <dl className="stats" data-stagger="">
                 {stats.map(({ value, suffix, label, draft }) => (
                   <div key={label} className="stat">
